@@ -33,14 +33,20 @@ Optionales `--push` veröffentlicht anschließend direkt über `scripts/push_con
 
 ### Alternative: Lokaler MCP-Server (`scripts/mcp_content_server.py`)
 
-Für Agenten, die MCP unterstützen (Agy, Codex, Pi, Hermes, Claude Desktop), steht dieselbe Logik auch als **stdio-MCP-Server** bereit – ganz ohne Shell-Escaping:
+Für Agenten, die MCP unterstützen (Agy, Codex, Pi, Hermes, Claude Desktop), steht dieselbe Logik auch als **stdio-MCP-Server** bereit – ganz ohne Shell-Escaping.
 
+**Schnell-Registrierung für Pi (im Repo-Verzeichnis ausführen):**
+```bash
+pi mcp add greek4geeks-content --exposure direct --cwd "$(pwd)" -- uv run "$(pwd)/scripts/mcp_content_server.py"
+```
+
+**Generische `mcpServers`-Konfiguration (z. B. Agy, Codex, Hermes, Claude Desktop):**
 ```json
 {
   "mcpServers": {
     "greek4geeks-content": {
       "command": "uv",
-      "args": ["run", "/Users/kleinski/DEVEL/greek4geeks/scripts/mcp_content_server.py"]
+      "args": ["run", "/pfad/zu/greek4geeks/scripts/mcp_content_server.py"]
     }
   }
 }

@@ -12,8 +12,8 @@ Exposes scripts/add_content.py as focused, typed MCP tools so local AI agents
 (Agy, Codex, Pi, Hermes, etc.) can add new Greek learning content directly via
 structured tool calls — without shell escaping or manual manifest.json edits.
 
-Start directly with uv:
-  uv run /Users/kleinski/DEVEL/greek4geeks/scripts/mcp_content_server.py
+Start directly with uv (from repository root):
+  uv run "$(pwd)/scripts/mcp_content_server.py"
 """
 
 from __future__ import annotations

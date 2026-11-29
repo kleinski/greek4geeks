@@ -115,7 +115,7 @@ Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstü
 - **UI:** Jetpack Compose + Material 3 + `material3-window-size-class` (Responsive Layouts für Phone & Tablet)
 - **Persistenz:** Room 2.6.1 (SQLite, KSP) für SRS-Zustand, Review-Logs & Lektionsfortschritt; DataStore Preferences für Einstellungen & Onboarding-Status
 - **Serialisierung:** `kotlinx.serialization` (JSON)
-- **DI:** Expliziter, leichtgewichtiger `AppContainer` in [Greek4GeeksApp.kt](file:///Users/kleinski/DEVEL/greek4geeks/app/src/main/java/de/kleinski/greek4geeks/Greek4GeeksApp.kt) (keine Annotations-Magie, kurze Build-Zeiten)
+- **DI:** Expliziter, leichtgewichtiger `AppContainer` in [Greek4GeeksApp.kt](app/src/main/java/de/kleinski/greek4geeks/Greek4GeeksApp.kt) (keine Annotations-Magie, kurze Build-Zeiten)
 - **Architektur:** Clean Architecture + UDF (Unidirectional Data Flow)
 - **Min-SDK:** **API 26 (Android 8.0)** · **Compile/Target-SDK:** **API 35 (Android 15)**
 
@@ -173,26 +173,26 @@ app/src/main/assets/content/
 └── vocab/                        # 4 thematische Vokabel-Sets (100 Einträge, vocset_*.json)
 ```
 
-**Over-the-Air Update-Mechanik ([ContentSyncManager.kt](file:///Users/kleinski/DEVEL/greek4geeks/app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
+**Over-the-Air Update-Mechanik ([ContentSyncManager.kt](app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
 - Quelle: `https://raw.githubusercontent.com/kleinski/greek4geeks/main/app/src/main/assets/content/` (`INTERNET`-Berechtigung im Manifest).
 - **Priorität beim Lesen:** Lokaler Cache (`filesDir/content_cache`) wird nur verwendet, wenn `schemaVersion` kompatibel (`0.1.x`) und `cache.contentVersion > bundled.contentVersion` ist – ein neueres APK wird also niemals durch alten Cache überschrieben.
 - **Atomarer Download:** Alle referenzierten Dateien werden zuerst in `content_cache_staging` geladen und komplett per `kotlinx.serialization` validiert; erst danach erfolgt der atomare Wechsel in `content_cache` samt Live-Reload der UI ohne App-Neustart.
 - **Stabilitäts-Regel:** Alle IDs (`module.id`, `concept.id`, `table.id`, `exercise.id`) sind immutable, sprechende Kennungen, sodass der lokale Room-Lernfortschritt bei Content-Updates dauerhaft erhalten bleibt.
 
 Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Agenten & Beitragende liegen im Projekt unter:
-- [CONTENTCONTRIBUTION.md](file:///Users/kleinski/DEVEL/greek4geeks/CONTENTCONTRIBUTION.md) *(Vorlagen, Regeln, ID-Konventionen & OTA-Checkliste zum direkten Ergänzen neuer Inhalte)*
-- [manifest.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/manifest.schema.json)
-- [module.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/module.schema.json)
-- [table.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/table.schema.json)
+- [CONTENTCONTRIBUTION.md](CONTENTCONTRIBUTION.md) *(Vorlagen, Regeln, ID-Konventionen & OTA-Checkliste zum direkten Ergänzen neuer Inhalte)*
+- [manifest.schema.json](schemas/manifest.schema.json)
+- [module.schema.json](schemas/module.schema.json)
+- [table.schema.json](schemas/table.schema.json)
 
 ### 5.5 Build, Signierung & Release-Automation
-- **Dynamische Versionierung:** `app/build.gradle.kts` liest `versionName` und berechnet `versionCode` (`major*10000 + minor*100 + patch`) direkt aus [VERSION](file:///Users/kleinski/DEVEL/greek4geeks/VERSION).
+- **Dynamische Versionierung:** `app/build.gradle.kts` liest `versionName` und berechnet `versionCode` (`major*10000 + minor*100 + patch`) direkt aus [VERSION](VERSION).
 - **Zwei APK-Varianten:**
   - **Release-APK (`greek4geeks-<ver>-android-release.apk`):** R8-optimiert (`isMinifyEnabled = true`, `isShrinkResources = true`, ~1,5 MB), signiert über `GREEK4GEEKS_KEYSTORE_*` oder Fallback auf Debug-Keystore.
   - **Debug-APK (`greek4geeks-<ver>-android-debug.apk`):** Optional, über `applicationIdSuffix = ".debug"` parallel zur Release-App installierbar.
 - **Skripte unter `scripts/`:**
-  - [release.sh](file:///Users/kleinski/DEVEL/greek4geeks/scripts/release.sh): Tests → Release- & Debug-APK bauen → Commit & Tag → Push → GitHub Release mit beiden APKs & SHA-256 veröffentlichen.
-  - [push_content.sh](file:///Users/kleinski/DEVEL/greek4geeks/scripts/push_content.sh): Validiert neue/geänderte JSON-Inhalte per Unit-Test und pusht direkt auf `main` (sofort als OTA-Update in installierten Apps verfügbar).
+  - [release.sh](scripts/release.sh): Tests → Release- & Debug-APK bauen → Commit & Tag → Push → GitHub Release mit beiden APKs & SHA-256 veröffentlichen.
+  - [push_content.sh](scripts/push_content.sh): Validiert neue/geänderte JSON-Inhalte per Unit-Test und pusht direkt auf `main` (sofort als OTA-Update in installierten Apps verfügbar).
 
 ---
 
