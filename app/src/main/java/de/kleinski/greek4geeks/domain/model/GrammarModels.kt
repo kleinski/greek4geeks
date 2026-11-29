@@ -34,6 +34,21 @@ data class AudioChip(
     val caption: String?
 )
 
+data class DialogueLine(
+    val speaker: String,
+    val speakerIndex: Int,
+    val el: String,
+    val de: String,
+    val highlight: String? = null
+)
+
+data class MiniDialogue(
+    val id: String,
+    val title: String,
+    val situationDe: String,
+    val lines: List<DialogueLine>
+)
+
 data class ContentManifest(
     val schemaVersion: String,
     val contentVersion: String,
@@ -68,7 +83,8 @@ data class GrammarModule(
     val summary: String,
     val concepts: List<GrammarConcept>,
     val theorySections: List<TheorySection>,
-    val exercises: List<Exercise>
+    val exercises: List<Exercise>,
+    val dialogues: List<MiniDialogue> = emptyList()
 )
 
 data class GrammarConcept(

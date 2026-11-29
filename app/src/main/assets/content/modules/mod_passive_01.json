@@ -255,5 +255,42 @@
       ],
       "explanationDe": "Nach να steht beim Mediopassiv immer die endungsbetonte Kurzform (-θώ / -τώ): να ξεκουραστώ."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_passive_morning",
+      "title": "Mini-Dialog: Morgens vor dem Treffen",
+      "situationDe": "Maria und Giorgos telefonieren – viele natürliche -ομαι-Verben und Deponentien.",
+      "lines": [
+        {
+          "speaker": "Μαρία",
+          "speakerIndex": 0,
+          "el": "Έλα Γιώργο, έρχεσαι σε δέκα λεπτά;",
+          "de": "Hey Giorgos, kommst du in zehn Minuten?",
+          "highlight": "έρχεσαι"
+        },
+        {
+          "speaker": "Γιώργος",
+          "speakerIndex": 1,
+          "el": "Μισό λεπτό, τώρα πλένομαι και ντύνομαι γρήγορα!",
+          "de": "Halbe Minute, ich wasche mich gerade und ziehe mich schnell an!",
+          "highlight": "πλένομαι"
+        },
+        {
+          "speaker": "Μαρία",
+          "speakerIndex": 0,
+          "el": "Κανένα πρόβλημα. Σκεφτόμαστε να πάμε στο νέο καφέ.",
+          "de": "Kein Problem. Wir überlegen, ins neue Café zu gehen.",
+          "highlight": "Σκεφτόμαστε"
+        },
+        {
+          "speaker": "Γιώργος",
+          "speakerIndex": 1,
+          "el": "Ωραία ιδέα! Χρειάζομαι πραγματικά να ξεκουραστώ λίγο.",
+          "de": "Gute Idee! Ich muss mich wirklich ein bisschen ausruhen.",
+          "highlight": "να ξεκουραστώ"
+        }
+      ]
+    }
   ]
 }

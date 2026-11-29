@@ -1,187 +1,195 @@
-# greek4geeks – Spezifikation (v0.1.0)
+# greek4geeks – Spezifikation (v0.1.2)
+
+> **Aktueller Stand:** App **`0.1.2`** · Content **`0.1.2`** · JSON-Schema **`0.1.0`**
 
 ## 1. Ziel & Leitbild
 
 **greek4geeks** ist eine native Android-App (Kotlin, Jetpack Compose, Material 3) zum systematischen Vertiefen der neugriechischen Grammatik. Die App schließt die Lücke nach spielerischen Einstiegskursen (z. B. Duolingo), indem sie die zugrundeliegenden Regeln, Flexionssysteme und Kontraste transparent erklärt und aktiv trainiert.
 
-Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipiert, dass es auch für andere Lernende nützlich und erweiterbar ist – inklusive architektonischer Vorbereitung für einen späteren Vokabel-Trainer sowie ausgelagerte Content-Updates über GitHub.
+Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipiert, dass es auch für andere Lernende nützlich und erweiterbar ist – inklusive Over-the-Air Content-Updates über GitHub sowie architektonischer Vorbereitung für einen späteren Vokabel-Trainer.
 
-### Versionierungs-Konvention
-- Startversion ist **`0.1.0`**.
-- Solange keine öffentlichen Schnittstellen, JSON-Schemas (`schemaVersion`) oder Room-Datenbankverträge inkompatibel geändert werden, bleiben Releases im Zweig **`0.1.x`**.
+### Versionierungs-Konvention (entkoppelt)
+- **App-Version (`VERSION`):** Startet bei `0.1.0` und bleibt im Zweig **`0.1.x`**, solange keine öffentlichen Schnittstellen, JSON-Schemas oder Room-Datenbankverträge inkompatibel geändert werden.
+- **Inhalts-Version (`manifest.json → contentVersion`):** Wird unabhängig von der App-Version erhöht, sodass neue Module, Tabellen und Übungen ohne APK-Neuinstallation direkt von GitHub nachgeladen werden können.
+- **Schema-Version (`schemaVersion`):** Aktuell `0.1.0`; schützt ältere App-Versionen beim Remote-Sync vor künftigen inkompatiblen Datenformaten.
 
 ---
 
 ## 2. Didaktisches Konzept
 
-### 2.1 Sprache & Zwei-Ebenen-Theorie
+### 2.1 Sprache, Alltagsbegriffe & Zwei-Ebenen-Theorie
 - **App- und Erklärungssprache:** Vollständig **Deutsch** (mit gezielten Vergleichen zur deutschen Grammatik, z. B. Kasussystem oder Zeitformen).
+- **Alltagsbegriffe zuerst:** Grammatikalische Fachbegriffe (wie *Aorist*, *Imperfektiv*, *Augment*, *Mediopassiv*) werden in der Kompakt-Ansicht und in Tabellenköpfen immer mit alltagsnahen deutschen Bezeichnungen eingeführt (z. B. *Abgeschlossene Vergangenheit (Aorist)*, *Vorsilbe `έ-` (Augment)*).
 - **Zwei Erklär-Ebenen (umschaltbar):**
-  1. **Kompakt (Standard):** Pragmatische Faustregeln, klare Muster, wichtigste Ausnahmen, kurze Beispielsätze.
-  2. **Vertiefung (optional einblendbar):** Linguistische Systematik (z. B. Verbklassen A / B1 / B2, Deklinationsklassen, Dreisilben-Betonungsgesetz, historische/morphologische Hintergründe). Umschaltbar pro Abschnitt oder als globale Voreinstellung.
+  1. **Kompakt (Standard):** Pragmatische Faustregeln, Merksätze, aufklappbare Stolperfallen, anklickbare Hör-Chips und kurze Beispielsätze.
+  2. **Vertiefung (optional einblendbar):** Linguistische Systematik (Verbklassen A / B1 / B2, Dreisilben-Betonungsgesetz, Terminologie, morphologische Hintergründe). Umschaltbar pro Modul oder als globale Voreinstellung.
 
-### 2.2 Lernfluss (Hybrid)
-- **Empfohlener Lernpfad** als strukturierte Orientierung (Kapitel → Theorie → Training).
-- **Keine harten Sperren:** Alle Module, Tabellen und Übungen sind ab dem ersten Start frei zugänglich, damit gezielt vorhandene Lücken geschlossen werden können.
-- Direkter Einstieg aus jeder Theorie-Sektion in passende Übungen („Jetzt trainieren“).
+### 2.2 Lernfluss (Hybrid) & Onboarding
+- **4-stufiger Einführungs-Wizard** beim ersten App-Start (Zustand in DataStore gespeichert, jederzeit über die Einstellungen erneut aufrufbar).
+- **Empfohlener Lernpfad** als strukturierte Orientierung (Kapitel 01–08 → Theorie → Training).
+- **Keine harten Sperren:** Alle Module, Tabellen und Übungen sind ab dem ersten Start frei zugänglich.
+- Direkter Einstieg aus jedem Modul in das zugehörige Training („Modul trainieren“) sowie aus jeder Grammatik-Tabelle in passende Tabellen-Drills.
 
-### 2.3 Grammatik-Schwerpunkte (Basisstock v0.1.0)
-In `0.1.0` enthält die App je **1 vollständiges Pilot-Modul** pro Kernthema (insgesamt 4 Module), um alle Mechaniken, Tabellen und Aufgabentypen realistisch durchzutesten:
+### 2.3 Grammatik-Module (Stand Content `0.1.2` – 8 Module, 56 Übungen)
 
-| Modul-ID | Schwerpunkt | Inhaltlicher Fokus (Pilot-Modul) |
-| :--- | :--- | :--- |
-| `mod_aspect_01` | **Verb-Aspekt & Stammbildung** | Imperfektiv vs. Perfektiv, Präsensstamm vs. Aoriststamm (Typ A), *να*-Konjunktiv (Dauer vs. Einzelhandlung) |
-| `mod_passive_01` | **Passiv / Mediopassiv** | `-ομαι`-Verben im Präsens & Aorist-Passiv (`-θηκα` / `-τηκα`), typische Deponentien (*έρχομαι*, *κοιμάμαι*) |
-| `mod_cases_01` | **Deklination & Fälle** | Nominativ, Genitiv, Akkusativ, Vokativ bei zentralen Substantiv-Klassen (Mask. `-ος`, Fem. `-α/-η`, Neutr. `-ο/-ι`) inkl. Akzentverschiebung |
-| `mod_clitics_01` | **Klitische Pronomen** | Schwache Personalpronomen im Genitiv/Akkusativ, Wortstellung vor dem Verb (*μου το έδωσε*) vs. nach Imperativ/Partizip (*δώσε μου το*) |
+| Nr. | Modul-ID | Schwerpunkt | Inhaltlicher Fokus |
+| :--- | :--- | :--- | :--- |
+| 01 | `mod_aspect_01` | **Verb-Aspekt & Stammbildung** | Verlauf vs. Einmalig, Präsens- vs. Aorist-Stamm (Klasse A), `να`-Formen, Konsonanten-Verschmelzungen (`ψ/ξ/σ`) |
+| 02 | `mod_aspect_02` | **Verbklasse B & unregelmäßige Verben** | Endungsbetonte Verben (`μιλάω` / `μπορώ`) & Top-12 unregelmäßige Vergangenheitsstämme (`είδα`, `είπα`, `πήγα`, `έφαγα` …) |
+| 03 | `mod_aspect_03` | **Vergangenheit: Verlauf vs. Einmalig** | Imperfekt (`έγραφα`, Gewohnheit/Hintergrund) vs. Aorist (`έγραψα`, abgeschlossenes Ereignis) |
+| 04 | `mod_passive_01` | **Passiv & Mediopassiv** | `-ομαι`-Verben in Gegenwart & Vergangenheit (`-θηκα` / `-τηκα`), Reflexiv & Deponentien (`έρχομαι`, `σκέφτομαι`) |
+| 05 | `mod_cases_01` | **Deklination & Fälle** | Nominativ, Genitiv, Akkusativ, Vokativ bei Kernklassen (`-ος`, `-α/-η`, `-ο/-ι`) inkl. Akzentverschiebung |
+| 06 | `mod_cases_02` | **Weitere Substantive & Adjektive** | Maskulina auf `-ας/-ης` (`ο πατέρας`, `ο μαθητής`), Neutra auf `-μα` (`το πρόβλημα → του προβλήματος`), Adjektiv-Angleichung (`καλός/καλή/καλό`) |
+| 07 | `mod_clitics_01` | **Klitische Pronomen** | Kurze Personalpronomen (Genitiv + Akkusativ), Stellung vor dem Verb (`μου το έδωσε`) vs. nach Imperativ (`δώσε μου το!`) |
+| 08 | `mod_syntax_01` | **Verneinung & Satzbau** | `δεν` (Fakten) vs. `μην` (nach `να` & Verbote), Relativsätze mit `που`, Bedingungen mit `αν` vs. zeitliches `όταν` |
 
-### 2.4 Übungsformate (v0.1.0 – ohne griechische Tastatur)
-Alle vier Formate sind in `0.1.0` vollständig implementiert und per Tap bedienbar (auch auf Tablets mit angeschlossener Hardware-Tastatur):
+### 2.4 Übungsformate (komplett per Tap bedienbar)
+Alle vier Formate sind vollständig implementiert (auch auf Tablets mit angeschlossener Hardware-Tastatur):
 
-1. **`CLOZE_MC` (Lückentext mit Auswahl):** Satz mit 1–2 Lücken; Auswahl der korrekten Form (Verbform, Artikel, Endung, Pronomen) aus plausiblen Distraktoren.
-2. **`SENTENCE_ORDER` (Satzbau / Wort-Chips):** Vorgegebene Wort-Chips in die korrekte Reihenfolge tippen (besonders effektiv für klitische Pronomen und Satzstellung).
-3. **`TABLE_DRILL` (Tabellen-Drill):** Referenz-Tabelle (Konjugation/Deklination) mit 2–4 ausgeblendeten Zellen; fehlende Formen werden per Tap aus Auswahl-Chips eingesetzt. Nutzt direkt die zentralen Tabellen-JSONs als Single Source of Truth.
-4. **`CONTRAST_CHOICE` (Kontrast-Entscheidung):** Kurzer Kontext/Satz auf Deutsch oder Griechisch → gezielte Entscheidung zwischen zwei/drei grammatikalischen Konzepten (z. B. *Imperfektiv vs. Perfektiv*, *Genitiv vs. Akkusativ*) mit unmittelbarer Regel-Begründung im Feedback.
+1. **`CLOZE_MC` (Lückentext mit Auswahl):** Satz mit Lücke (`___`); Auswahl der korrekten Form aus plausiblen Distraktoren.
+2. **`SENTENCE_ORDER` (Satzbau / Wort-Chips):** Vorgegebene Wort-Chips in die korrekte Reihenfolge tippen (inkl. optionaler `alternativeOrders` und Distraktor-Chips).
+3. **`TABLE_DRILL` (Tabellen-Drill):** Interaktive Referenz-Tabelle mit fixierter linker Personen-/Kasus-Spalte und 2–4 ausgeblendeten Zellen; fehlende Formen werden per Tap aus Auswahl-Chips eingesetzt. Nutzt direkt die zentralen Tabellen-JSONs als Single Source of Truth.
+4. **`CONTRAST_CHOICE` (Kontrast-Entscheidung):** Kurzer Kontext/Satz → Entscheidung zwischen 2–3 grammatikalischen Konzepten mit unmittelbarer Regel-Begründung im Feedback.
 
-*Architektonische Vorbereitung für später:* Das JSON-Schema reserviert bereits den Aufgabentyp `FREE_TEXT` (freies griechisches Tippen mit optionaler Tonos-Toleranz `tonosStrict: Boolean`), der in `0.1.0` noch nicht gerendert wird.
+*Architektonische Vorbereitung für `0.2.0+`:* Das JSON-Schema reserviert bereits den Aufgabentyp `FREE_TEXT` (freies griechisches Tippen mit optionaler Tonos-Toleranz `tonosStrictDefault: Boolean`).
 
-### 2.5 Nachschlage-Bereich (Referenz)
-- Eigener Navigationsbereich neben dem Lernpfad.
-- Schneller, lektionsunabhängiger Zugriff auf:
-  - Alle **Konjugations- und Deklinationstabellen** (filterbar nach Kategorie & Suche).
-  - **Regel-Übersichten** (Kompakt/Vertiefung) mit direktem Sprung in passende Drills.
+### 2.5 Nachschlage-Bereich, Alphabet & Glossar
+- **9 Referenz-Tabellen** (filterbar nach Kategorie & Echtzeit-Suche):
+  - **Alphabet & Aussprache (`tbl_alphabet_pronunciation`):** Alle 24 griechischen Buchstaben (`Α α` – `Ω ω`) plus die 8 wichtigsten Buchstabenpaare (`αι`, `ει/οι`, `ου`, `αυ/ευ`, `μπ`, `ντ`, `γκ/γγ`, `τσ/τζ`) – einzeln und im Beispielwort anklickbar zum Anhören.
+  - **8 Grammatik-Tabellen** (Verben A/B/Unregelmäßige/Passiv, Nomen-Kernklassen & Erweiterung, Klitika, Verneinung/Satzbau) mit farbig hervorgehobenen Endungen, fixierter linker Zeilen-Spalte, Zell-Fußnoten, **„Deutsch einblenden“**-Inline-Toggle und **„DE-Übersicht“**-Overlay.
+- **Begriffs-Glossar (`glossary.json`):** 12 zentrale Grammatik-Begriffe (u. a. *Aorist*, *Imperfektiv*, *Perfektiv*, *Augment*, *Konjunktiv*, *Mediopassiv*, *Deponens*, *Klitika*, *Tonos*, *Dreisilbenregel*) in Alltagssprache mit vorlesbaren Beispielen – erreichbar über den Filter **„Glossar“** in *Nachschlagen* sowie jederzeit über das **`?`-Icon** in der TopAppBar.
 
 ---
 
 ## 3. Spaced Repetition (FSRS)
 
 ### 3.1 Algorithmus
-- **FSRS (Free Spaced Repetition Scheduler, v4.5/v5-Standardparameter)** als lokal in Kotlin implementierte, reine Domain-Logik (`FsrsScheduler : SrsScheduler`).
-- Vollständig unit-testbar ohne Android-Abhängigkeiten.
+- **FSRS (Free Spaced Repetition Scheduler, v4.5-Standardparameter)** als lokal in Kotlin implementierte, reine Domain-Logik (`FsrsScheduler : SrsScheduler`).
+- Vollständig unit-testbar ohne Android-Abhängigkeiten (`FsrsSchedulerTest`).
 
 ### 3.2 Duale Granularität (Konzept + Item)
-Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstützt beide Ebenen gleichzeitig:
-- **`CONCEPT`** (Grammatik-Konzept, z. B. `concept_aorist_active`): Bei Fälligkeit zieht die Session-Engine passende, möglichst lange nicht gesehene Übungen aus dem zugehörigen Aufgaben-Pool – trainiert wird die Regel, nicht auswendig gelernte Sätze.
-- **`EXERCISE`** (Einzelaufgabe, z. B. `ex_clitic_001`): Bei Fehlern oder explizitem Markieren kann eine konkrete Aufgabe gezielt nachgeplant werden.
-- **`VOCAB`** (vorbereitet für spätere Versionen): Jede Vokabel wird nativ als eigenes FSRS-Item verwaltet, ohne das Room-Schema umbauen zu müssen.
+Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstützt alle Ebenen gleichzeitig:
+- **`CONCEPT`** (Grammatik-Konzept, z. B. `concept_aorist_stem_a`): Bei Fälligkeit zieht `BuildPracticeSessionUseCase` passende Übungen aus dem zugehörigen Aufgaben-Pool – trainiert wird die Regel, nicht auswendig gelernte Sätze.
+- **`EXERCISE`** (Einzelaufgabe, z. B. `ex_clitic_001`): Fehlbeantwortete Aufgaben werden gezielt nachgeplant.
+- **`VOCAB`** (vorbereitet für spätere Versionen): Jede Vokabel lässt sich nativ als eigenes FSRS-Item verwalten, ohne das Room-Schema umzubauen.
 
 ### 3.3 Bewertungs-UX (Automatisch + „War unsicher“)
-- **1. Versuch richtig, ohne Hinweis:** Automatisch als **`GOOD`** bewertet. Im Feedback-Banner erscheint ein dezenter optionaler Button **„War unsicher“** – ein Tap stuft die Bewertung auf **`HARD`** herab (kürzeres Intervall, kein harter Reset).
+- **1. Versuch richtig, ohne Hinweis:** Automatisch **`GOOD`**. Im Feedback-Banner erscheint der optionale Button **„War unsicher“**, der die Bewertung nachträglich aus dem Vor-Zustand auf **`HARD`** herabstuft (kürzeres Intervall, kein harter Reset).
 - **Richtig nach Hinweis:** Automatisch **`HARD`**.
-- **Falsch beantwortet:** Automatisch **`AGAIN`**; Aufgabe wird zusätzlich am Ende der laufenden Session noch einmal vorgelegt (Lern-Wiederholung ohne doppelte FSRS-Strafe).
+- **Falsch beantwortet:** Automatisch **`AGAIN`**; Aufgabe wird zusätzlich am Ende der laufenden Session noch einmal vorgelegt (ohne doppelte FSRS-Strafe).
 
 ---
 
 ## 4. Audio-Konzept
 
-- **Griechische Aussprache (Standard in `0.1.0`):** Lokales **Android Text-to-Speech (`Locale("el", "GR")`)** über einen gekapselten `SpeechPlayer` für Beispielsätze, Übungssätze und Tabellenzellen. Funktioniert offline und ohne Speicher-Overhead; fehlende griechische TTS-Stimme wird sauber abgefangen (Hinweis-Banner mit Link zu den Android-TTS-Einstellungen).
-- **Spätere Sprachaufnahmen vorbereitet:** Jedes Beispiel/Item im JSON besitzt ein optionales Feld `audioRef` (relativer Pfad zu `.ogg`-Dateien). Ist eine Datei vorhanden, spielt der `AudioPlayer` diese ab; ansonsten greift automatisch der TTS-Fallback.
-- **UI-Feedback-Sounds (optional, abschaltbar):** 2–3 dezente CC0-Soundeffekte (z. B. richtig / falsch / Session abgeschlossen) im `.ogg` (Opus)-Format, beschaffbar über das vorhandene Skript [fetch_freesound_cc0.py](file:///Users/kleinski/DEVEL/greek4geeks/utils/fetch_freesound_cc0.py).
+- **Griechische Aussprache (`GreekSpeechPlayer`):** Lokales **Android Text-to-Speech (`Locale("el", "GR")`)** für Beispielsätze, gelöste Übungssätze, Tabellenzellen (mit optionalem `speakText`-Override) und anklickbare **Hör-Chips (`audioChips`)**. Konfigurierbares Sprechtempo (`0.75×`, `0.92×`, `1.05×`) und Test-Button (*„Καλημέρα!“*) inkl. Stimmen-Statusprüfung in den Einstellungen.
+- **Spätere Sprachaufnahmen vorbereitet:** Jedes Beispiel/Item im JSON besitzt ein optionales Feld `audioRef`, sodass gebündelte oder nachgeladene `.ogg`-Dateien künftig Vorrang vor TTS erhalten können.
+- **UI-Feedback-Sounds (`SfxPlayer`):** Dezente, in den Einstellungen abschaltbare Rückmeldetöne bei richtiger/falscher Antwort (aktuell über Android `ToneGenerator`; CC0-`.ogg`-Assets bei Bedarf über [fetch_freesound_cc0.py](file:///Users/kleinski/DEVEL/greek4geeks/utils/fetch_freesound_cc0.py) nachrüstbar).
 
 ---
 
 ## 5. Technische Architektur
 
 ### 5.1 Tech-Stack & Zielplattform
-- **Sprache:** Kotlin (aktuelles stabiles Release, Coroutines & Flow)
-- **UI:** Jetpack Compose + Material 3 + `material3-adaptive` (Responsive Layouts für Phone & Tablet)
-- **Persistenz:** Room (SQLite) für SRS-Zustand, Review-Logs, Lektionsfortschritt & Einstellungen (DataStore Preferences für UI-Flags wie Theme/Vertiefung/Sound)
+- **Sprache:** Kotlin 2.1.0, Coroutines & Flow
+- **UI:** Jetpack Compose + Material 3 + `material3-window-size-class` (Responsive Layouts für Phone & Tablet)
+- **Persistenz:** Room 2.6.1 (SQLite, KSP) für SRS-Zustand, Review-Logs & Lektionsfortschritt; DataStore Preferences für Einstellungen & Onboarding-Status
 - **Serialisierung:** `kotlinx.serialization` (JSON)
-- **DI:** Hilt (oder Koin – Entscheidung bei Projekt-Setup; Standard-Empfehlung: Hilt)
-- **Architektur:** Clean Architecture + MVVM (UDF / Unidirectional Data Flow mit `StateFlow`)
-- **Min-SDK:** **API 26 (Android 8.0)** (natives OGG/Opus, `java.time`, moderne Compose-Kompatibilität)
-- **Target-SDK:** API 35 (Android 15)
+- **DI:** Expliziter, leichtgewichtiger `AppContainer` in [Greek4GeeksApp.kt](file:///Users/kleinski/DEVEL/greek4geeks/app/src/main/java/de/kleinski/greek4geeks/Greek4GeeksApp.kt) (keine Annotations-Magie, kurze Build-Zeiten)
+- **Architektur:** Clean Architecture + UDF (Unidirectional Data Flow)
+- **Min-SDK:** **API 26 (Android 8.0)** · **Compile/Target-SDK:** **API 35 (Android 15)**
 
 ### 5.2 Schichtenmodell & Pakete
 ```text
 app/src/main/java/de/kleinski/greek4geeks/
+├── Greek4GeeksApp.kt          # Application + AppContainer (DI)
+├── MainActivity.kt            # Edge-to-Edge + WindowSizeClass + Theme-Host
 ├── domain/
-│   ├── model/          # Reine Kotlin-Domänenmodelle (Module, Theory, Exercise, Table, SrsCard)
-│   ├── repository/     # Interfaces: ContentRepository, SrsRepository, ProgressRepository
-│   ├── srs/            # SrsScheduler-Interface + FsrsScheduler-Implementierung
-│   └── usecase/        # BuildReviewSessionUseCase, SubmitAnswerUseCase, GetDueCountUseCase
+│   ├── model/                 # GrammarModels, SrsModels, ContentSyncModels
+│   ├── repository/            # ContentRepository, SrsRepository, ProgressRepository, SettingsRepository
+│   ├── srs/                   # SrsScheduler + FsrsScheduler (FSRS v4.5)
+│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase
 ├── data/
+│   ├── dto/                   # kotlinx.serialization DTOs & Domain-Mapper
 │   ├── local/
-│   │   ├── db/         # Room Database, DAOs, Entities (SrsCardEntity, ReviewLogEntity, ModuleProgressEntity)
-│   │   └── assets/     # AssetContentDataSource (liest & validiert modulare JSONs aus assets/content/)
-│   ├── dto/            # kotlinx.serialization DTOs passend zu schemas/*.schema.json
-│   └── repository/     # ContentRepositoryImpl (später erweiterbar um Remote/GitHub-Sync), SrsRepositoryImpl
+│   │   ├── assets/            # AssetContentDataSource (liest assets/content/)
+│   │   ├── db/                # GreekDatabase, DAOs, Entities (Room v1)
+│   │   └── settings/          # SettingsDataStore (DataStore Preferences)
+│   ├── remote/                # ContentSyncManager + SemVerComparator (GitHub OTA Sync)
+│   └── repository/            # ContentRepositoryImpl, SrsRepositoryImpl, ProgressRepositoryImpl
 ├── core/
-│   └── audio/          # GreekSpeechPlayer (audioRef -> Android TTS el-GR), SfxPlayer
+│   └── audio/                 # GreekSpeechPlayer (Android TTS el-GR), SfxPlayer
 └── ui/
-    ├── theme/          # Material 3 Theme (Light/Dark, Typografie mit sauberer griechischer Polytonik/Monotonik-Lesbarkeit)
-    ├── navigation/     # Adaptive Navigation (BottomBar auf Phone, NavigationRail/Two-Pane auf Tablet)
-    ├── home/           # Dashboard: Fällige FSRS-Wiederholungen, nächster empfohlener Schritt
-    ├── learn/          # Modul-Übersicht & Theorie-Ansicht (Kompakt/Vertiefung, Inline-Tabellen, TTS)
-    ├── practice/       # Übungs-Runner für alle 4 Formate + Feedback-Sheet + Session-Auswertung
-    └── reference/      # Nachschlage-Tab: Tabellen-Browser, Suche, Direkt-Drill
+    ├── Greek4GeeksRoot.kt     # Adaptive Navigation (BottomBar / NavigationRail) & Root-State
+    ├── theme/                 # Ägäis Light/Dark + Material You (API 31+) + ExtendedColors
+    ├── components/            # FormattedMarkdownText, ExampleSentenceCard, AudioChipsCard, GrammarTableCard (+ DE-Overlay)
+    ├── home/                  # Start-Dashboard: OTA-Banner, fällige FSRS-Karten, Schwerpunkte
+    ├── learn/                 # Modul-Liste & Theorie-Ansicht (Kompakt/Vertiefung, Two-Pane auf Tablet)
+    ├── practice/              # Fokus-Übungs-Runner (4 Formate, Feedback-Banner, Session-Auswertung)
+    ├── reference/             # Nachschlage-Tab (Tabellen, Alphabet, Glossar-Tab & Glossar-Dialog)
+    ├── onboarding/            # 4-stufiger Einführungs-Wizard
+    └── settings/              # Einstellungen (Theme, Helligkeit, Vertiefung, Audio, GitHub-Sync)
 ```
 
-### 5.3 Room-Datenmodell (Kern-Entitäten)
-- **`SrsCardEntity`**
-  - `cardKey: String` (PK, Format `"<ITEM_TYPE>:<itemId>"`)
-  - `itemType: SrsItemType` (`CONCEPT`, `EXERCISE`, `VOCAB`)
-  - `itemId: String` (stabile ID aus JSON)
-  - `moduleId: String?` (für modulbezogene Filterung)
-  - `state: SrsState` (`NEW`, `LEARNING`, `REVIEW`, `RELEARNING`)
-  - `stability: Double` (FSRS `S`)
-  - `difficulty: Double` (FSRS `D`)
-  - `elapsedDays: Double`
-  - `scheduledDays: Double`
-  - `reps: Int`
-  - `lapses: Int`
-  - `lastReviewAt: Long?`
-  - `dueAt: Long`
-- **`ReviewLogEntity`**
-  - `id: Long` (autoGenerate PK), `cardKey: String`, `rating: SrsRating` (`AGAIN`, `HARD`, `GOOD`, `EASY`), `wasAutoRated: Boolean`, `markedUnsure: Boolean`, `responseTimeMs: Long`, `reviewedAt: Long`
-- **`ModuleProgressEntity`**
-  - `moduleId: String` (PK), `theoryReadAt: Long?`, `completedSectionsJson: String`, `lastOpenedAt: Long`
+### 5.3 Room-Datenmodell (Schema v1)
+- **`SrsCardEntity`** (`srs_cards`)
+  - `cardKey: String` (PK, Format `"<ITEM_TYPE>:<itemId>"`), `itemType`, `itemId`, `moduleId?`, `state`, `stability`, `difficulty`, `elapsedDays`, `scheduledDays`, `reps`, `lapses`, `lastReviewAt?`, `dueAt`
+- **`ReviewLogEntity`** (`review_logs`)
+  - `id: Long` (autoGenerate PK), `cardKey`, `rating`, `wasAutoRated`, `markedUnsure`, `responseTimeMs`, `reviewedAt`
+- **`ModuleProgressEntity`** (`module_progress`)
+  - `moduleId: String` (PK), `theoryReadAt: Long?`, `lastOpenedAt: Long`
 
-### 5.4 Modulare Content-Assets (`assets/content/`)
-Vorbereitet für spätere 1:1-Auslagerung in ein separates GitHub-Content-Repository:
-
+### 5.4 Modulare Content-Assets & GitHub Over-the-Air Sync
 ```text
 app/src/main/assets/content/
-├── manifest.json                 # Einstiegspunkt, Versionen, Modul- & Tabellen-Index
-├── modules/
-│   ├── mod_aspect_01.json
-│   ├── mod_passive_01.json
-│   ├── mod_cases_01.json
-│   └── mod_clitics_01.json
-├── tables/
-│   ├── tbl_verb_active_a.json
-│   ├── tbl_verb_passive_a.json
-│   ├── tbl_noun_declensions.json
-│   └── tbl_clitic_pronouns.json
+├── manifest.json                 # Einstiegspunkt, schemaVersion, contentVersion, Index
+├── glossary.json                 # 12 Kernbegriffe in Alltagssprache
+├── modules/                      # 8 Grammatik-Module (mod_*.json)
+├── tables/                       # 9 Referenz-Tabellen inkl. Alphabet (tbl_*.json)
 └── vocab/                        # Reserviert für spätere Vokabel-Sets
 ```
 
-**Stabilitäts-Regel:** Alle IDs (`module.id`, `concept.id`, `table.id`, `exercise.id`) sind **immutable, sprechende Kennungen** (z. B. `concept_aorist_active`, `ex_clitic_001`). Text-Korrekturen oder neue Module aus GitHub verändern bestehende IDs nicht, sodass der lokale Room-Lernfortschritt dauerhaft erhalten bleibt.
+**Over-the-Air Update-Mechanik ([ContentSyncManager.kt](file:///Users/kleinski/DEVEL/greek4geeks/app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
+- Quelle: `https://raw.githubusercontent.com/kleinski/greek4geeks/main/app/src/main/assets/content/` (`INTERNET`-Berechtigung im Manifest).
+- **Priorität beim Lesen:** Lokaler Cache (`filesDir/content_cache`) wird nur verwendet, wenn `schemaVersion` kompatibel (`0.1.x`) und `cache.contentVersion > bundled.contentVersion` ist – ein neueres APK wird also niemals durch alten Cache überschrieben.
+- **Atomarer Download:** Alle referenzierten Dateien werden zuerst in `content_cache_staging` geladen und komplett per `kotlinx.serialization` validiert; erst danach erfolgt der atomare Wechsel in `content_cache` samt Live-Reload der UI ohne App-Neustart.
+- **Stabilitäts-Regel:** Alle IDs (`module.id`, `concept.id`, `table.id`, `exercise.id`) sind immutable, sprechende Kennungen, sodass der lokale Room-Lernfortschritt bei Content-Updates dauerhaft erhalten bleibt.
 
 Die formalen JSON-Schemas (Draft 2020-12) liegen im Projekt unter:
 - [manifest.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/manifest.schema.json)
 - [module.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/module.schema.json)
 - [table.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/table.schema.json)
 
+### 5.5 Build, Signierung & Release-Automation
+- **Dynamische Versionierung:** `app/build.gradle.kts` liest `versionName` und berechnet `versionCode` (`major*10000 + minor*100 + patch`) direkt aus [VERSION](file:///Users/kleinski/DEVEL/greek4geeks/VERSION).
+- **Zwei APK-Varianten:**
+  - **Release-APK (`greek4geeks-<ver>-android-release.apk`):** R8-optimiert (`isMinifyEnabled = true`, `isShrinkResources = true`, ~1,5 MB), signiert über `GREEK4GEEKS_KEYSTORE_*` oder Fallback auf Debug-Keystore.
+  - **Debug-APK (`greek4geeks-<ver>-android-debug.apk`):** Optional, über `applicationIdSuffix = ".debug"` parallel zur Release-App installierbar.
+- **Skripte unter `scripts/`:**
+  - [release.sh](file:///Users/kleinski/DEVEL/greek4geeks/scripts/release.sh): Tests → Release- & Debug-APK bauen → Commit & Tag → Push → GitHub Release mit beiden APKs & SHA-256 veröffentlichen.
+  - [push_content.sh](file:///Users/kleinski/DEVEL/greek4geeks/scripts/push_content.sh): Validiert neue/geänderte JSON-Inhalte per Unit-Test und pusht direkt auf `main` (sofort als OTA-Update in installierten Apps verfügbar).
+
 ---
 
-## 6. MVP-Abgrenzung (`0.1.0`)
+## 6. Release-Stand & Roadmap
 
-### Enthalten in `0.1.0`
-- Adaptives Material-3-UI für Smartphone (Portrait) & Tablet (Two-Pane / NavigationRail), Light- & Dark-Mode.
-- Hybrid-Lernpfad (empfohlene Reihenfolge, nichts gesperrt).
-- Theorie-Ansicht mit **Kompakt / Vertiefung**-Toggle, Beispielen, Inline-Tabellen und Android-TTS (`el-GR`).
-- Dedizierter **Nachschlage-Bereich** (Tabellen & Regeln durchsuchen, direkt üben).
-- Alle **4 Übungsformate** (`CLOZE_MC`, `SENTENCE_ORDER`, `TABLE_DRILL`, `CONTRAST_CHOICE`).
-- **FSRS** in Room (Konzept- & Item-basiert, automatische Bewertung + „War unsicher“-Button).
-- Austauschbares `ContentRepository` (liest in `0.1.0` lokale JSONs aus `assets/content/`).
-- Basisstock: **4 vollständige Pilot-Module** (je 1 pro Grammatik-Schwerpunkt) inkl. Referenz-Tabellen.
-- Optionale, abschaltbare UI-Feedback-Sounds (CC0 `.ogg`).
+### Umgesetzt (`0.1.0` – `0.1.2`)
+- Adaptives Material-3-UI (Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
+- Hybrid-Lernpfad (8 Module, 56 Übungen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
+- Nachschlage-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
+- Alle 4 Tap-Übungsformate + FSRS in Room (Konzept- & Item-basiert, automatisch + „War unsicher“).
+- Android TTS (`el-GR`) mit Tempo-Auswahl + optionale Feedback-Töne.
+- GitHub Over-the-Air Content-Sync (atomarer Cache, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
+- Automatisierte Release- & Content-Push-Pipeline (optimierte Release-APK + optionale Debug-APK).
 
-### Bewusst verschoben auf `0.2.0+`
+### Nächster Ausbauschritt (`0.1.3` – abgestimmt)
+- **Dynamischer Schnell-Drill-Modus:** Generiert 10–15 schnelle Abruf-Impulse direkt aus den Referenz-Tabellen (*Gemischt / Verben / Unregelmäßige / Fälle / Pronomen*, inkl. Schwachstellen-Fokus & optionalem Auto-Vorlesen).
+- **Mini-Dialoge mit 2 Stimmen:** Kurze Alltagsdialoge (2–4 Zeilen) in den Modulen (`dialogues`-Feld, `0.1.x`-kompatibel) mit automatischer Stimmen-/Tonlagen-Trennung (Sprecher A / B).
+- **Optionales Mikrofon-Nachsprechen (`SpeechRecognizer` `el-GR`):** Optionaler Mic-Button an Beispielsätzen, Dialogen und gelösten Übungen mit fehlertolerantem Wort-für-Wort-Treffer-Feedback.
+
+### Geplant für `0.2.0+`
 - Freies griechisches Tippen (`FREE_TEXT`) inkl. konfigurierbarer Tonos-Strenge.
-- Hardware-Tastatur-Shortcuts (`1–4`, `Enter`, Navigation per Tastatur).
-- Vokabel-Trainer-UI & Vokabel-Datensätze (im Datenmodell & SRS bereits vorbereitet).
-- GitHub-Remote-Sync (Manifest-Diff, Download & lokales Caching).
-- Export/Import des Lernstands (JSON-Backup).
-- Gamification (Streaks, XP, Badges).
+- Hardware-Tastatur-Shortcuts (`1–4`, `Enter`, Navigation per Tastatur) für Tablets.
+- Vokabel-Trainer-UI & Vokabel-Datensätze (im FSRS- und Content-Modell bereits vorbereitet).
+- Export/Import des lokalen Lernstands (JSON-Backup).
+- *Bewusst dauerhaft draußen:* Gamification (Streaks, XP, Herzen, Badges).

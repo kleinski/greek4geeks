@@ -18,6 +18,7 @@ import de.kleinski.greek4geeks.domain.repository.SrsRepository
 import de.kleinski.greek4geeks.domain.srs.FsrsScheduler
 import de.kleinski.greek4geeks.domain.srs.SrsScheduler
 import de.kleinski.greek4geeks.domain.usecase.BuildPracticeSessionUseCase
+import de.kleinski.greek4geeks.domain.usecase.QuickDrillGenerator
 import de.kleinski.greek4geeks.domain.usecase.RecordExerciseOutcomeUseCase
 
 class AppContainer(context: Context) {
@@ -33,6 +34,7 @@ class AppContainer(context: Context) {
     val srsScheduler: SrsScheduler = FsrsScheduler()
     val buildPracticeSessionUseCase = BuildPracticeSessionUseCase(contentRepository, srsRepository)
     val recordExerciseOutcomeUseCase = RecordExerciseOutcomeUseCase(srsRepository, srsScheduler)
+    val quickDrillGenerator = QuickDrillGenerator()
 
     val speechPlayer = GreekSpeechPlayer(context)
     val sfxPlayer = SfxPlayer()

@@ -21,7 +21,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.AlertDialog
@@ -54,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import de.kleinski.greek4geeks.domain.model.AudioChip
 import de.kleinski.greek4geeks.domain.model.ExampleSentence
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.MiniDialogue
 import de.kleinski.greek4geeks.domain.model.TableCategory
 import de.kleinski.greek4geeks.domain.model.TableCell
 import de.kleinski.greek4geeks.ui.theme.GreekSentenceStyle
@@ -126,6 +130,7 @@ private fun parseSimpleMarkdown(input: String, accentColor: Color): AnnotatedStr
 fun ExampleSentenceCard(
     example: ExampleSentence,
     onSpeak: (String, String?) -> Unit,
+    onPracticeSpeak: ((String, String?) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val extended = LocalExtendedColors.current
@@ -176,6 +181,15 @@ fun ExampleSentenceCard(
                         contentDescription = "Vorlesen",
                         tint = MaterialTheme.colorScheme.primary
                     )
+                }
+                if (onPracticeSpeak != null) {
+                    IconButton(onClick = { onPracticeSpeak(example.el, example.de) }) {
+                        Icon(
+                            imageVector = Icons.Rounded.Mic,
+                            contentDescription = "Nachsprechen",
+                            tint = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
                 }
             }
             if (!example.literalDe.isNullOrBlank()) {
@@ -261,6 +275,152 @@ fun AudioChipsCard(
                                     )
                                 }
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DialogueCard(
+    dialogue: MiniDialogue,
+    onPlayDialogue: (List<Pair<Int, String>>) -> Unit,
+    onSpeakLine: (String, Int) -> Unit,
+    onPracticeSpeak: (String, String?) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val extended = LocalExtendedColors.current
+    var showGerman by remember(dialogue.id) { mutableStateOf(true) }
+
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Rounded.Forum,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = dialogue.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = dialogue.situationDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AssistChip(
+                    onClick = { onPlayDialogue(dialogue.lines.map { it.speakerIndex to it.el }) },
+                    label = { Text("Dialog abspielen") },
+                    leadingIcon = {
+                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                    }
+                )
+                FilterChip(
+                    selected = showGerman,
+                    onClick = { showGerman = !showGerman },
+                    label = { Text("Deutsch") },
+                    leadingIcon = {
+                        Icon(Icons.Rounded.Translate, contentDescription = null, modifier = Modifier.size(16.dp))
+                    }
+                )
+            }
+
+            dialogue.lines.forEach { line ->
+                val isSpeakerA = line.speakerIndex % 2 == 0
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (isSpeakerA) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = if (isSpeakerA) 0.dp else 18.dp,
+                            end = if (isSpeakerA) 18.dp else 0.dp
+                        )
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(
+                            text = line.speaker,
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = if (isSpeakerA) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val styledEl = remember(line.el, line.highlight, extended.endingHighlight) {
+                                buildAnnotatedString {
+                                    val hl = line.highlight
+                                    if (!hl.isNullOrBlank()) {
+                                        val idx = line.el.indexOf(hl)
+                                        if (idx >= 0) {
+                                            append(line.el.substring(0, idx))
+                                            withStyle(
+                                                SpanStyle(
+                                                    color = extended.endingHighlight,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            ) {
+                                                append(hl)
+                                            }
+                                            append(line.el.substring(idx + hl.length))
+                                        } else {
+                                            append(line.el)
+                                        }
+                                    } else {
+                                        append(line.el)
+                                    }
+                                }
+                            }
+                            Text(
+                                text = styledEl,
+                                style = GreekSentenceStyle.copy(fontSize = 17.sp, lineHeight = 24.sp),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(onClick = { onSpeakLine(line.el, line.speakerIndex) }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                    contentDescription = "Zeile anhören",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            IconButton(onClick = { onPracticeSpeak(line.el, line.de) }) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Mic,
+                                    contentDescription = "Zeile nachsprechen",
+                                    tint = MaterialTheme.colorScheme.tertiary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                        if (showGerman) {
+                            Text(
+                                text = line.de,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }

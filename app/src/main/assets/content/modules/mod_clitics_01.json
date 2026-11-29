@@ -228,5 +228,42 @@
       ],
       "explanationDe": "βλέπω verlangt den Akkusativ (Wen sehe ich?): Τον βλέπω."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_clitics_book",
+      "title": "Mini-Dialog: Ein Buch ausleihen",
+      "situationDe": "Eleni und Petros sprechen über ein Buch – achte auf die Wortstellung der kurzen Pronomen!",
+      "lines": [
+        {
+          "speaker": "Ελένη",
+          "speakerIndex": 0,
+          "el": "Πέτρο, διάβασες το νέο βιβλίο; Μου το έδωσε ο Νίκος χθες.",
+          "de": "Petros, hast du das neue Buch gelesen? Nikos hat es mir gestern gegeben.",
+          "highlight": "Μου το έδωσε"
+        },
+        {
+          "speaker": "Πέτρος",
+          "speakerIndex": 1,
+          "el": "Όχι ακόμα! Δώσε μου το για το Σαββατοκύριακο, σε παρακαλώ.",
+          "de": "Noch nicht! Gib es mir bitte fürs Wochenende.",
+          "highlight": "Δώσε μου το"
+        },
+        {
+          "speaker": "Ελένη",
+          "speakerIndex": 0,
+          "el": "Βέβαια, θα σου το φέρω αύριο το πρωί.",
+          "de": "Natürlich, ich bringe es dir morgen früh mit.",
+          "highlight": "σου το"
+        },
+        {
+          "speaker": "Πέτρος",
+          "speakerIndex": 1,
+          "el": "Ευχαριστώ! Μη μου το ξεχάσεις!",
+          "de": "Danke! Vergiss es mir nicht!",
+          "highlight": "Μη μου το"
+        }
+      ]
+    }
   ]
 }

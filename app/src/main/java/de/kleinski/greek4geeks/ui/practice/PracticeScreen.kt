@@ -28,6 +28,7 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -89,6 +90,7 @@ fun PracticeScreen(
     ) -> RecordedReviewSnapshot,
     onMarkUnsure: suspend (RecordedReviewSnapshot) -> Double,
     onSpeak: (String, String?) -> Unit,
+    onPracticeSpeak: (String, String?) -> Unit,
     onPlayFeedbackSfx: (Boolean) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
@@ -370,6 +372,9 @@ fun PracticeScreen(
                     deepExplanationDe = if (deepDiveDefault) exercise.deepExplanationDe else null,
                     onSpeak = {
                         currentEval.speakableSolution?.let { onSpeak(it, exercise.audioRef) }
+                    },
+                    onPracticeSpeak = {
+                        currentEval.speakableSolution?.let { onPracticeSpeak(it, null) }
                     },
                     onMarkUnsure = {
                         val snap = currentEval.snapshot
@@ -841,6 +846,7 @@ private fun FeedbackBanner(
     explanationDe: String,
     deepExplanationDe: String?,
     onSpeak: () -> Unit,
+    onPracticeSpeak: () -> Unit,
     onMarkUnsure: () -> Unit,
     onContinue: () -> Unit
 ) {
@@ -875,6 +881,13 @@ private fun FeedbackBanner(
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                             contentDescription = "Lösung vorlesen",
+                            tint = titleColor
+                        )
+                    }
+                    IconButton(onClick = onPracticeSpeak) {
+                        Icon(
+                            imageVector = Icons.Rounded.Mic,
+                            contentDescription = "Lösung nachsprechen",
                             tint = titleColor
                         )
                     }

@@ -265,5 +265,42 @@
       "distractorTokens": ["διαβάζω", "να"],
       "explanationDe": "διαβάζω bildet den Aorist mit ζ + σ → σ: διάβασα."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_aspect_cafe",
+      "title": "Mini-Dialog: Im Café",
+      "situationDe": "Nikos und Eleni sprechen über Kaffee – achte auf Gewohnheit vs. einmalige Bestellung!",
+      "lines": [
+        {
+          "speaker": "Ελένη",
+          "speakerIndex": 0,
+          "el": "Καλημέρα Νίκο! Θέλεις να πιεις έναν καφέ;",
+          "de": "Guten Morgen Nikos! Möchtest du (jetzt) einen Kaffee trinken?",
+          "highlight": "να πιεις"
+        },
+        {
+          "speaker": "Νίκος",
+          "speakerIndex": 1,
+          "el": "Ναι, ευχαρίστως! Πίνω καφέ κάθε πρωί, αλλά σήμερα δεν ήπια ακόμα.",
+          "de": "Ja, gern! Ich trinke jeden Morgen Kaffee, aber heute habe ich noch keinen getrunken.",
+          "highlight": "Πίνω"
+        },
+        {
+          "speaker": "Ελένη",
+          "speakerIndex": 0,
+          "el": "Τέλεια, θα παραγγείλω δύο καφέδες τώρα.",
+          "de": "Super, ich werde jetzt zwei Kaffee bestellen.",
+          "highlight": "θα παραγγείλω"
+        },
+        {
+          "speaker": "Νίκος",
+          "speakerIndex": 1,
+          "el": "Ευχαριστώ πολύ! Πρέπει να γράψω και ένα σύντομο μήνυμα.",
+          "de": "Vielen Dank! Ich muss auch noch eine kurze Nachricht schreiben.",
+          "highlight": "να γράψω"
+        }
+      ]
+    }
   ]
 }

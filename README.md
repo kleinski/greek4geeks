@@ -8,7 +8,7 @@ Nach dem vollständigen Abschluss des Duolingo-Kurses für Neugriechisch konnte 
 
 Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trainingswerkzeug – ohne Gamification-Lärm, dafür mit klaren Regeln, Alltagsbegriffen, sauberer Typografie und modernem Spaced Repetition.
 
-## Funktionsumfang (v0.1.2 · Content v0.1.2)
+## Funktionsumfang (v0.1.3 · Content v0.1.3)
 
 - **8 Grammatik-Module & 56 Übungen:**
   1. **Verb-Aspekt & Stammbildung** (Verlauf vs. Einmalig, Aorist-Stamm & `να`-Formen)
@@ -31,7 +31,8 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
   - **9 Referenz-Tabellen** inkl. kompletter **Griechisch-Alphabet- & Aussprache-Tabelle** (alle 24 Buchstaben + 8 wichtige Buchstabenpaare, einzeln und im Wort anklickbar).
   - Zuschaltbare deutsche Formen direkt in den Tabellen (**„Deutsch einblenden“**) sowie komplettes **„DE-Übersicht“**-Overlay.
   - Durchsuchbares **Begriffs-Glossar** (12 Kernbegriffe wie *Aorist*, *Imperfektiv*, *Augment* einfach erklärt, jederzeit über `?` erreichbar).
-- **Audio & Hörbeispiele:** Lokale griechische Aussprache über Android Text-to-Speech (`el-GR`), anklickbare Hör-Chips für Konsonanten-Verschmelzungen und optionale Feedback-Töne (mit vorbereitetem `audioRef`-Override für spätere Sprachaufnahmen).
+- **Dynamischer Schnell-Drill (10 Karten):** Unendlich variierte, gemischte Endungs- und Stamm-Drills direkt aus den Referenz-Tabellen (*Gemischt*, *Verben*, *Unregelmäßige*, *Fälle & Nomen*, *Pronomen*, *Schwachstellen*) mit Auto-Vorlesen.
+- **Audio, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen:** Lokale griechische Aussprache über Android TTS (`el-GR`), **5 Alltags-Dialoge** mit 2 unterscheidbaren Stimmen, anklickbare Hör-Chips für Konsonanten-Verschmelzungen sowie optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR`) mit Wort-für-Wort-Trefferanzeige.
 - **Over-the-Air Content-Updates von GitHub:** Die App prüft die `contentVersion` in `manifest.json` gegen GitHub (`main`), validiert neue JSON-Dateien atomar vor der Übernahme und lädt neue Kapitel & Tabellen live nach – ganz ohne APK-Neuinstallation.
 - **Adaptives Material-3-Design:** Smartphone- und Tablet-Layouts (Two-Pane / `NavigationRail`) sowie umschaltbares **Ägäis-Theme** (Light/Dark) und **Material You** (Dynamic Color ab Android 12).
 
@@ -40,7 +41,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 Fertige Android-APKs (Android 8.0+ / API 26+) gibt es direkt unter **[GitHub Releases](https://github.com/kleinski/greek4geeks/releases/latest)**:
 
 ```bash
-adb install -r greek4geeks-0.1.2-android-release.apk
+adb install -r greek4geeks-0.1.3-android-release.apk
 ```
 *(Optional steht im Release auch eine parallel installierbare `*-android-debug.apk` bereit.)*
 

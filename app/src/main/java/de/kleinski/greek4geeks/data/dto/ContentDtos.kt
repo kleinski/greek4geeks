@@ -5,6 +5,7 @@ import de.kleinski.greek4geeks.domain.model.CompactTheory
 import de.kleinski.greek4geeks.domain.model.ContentManifest
 import de.kleinski.greek4geeks.domain.model.ContrastOption
 import de.kleinski.greek4geeks.domain.model.DeepDiveTheory
+import de.kleinski.greek4geeks.domain.model.DialogueLine
 import de.kleinski.greek4geeks.domain.model.ExampleSentence
 import de.kleinski.greek4geeks.domain.model.Exercise
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
@@ -12,6 +13,7 @@ import de.kleinski.greek4geeks.domain.model.GrammarCategory
 import de.kleinski.greek4geeks.domain.model.GrammarConcept
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.MiniDialogue
 import de.kleinski.greek4geeks.domain.model.ModuleSummary
 import de.kleinski.greek4geeks.domain.model.TableCategory
 import de.kleinski.greek4geeks.domain.model.TableCell
@@ -58,6 +60,23 @@ data class TableSummaryDto(
 )
 
 @Serializable
+data class DialogueLineDto(
+    val speaker: String,
+    val speakerIndex: Int = 0,
+    val el: String,
+    val de: String,
+    val highlight: String? = null
+)
+
+@Serializable
+data class MiniDialogueDto(
+    val id: String,
+    val title: String,
+    val situationDe: String,
+    val lines: List<DialogueLineDto>
+)
+
+@Serializable
 data class GrammarModuleDto(
     val schemaVersion: String,
     val id: String,
@@ -66,7 +85,8 @@ data class GrammarModuleDto(
     val summary: String,
     val concepts: List<ConceptDto>,
     val theorySections: List<TheorySectionDto>,
-    val exercises: List<ExerciseDto>
+    val exercises: List<ExerciseDto>,
+    val dialogues: List<MiniDialogueDto> = emptyList()
 )
 
 @Serializable
@@ -360,7 +380,15 @@ fun GrammarModuleDto.toDomain() = GrammarModule(
             }
         )
     },
-    exercises = exercises.map { it.toDomain() }
+    exercises = exercises.map { it.toDomain() },
+    dialogues = dialogues.map { dlg ->
+        MiniDialogue(
+            id = dlg.id,
+            title = dlg.title,
+            situationDe = dlg.situationDe,
+            lines = dlg.lines.map { DialogueLine(it.speaker, it.speakerIndex, it.el, it.de, it.highlight) }
+        )
+    }
 )
 
 fun ExerciseDto.toDomain(): Exercise = when (this) {

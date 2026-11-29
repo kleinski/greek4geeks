@@ -51,6 +51,7 @@ import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
 import de.kleinski.greek4geeks.domain.model.TheorySection
 import de.kleinski.greek4geeks.ui.components.AudioChipsCard
+import de.kleinski.greek4geeks.ui.components.DialogueCard
 import de.kleinski.greek4geeks.ui.components.ExampleSentenceCard
 import de.kleinski.greek4geeks.ui.components.FormattedMarkdownText
 import de.kleinski.greek4geeks.ui.components.GrammarTableCard
@@ -68,6 +69,9 @@ fun LearnScreen(
     onMarkTheoryRead: (String) -> Unit,
     onStartModulePractice: (String) -> Unit,
     onSpeak: (String, String?) -> Unit,
+    onSpeakSpeaker: (String, Int) -> Unit,
+    onPlayDialogue: (List<Pair<Int, String>>) -> Unit,
+    onPracticeSpeak: (String, String?) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val activeModule = modules.firstOrNull { it.id == selectedModuleId }
@@ -100,6 +104,9 @@ fun LearnScreen(
                     onMarkTheoryRead = { onMarkTheoryRead(activeModule.id) },
                     onStartPractice = { onStartModulePractice(activeModule.id) },
                     onSpeak = onSpeak,
+                    onSpeakSpeaker = onSpeakSpeaker,
+                    onPlayDialogue = onPlayDialogue,
+                    onPracticeSpeak = onPracticeSpeak,
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
             }
@@ -123,6 +130,9 @@ fun LearnScreen(
                 onMarkTheoryRead = { onMarkTheoryRead(activeModule.id) },
                 onStartPractice = { onStartModulePractice(activeModule.id) },
                 onSpeak = onSpeak,
+                onSpeakSpeaker = onSpeakSpeaker,
+                onPlayDialogue = onPlayDialogue,
+                onPracticeSpeak = onPracticeSpeak,
                 modifier = modifier.fillMaxSize()
             )
         }
@@ -231,6 +241,9 @@ private fun ModuleTheoryPane(
     onMarkTheoryRead: () -> Unit,
     onStartPractice: () -> Unit,
     onSpeak: (String, String?) -> Unit,
+    onSpeakSpeaker: (String, Int) -> Unit,
+    onPlayDialogue: (List<Pair<Int, String>>) -> Unit,
+    onPracticeSpeak: (String, String?) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDeepDive by remember(module.id, deepDiveDefault) { mutableStateOf(deepDiveDefault) }
@@ -292,7 +305,19 @@ private fun ModuleTheoryPane(
                         section = section,
                         showDeepDive = showDeepDive,
                         tablesById = tablesById,
-                        onSpeak = onSpeak
+                        onSpeak = onSpeak,
+                        onPracticeSpeak = onPracticeSpeak
+                    )
+                }
+            }
+
+            module.dialogues.forEach { dialogue ->
+                item(key = dialogue.id) {
+                    DialogueCard(
+                        dialogue = dialogue,
+                        onPlayDialogue = onPlayDialogue,
+                        onSpeakLine = onSpeakSpeaker,
+                        onPracticeSpeak = onPracticeSpeak
                     )
                 }
             }
@@ -327,7 +352,8 @@ private fun TheorySectionBlock(
     section: TheorySection,
     showDeepDive: Boolean,
     tablesById: Map<String, GrammarTable>,
-    onSpeak: (String, String?) -> Unit
+    onSpeak: (String, String?) -> Unit,
+    onPracticeSpeak: (String, String?) -> Unit
 ) {
     var showPitfalls by remember(section.id) { mutableStateOf(false) }
 
@@ -480,7 +506,11 @@ private fun TheorySectionBlock(
 
         // Examples
         section.examples.forEach { ex ->
-            ExampleSentenceCard(example = ex, onSpeak = onSpeak)
+            ExampleSentenceCard(
+                example = ex,
+                onSpeak = onSpeak,
+                onPracticeSpeak = onPracticeSpeak
+            )
         }
 
         // Embedded Tables

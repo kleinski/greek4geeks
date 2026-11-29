@@ -2,6 +2,7 @@ package de.kleinski.greek4geeks.ui.home
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,13 +12,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -35,6 +41,7 @@ import de.kleinski.greek4geeks.domain.model.GrammarCategory
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsItemType
+import de.kleinski.greek4geeks.domain.usecase.QuickDrillFocus
 import kotlin.math.max
 import kotlin.math.min
 
@@ -48,6 +55,7 @@ fun HomeScreen(
     isSyncingContent: Boolean,
     onSyncContent: () -> Unit,
     onStartDueReview: () -> Unit,
+    onStartQuickDrill: (QuickDrillFocus) -> Unit,
     onOpenModule: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -145,6 +153,56 @@ fun HomeScreen(
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null)
                         Spacer(Modifier.padding(horizontal = 3.dp))
                         Text(if (dueCount > 0) "Wiederholung starten" else "Freies Training starten")
+                    }
+                }
+            }
+        }
+
+        // Quick-Drill Card (Interleaved rapid-fire repetition)
+        item {
+            Surface(
+                modifier = Modifier
+                    .widthIn(max = 720.dp)
+                    .fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.Bolt,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = "Schnell-Drill (10 Karten)",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Text(
+                        text = "Gemischte Endungs- und Stamm-Automatisierung mit Auto-Vorlesen & Nachsprechen.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        QuickDrillFocus.entries.forEach { focus ->
+                            AssistChip(
+                                onClick = { onStartQuickDrill(focus) },
+                                label = { Text(focus.labelDe) }
+                            )
+                        }
                     }
                 }
             }

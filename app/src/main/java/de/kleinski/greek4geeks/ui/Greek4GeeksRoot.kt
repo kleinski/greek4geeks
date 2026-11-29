@@ -42,6 +42,11 @@ import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
 import de.kleinski.greek4geeks.domain.usecase.PracticeItem
+import de.kleinski.greek4geeks.domain.usecase.QuickDrillCard
+import de.kleinski.greek4geeks.domain.usecase.QuickDrillFocus
+import de.kleinski.greek4geeks.ui.components.SpeakPracticeDialog
+import de.kleinski.greek4geeks.ui.components.SpeakPracticeRequest
+import de.kleinski.greek4geeks.ui.drill.QuickDrillScreen
 import de.kleinski.greek4geeks.ui.home.HomeScreen
 import de.kleinski.greek4geeks.ui.learn.LearnScreen
 import de.kleinski.greek4geeks.ui.onboarding.OnboardingWizardDialog
@@ -79,6 +84,8 @@ fun Greek4GeeksRoot(
     var selectedModuleId by remember { mutableStateOf<String?>(null) }
     var selectedTableId by remember { mutableStateOf<String?>(null) }
     var activePracticeItems by remember { mutableStateOf<List<PracticeItem>?>(null) }
+    var activeQuickDrill by remember { mutableStateOf<Pair<QuickDrillFocus, List<QuickDrillCard>>?>(null) }
+    var speakPracticeRequest by remember { mutableStateOf<SpeakPracticeRequest?>(null) }
     var showSettings by remember { mutableStateOf(false) }
     var showGlossaryDialog by remember { mutableStateOf(false) }
     var forceShowOnboarding by remember { mutableStateOf(false) }
@@ -143,6 +150,40 @@ fun Greek4GeeksRoot(
     val tablesById = remember(tables) { tables.associateBy { it.id } }
     val isExpanded = windowWidthSizeClass != WindowWidthSizeClass.Compact
 
+    // Focus Mode: Quick Drill Screen
+    val quickDrillState = activeQuickDrill
+    if (quickDrillState != null) {
+        val (drillFocus, drillCards) = quickDrillState
+        QuickDrillScreen(
+            focus = drillFocus,
+            cards = drillCards,
+            onSpeak = { text -> container.speechPlayer.speak(text) },
+            onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) },
+            onPlayFeedbackSfx = { ok ->
+                if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                else container.sfxPlayer.playWrong(settings.sfxEnabled)
+            },
+            onRestart = {
+                val fresh = container.quickDrillGenerator.generate(
+                    tables = tables,
+                    focus = drillFocus,
+                    srsCards = allCards,
+                    count = 10
+                )
+                activeQuickDrill = drillFocus to fresh
+            },
+            onClose = { activeQuickDrill = null }
+        )
+        speakPracticeRequest?.let { req ->
+            SpeakPracticeDialog(
+                request = req,
+                onSpeakTarget = { container.speechPlayer.speak(it) },
+                onDismiss = { speakPracticeRequest = null }
+            )
+        }
+        return
+    }
+
     // Focus Mode: Practice Screen takes full viewport without navigation chrome
     val practiceItems = activePracticeItems
     if (practiceItems != null) {
@@ -168,12 +209,20 @@ fun Greek4GeeksRoot(
                 ).intervalDays
             },
             onSpeak = { text, audioRef -> container.speechPlayer.speak(text, audioRef) },
+            onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) },
             onPlayFeedbackSfx = { ok ->
                 if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
                 else container.sfxPlayer.playWrong(settings.sfxEnabled)
             },
             onClose = { activePracticeItems = null }
         )
+        speakPracticeRequest?.let { req ->
+            SpeakPracticeDialog(
+                request = req,
+                onSpeakTarget = { container.speechPlayer.speak(it) },
+                onDismiss = { speakPracticeRequest = null }
+            )
+        }
         return
     }
 
@@ -260,6 +309,15 @@ fun Greek4GeeksRoot(
                                             .buildDueSession(System.currentTimeMillis())
                                     }
                                 },
+                                onStartQuickDrill = { focus ->
+                                    val cards = container.quickDrillGenerator.generate(
+                                        tables = tables,
+                                        focus = focus,
+                                        srsCards = allCards,
+                                        count = 10
+                                    )
+                                    activeQuickDrill = focus to cards
+                                },
                                 onOpenModule = { modId ->
                                     selectedModuleId = modId
                                     currentTab = TopTab.LEARN
@@ -285,7 +343,10 @@ fun Greek4GeeksRoot(
                                             .buildModuleSession(modId)
                                     }
                                 },
-                                onSpeak = { text, audioRef -> container.speechPlayer.speak(text, audioRef) }
+                                onSpeak = { text, audioRef -> container.speechPlayer.speak(text, audioRef) },
+                                onSpeakSpeaker = { text, speakerIdx -> container.speechPlayer.speak(text, speakerIndex = speakerIdx) },
+                                onPlayDialogue = { lines -> container.speechPlayer.speakDialogue(lines) },
+                                onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) }
                             )
 
                             TopTab.REFERENCE -> ReferenceScreen(
@@ -348,6 +409,14 @@ fun Greek4GeeksRoot(
                 forceShowOnboarding = false
                 scope.launch { container.settingsRepository.setOnboardingCompleted(true) }
             }
+        )
+    }
+
+    speakPracticeRequest?.let { req ->
+        SpeakPracticeDialog(
+            request = req,
+            onSpeakTarget = { container.speechPlayer.speak(it) },
+            onDismiss = { speakPracticeRequest = null }
         )
     }
 }

@@ -41,6 +41,7 @@ if [ -z "${JAVA_HOME:-}" ] || [ ! -d "$JAVA_HOME" ]; then
     elif [ -d "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" ]; then
         export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
     elif /usr/libexec/java_home -v 17 >/dev/null 2>&1; then
+        # shellcheck disable=SC2155
         export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
     fi
 fi

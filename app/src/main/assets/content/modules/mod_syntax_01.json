@@ -173,5 +173,42 @@
       "extraDistractors": ["όχι", "πού"],
       "explanationDe": "μην (nach να/Verbot), που (Relativsatz), αν (Bedingung)."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_syntax_plans",
+      "title": "Mini-Dialog: Wochenendpläne",
+      "situationDe": "Sofia und Dimitris planen den Samstag – mit δεν, μην, αν und που.",
+      "lines": [
+        {
+          "speaker": "Σοφία",
+          "speakerIndex": 0,
+          "el": "Αν έχει καλό καιρό αύριο, πάμε στη θάλασσα;",
+          "de": "Wenn morgen gutes Wetter ist, fahren wir ans Meer?",
+          "highlight": "Αν"
+        },
+        {
+          "speaker": "Δημήτρης",
+          "speakerIndex": 1,
+          "el": "Ναι! Αλλά αν βρέξει, δεν θα πάμε. Μπορούμε να πάμε στο καφέ που ξέρεις.",
+          "de": "Ja! Aber falls es regnet, fahren wir nicht. Wir können in das Café gehen, das du kennst.",
+          "highlight": "που"
+        },
+        {
+          "speaker": "Σοφία",
+          "speakerIndex": 0,
+          "el": "Τέλεια! Πρέπει να μην ξεχάσω την ομπρέλα μου.",
+          "de": "Super! Ich darf meinen Regenschirm nicht vergessen.",
+          "highlight": "να μην"
+        },
+        {
+          "speaker": "Δημήτρης",
+          "speakerIndex": 1,
+          "el": "Μην ανησυχείς, έχω εγώ δύο ομπρέλες στο αυτοκίνητο!",
+          "de": "Mach dir keine Sorgen, ich habe zwei Schirme im Auto!",
+          "highlight": "Μην"
+        }
+      ]
+    }
   ]
 }

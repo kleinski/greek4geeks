@@ -3,6 +3,15 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.3] - 2026-11-29 — Schnell-Drill, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen
+
+### Neu: Aktive Repetition & Sprech-Training
+- **Dynamischer Schnell-Drill-Modus (10 Karten):** Generiert unendlich variierte, gemischte Endungs- und Stamm-Drills direkt aus allen Grammatik-Tabellen (*Gemischt*, *Verben*, *Unregelmäßige*, *Fälle & Nomen*, *Pronomen* sowie *Schwachstellen* auf FSRS-Basis) – inklusive umschaltbarem **Auto-Vorlesen**.
+- **Mini-Dialoge mit 2 Stimmen:** 5 alltagsnahe 4-Zeilen-Dialoge (u. a. *Im Café*, *Nach dem Wochenende*, *Morgenroutine*, *Buch ausleihen*, *Wochenendpläne*) direkt in den Modulen. `GreekSpeechPlayer` spielt komplette Dialoge sequentiell mit zwei unterscheidbaren griechischen Stimmen/Tonlagen ab.
+- **Mikrofon-Nachsprechen (`el-GR` Speech-to-Text):** Optionaler Mikrofon-Button an Beispielsätzen, Dialogzeilen, Schnell-Drills und gelösten Übungen. Erkennt dein gesprochenes Griechisch und zeigt direkt Wort für Wort an, was korrekt erkannt wurde.
+
+---
+
 ## [0.1.2] - 2026-11-29 — Optimierte Release-APK & parallele Debug-APK
 
 ### Build & Verteilung

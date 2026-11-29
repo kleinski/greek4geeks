@@ -184,5 +184,42 @@
       "distractorTokens": ["πάμε", "ήρθαμε"],
       "explanationDe": "πάω bildet in der Vergangenheit πήγα → 1. Pl. πήγαμε."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_aspect2_weekend",
+      "title": "Mini-Dialog: Nach dem Wochenende",
+      "situationDe": "Anna und Kostas erzählen von gestern – mit unregelmäßigen Vergangenheitsformen.",
+      "lines": [
+        {
+          "speaker": "Άννα",
+          "speakerIndex": 0,
+          "el": "Τι έκανες χθες, Κώστα; Πήγες στο σινεμά;",
+          "de": "Was hast du gestern gemacht, Kostas? Bist du ins Kino gegangen?",
+          "highlight": "Πήγες"
+        },
+        {
+          "speaker": "Κώστας",
+          "speakerIndex": 1,
+          "el": "Ναι! Είδα μια πολύ ωραία ελληνική ταινία και μετά φάγαμε μαζί.",
+          "de": "Ja! Ich habe einen sehr schönen griechischen Film gesehen und danach haben wir zusammen gegessen.",
+          "highlight": "Είδα"
+        },
+        {
+          "speaker": "Άννα",
+          "speakerIndex": 0,
+          "el": "Τέλεια! Ήρθε και η Μαρία;",
+          "de": "Toll! Kam Maria auch?",
+          "highlight": "Ήρθε"
+        },
+        {
+          "speaker": "Κώστας",
+          "speakerIndex": 1,
+          "el": "Όχι, μου είπε ότι είχε πολλή δουλειά, αλλά θα έρθει αύριο.",
+          "de": "Nein, sie hat mir gesagt, dass sie viel Arbeit hatte, aber sie wird morgen kommen.",
+          "highlight": "είπε"
+        }
+      ]
+    }
   ]
 }
