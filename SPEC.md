@@ -179,7 +179,8 @@ app/src/main/assets/content/
 - **Atomarer Download:** Alle referenzierten Dateien werden zuerst in `content_cache_staging` geladen und komplett per `kotlinx.serialization` validiert; erst danach erfolgt der atomare Wechsel in `content_cache` samt Live-Reload der UI ohne App-Neustart.
 - **Stabilitäts-Regel:** Alle IDs (`module.id`, `concept.id`, `table.id`, `exercise.id`) sind immutable, sprechende Kennungen, sodass der lokale Room-Lernfortschritt bei Content-Updates dauerhaft erhalten bleibt.
 
-Die formalen JSON-Schemas (Draft 2020-12) liegen im Projekt unter:
+Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Agenten & Beitragende liegen im Projekt unter:
+- [CONTENTCONTRIBUTION.md](file:///Users/kleinski/DEVEL/greek4geeks/CONTENTCONTRIBUTION.md) *(Vorlagen, Regeln, ID-Konventionen & OTA-Checkliste zum direkten Ergänzen neuer Inhalte)*
 - [manifest.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/manifest.schema.json)
 - [module.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/module.schema.json)
 - [table.schema.json](file:///Users/kleinski/DEVEL/greek4geeks/schemas/table.schema.json)

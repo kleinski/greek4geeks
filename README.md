@@ -69,6 +69,7 @@ adb install -r greek4geeks-0.1.5-android-release.apk
 - **Modulare Lerninhalte:** JSON-Dateien unter `app/src/main/assets/content/` (`manifest.json`, `glossary.json`, `modules/`, `tables/`, `vocab/`), live aktualisierbar über GitHub.
 - **Spezifikation:** [SPEC.md](SPEC.md)
 - **Design-System:** [DESIGN.md](DESIGN.md)
+- **Content-Beiträge (für KI-Agenten & Beitragende):** [CONTENTCONTRIBUTION.md](CONTENTCONTRIBUTION.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **JSON-Schemas (Draft 2020-12):** [schemas/manifest.schema.json](schemas/manifest.schema.json), [schemas/module.schema.json](schemas/module.schema.json), [schemas/table.schema.json](schemas/table.schema.json)
 
