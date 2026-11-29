@@ -117,16 +117,11 @@ Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Ein
   - Primärer Button **„Weiter“**.
 - **Session-Abschluss:** Ruhige Zusammenfassung (gelöste Aufgaben, betroffene Konzepte, nächster FSRS-Wiederholungszeitraum).
 
-### 5.4 Screen 4: Nachschlagen (Referenz)
-- **Suchleiste** oben (filtert Tabellen-Titel, Lemmata und Konzepte in Echtzeit) + horizontale **Kategorie-Filter-Chips** (*Alle*, *Verben*, *Nomen*, *Pronomen*, *Regeln*).
-- **Tabellen-Detailansicht:**
-  - Kopf mit Lemma (z. B. `γράφω` – *schreiben*) und Grammatikklasse (*Konjugation A*).
-  - Sauber ausgerichtete Tabelle mit farbig hervorgehobenen Endungen; **Tap auf jede Zelle** spricht die Form per TTS vor und zeigt bei Bedarf eine Fußnote (z. B. Akzentverschiebung).
-  - Darunter kompakte Hinweise + optional `deepDiveNotes`.
-  - Action-Button: **„Tabelle jetzt drillen“** (springt direkt in `TABLE_DRILL`-Übungen zu dieser Tabelle).
+### 5.4 Screen 4: Nachschlagen (Referenz, Alphabet & Glossar)
+- **Suchleiste** oben + horizontale **Kategorie-Filter-Chips** (*Alle*, *Glossar*, *Alphabet & Laute*, *Verben*, *Nomen*, *Pronomen*).
+- **Begriffs-Glossar:** Zusätzlich jederzeit aus jedem Screen über das **`?`-Icon** in der TopAppBar erreichbar.
+- **Tabellen-Detailansicht:** Fixierte linke Zeilen-Spalte, farbig hervorgehobene Endungen, **„Deutsch einblenden“**-Toggle + **„DE-Übersicht“**-Overlay, Tap auf jede Zelle = Vorlesen (TTS) + Fußnoten-Hinweis, Button **„Tabelle jetzt drillen“** (bei Grammatik-Tabellen).
 
-### 5.5 Einstellungen (Modal / Screen)
-- **Darstellung:** Theme (`Ägäis` / `Material You`), Helligkeit (`System` / `Hell` / `Dunkel`).
-- **Didaktik:** Standard-Ebene (`Kompakt` / `Vertiefung immer einblenden`).
-- **Audio:** Griechische TTS-Geschwindigkeit (`0.75x` / `1.0x`), Test-Button (*„Καλημέρα!“*) mit Status-Check der `el-GR`-Stimme, UI-Feedback-Sounds (`An` / `Aus`).
-- **Info:** App-Version (`0.1.0`), Content-Version & Schema-Version aus `manifest.json`.
+### 5.5 Einstellungen & Einführungs-Wizard
+- **Einstellungen:** Theme (`Ägäis` / `Material You`), Helligkeit (`System` / `Hell` / `Dunkel`), Standard-Ebene (`Kompakt` / `Vertiefung`), Audio (TTS-Geschwindigkeit, Test-Button, Feedback-Töne), **Lerninhalte (GitHub-Update)** mit aktuellem Stand (*App-Paket* vs. *Online-Update*) & **„Nach neuen Inhalten suchen“**, **„Einführung erneut anzeigen“**, Versions-Info (`0.1.3`).
+- **Einführungs-Wizard (`OnboardingWizardDialog`):** 4-stufiger Einstiegs-Dialog beim Erststart mit Fortschrittspunkten, *Überspringen*, *Zurück* und *Weiter / Los geht’s*.
