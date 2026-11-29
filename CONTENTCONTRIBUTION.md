@@ -31,6 +31,23 @@ uv run scripts/add_content.py generate glossary "Imperativ & Partizip" --provide
 Unterstützte Inhaltstypen: `vocab`, `exercises`, `module`, `table`, `glossary`.
 Optionales `--push` veröffentlicht anschließend direkt über `scripts/push_content.sh` (nur nach ausdrücklicher Freigabe nutzen).
 
+### Alternative: Lokaler MCP-Server (`scripts/mcp_content_server.py`)
+
+Für Agenten, die MCP unterstützen (Agy, Codex, Pi, Hermes, Claude Desktop), steht dieselbe Logik auch als **stdio-MCP-Server** bereit – ganz ohne Shell-Escaping:
+
+```json
+{
+  "mcpServers": {
+    "greek4geeks-content": {
+      "command": "uv",
+      "args": ["run", "/Users/kleinski/DEVEL/greek4geeks/scripts/mcp_content_server.py"]
+    }
+  }
+}
+```
+
+Bereitgestellte MCP-Tools: `inspect_content`, `get_content_template`, `add_vocab_set`, `add_exercises`, `add_glossary_entries`, `add_table`, `add_module` und `run_content_tests`.
+
 ---
 
 ## 1. Goldene Regeln (Unverhandelbare Invarianten)

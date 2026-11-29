@@ -89,6 +89,9 @@ adb install -r greek4geeks-0.1.5-android-release.apk
 uv run scripts/add_content.py inspect
 uv run scripts/add_content.py generate vocab "Gesundheit & Apotheke" --provider omlx
 
+# Oder als lokalen stdio-MCP-Server starten (siehe CONTENTCONTRIBUTION.md)
+uv run scripts/mcp_content_server.py
+
 # Reine Content-Updates prüfen & auf GitHub main pushen (OTA-Update für installierte Apps)
 ./scripts/push_content.sh "content: neue Lektionen"
 
