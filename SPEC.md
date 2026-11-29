@@ -1,6 +1,6 @@
-# greek4geeks – Spezifikation (v0.1.2)
+# greek4geeks – Spezifikation (v0.1.3)
 
-> **Aktueller Stand:** App **`0.1.2`** · Content **`0.1.2`** · JSON-Schema **`0.1.0`**
+> **Aktueller Stand:** App **`0.1.3`** · Content **`0.1.3`** · JSON-Schema **`0.1.0`**
 
 ## 1. Ziel & Leitbild
 
@@ -30,7 +30,7 @@ Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipie
 - **Keine harten Sperren:** Alle Module, Tabellen und Übungen sind ab dem ersten Start frei zugänglich.
 - Direkter Einstieg aus jedem Modul in das zugehörige Training („Modul trainieren“) sowie aus jeder Grammatik-Tabelle in passende Tabellen-Drills.
 
-### 2.3 Grammatik-Module (Stand Content `0.1.2` – 8 Module, 56 Übungen)
+### 2.3 Grammatik-Module (Stand Content `0.1.3` – 8 Module, 56 Übungen, 5 Dialoge)
 
 | Nr. | Modul-ID | Schwerpunkt | Inhaltlicher Fokus |
 | :--- | :--- | :--- | :--- |
@@ -80,11 +80,12 @@ Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstü
 
 ---
 
-## 4. Audio-Konzept
+## 4. Audio-, Dialog- & Sprech-Konzept
 
-- **Griechische Aussprache (`GreekSpeechPlayer`):** Lokales **Android Text-to-Speech (`Locale("el", "GR")`)** für Beispielsätze, gelöste Übungssätze, Tabellenzellen (mit optionalem `speakText`-Override) und anklickbare **Hör-Chips (`audioChips`)**. Konfigurierbares Sprechtempo (`0.75×`, `0.92×`, `1.05×`) und Test-Button (*„Καλημέρα!“*) inkl. Stimmen-Statusprüfung in den Einstellungen.
+- **Griechische Aussprache & 2-Stimmen-Dialoge (`GreekSpeechPlayer`):** Lokales **Android Text-to-Speech (`Locale("el", "GR")`)** für Beispielsätze, gelöste Übungssätze, Tabellenzellen (mit optionalem `speakText`-Override) und anklickbare **Hör-Chips (`audioChips`)**. Für **Mini-Dialoge** (Sprecher A / B) wählt `GreekSpeechPlayer` automatisch zwei installierte `el-GR`-Stimmen (bzw. unterscheidet bei nur 1 Offline-Stimme per dezenter Tonhöhen-Variation) und spielt Dialoge sequentiell ab. Konfigurierbares Sprechtempo (`0.75×`, `0.92×`, `1.05×`) und Test-Button (*„Καλημέρα!“*) in den Einstellungen.
+- **Optionales Mikrofon-Nachsprechen (`GreekSpeechRecognizer` + `SpeechMatchEvaluator`):** Über das Mikrofon-Icon neben Beispielsätzen, Dialogzeilen, Schnell-Drills und gelösten Übungen (`RECORD_AUDIO` Runtime-Permission) lässt sich Griechisch laut nachsprechen. Die Erkennung (`el-GR`) wird Tonos- und Zeichensetzungs-normalisiert Wort für Wort gegen den Zielsatz geprüft.
 - **Spätere Sprachaufnahmen vorbereitet:** Jedes Beispiel/Item im JSON besitzt ein optionales Feld `audioRef`, sodass gebündelte oder nachgeladene `.ogg`-Dateien künftig Vorrang vor TTS erhalten können.
-- **UI-Feedback-Sounds (`SfxPlayer`):** Dezente, in den Einstellungen abschaltbare Rückmeldetöne bei richtiger/falscher Antwort (aktuell über Android `ToneGenerator`; CC0-`.ogg`-Assets bei Bedarf über [fetch_freesound_cc0.py](file:///Users/kleinski/DEVEL/greek4geeks/utils/fetch_freesound_cc0.py) nachrüstbar).
+- **UI-Feedback-Sounds (`SfxPlayer`):** Dezente, in den Einstellungen abschaltbare Rückmeldetöne bei richtiger/falscher Antwort.
 
 ---
 
@@ -108,7 +109,7 @@ app/src/main/java/de/kleinski/greek4geeks/
 │   ├── model/                 # GrammarModels, SrsModels, ContentSyncModels
 │   ├── repository/            # ContentRepository, SrsRepository, ProgressRepository, SettingsRepository
 │   ├── srs/                   # SrsScheduler + FsrsScheduler (FSRS v4.5)
-│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase
+│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase, QuickDrillGenerator, SpeechMatchEvaluator
 ├── data/
 │   ├── dto/                   # kotlinx.serialization DTOs & Domain-Mapper
 │   ├── local/
@@ -118,14 +119,15 @@ app/src/main/java/de/kleinski/greek4geeks/
 │   ├── remote/                # ContentSyncManager + SemVerComparator (GitHub OTA Sync)
 │   └── repository/            # ContentRepositoryImpl, SrsRepositoryImpl, ProgressRepositoryImpl
 ├── core/
-│   └── audio/                 # GreekSpeechPlayer (Android TTS el-GR), SfxPlayer
+│   └── audio/                 # GreekSpeechPlayer (Multi-Voice TTS el-GR), GreekSpeechRecognizer (STT el-GR), SfxPlayer
 └── ui/
     ├── Greek4GeeksRoot.kt     # Adaptive Navigation (BottomBar / NavigationRail) & Root-State
     ├── theme/                 # Ägäis Light/Dark + Material You (API 31+) + ExtendedColors
-    ├── components/            # FormattedMarkdownText, ExampleSentenceCard, AudioChipsCard, GrammarTableCard (+ DE-Overlay)
-    ├── home/                  # Start-Dashboard: OTA-Banner, fällige FSRS-Karten, Schwerpunkte
-    ├── learn/                 # Modul-Liste & Theorie-Ansicht (Kompakt/Vertiefung, Two-Pane auf Tablet)
-    ├── practice/              # Fokus-Übungs-Runner (4 Formate, Feedback-Banner, Session-Auswertung)
+    ├── components/            # FormattedMarkdownText, ExampleSentenceCard, AudioChipsCard, DialogueCard, GrammarTableCard (+ DE-Overlay), SpeakPracticeDialog
+    ├── drill/                 # QuickDrillScreen (dynamischer 10-Karten-Schnell-Drill)
+    ├── home/                  # Start-Dashboard: OTA-Banner, fällige FSRS-Karten, Schnell-Drill, Schwerpunkte
+    ├── learn/                 # Modul-Liste & Theorie-Ansicht (Kompakt/Vertiefung, Dialoge, Two-Pane auf Tablet)
+    ├── practice/              # Fokus-Übungs-Runner (4 Formate, Feedback-Banner + Mic, Session-Auswertung)
     ├── reference/             # Nachschlage-Tab (Tabellen, Alphabet, Glossar-Tab & Glossar-Dialog)
     ├── onboarding/            # 4-stufiger Einführungs-Wizard
     └── settings/              # Einstellungen (Theme, Helligkeit, Vertiefung, Audio, GitHub-Sync)
@@ -173,19 +175,14 @@ Die formalen JSON-Schemas (Draft 2020-12) liegen im Projekt unter:
 
 ## 6. Release-Stand & Roadmap
 
-### Umgesetzt (`0.1.0` – `0.1.2`)
+### Umgesetzt (`0.1.0` – `0.1.3`)
 - Adaptives Material-3-UI (Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
-- Hybrid-Lernpfad (8 Module, 56 Übungen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
+- Hybrid-Lernpfad (8 Module, 56 Übungen, 5 Mini-Dialoge mit 2 Stimmen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
 - Nachschlage-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
-- Alle 4 Tap-Übungsformate + FSRS in Room (Konzept- & Item-basiert, automatisch + „War unsicher“).
-- Android TTS (`el-GR`) mit Tempo-Auswahl + optionale Feedback-Töne.
+- Alle 4 Tap-Übungsformate + **dynamischer Schnell-Drill** (10 Karten, 6 Fokus-Modi inkl. FSRS-Schwachstellen & Auto-Vorlesen) + FSRS in Room (Konzept- & Item-basiert, automatisch + „War unsicher“).
+- Android TTS (`el-GR`) mit 2-Stimmen-Dialogen & Tempo-Auswahl + optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR` mit Wort-für-Wort-Trefferanzeige) + optionale Feedback-Töne.
 - GitHub Over-the-Air Content-Sync (atomarer Cache, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
-- Automatisierte Release- & Content-Push-Pipeline (optimierte Release-APK + optionale Debug-APK).
-
-### Nächster Ausbauschritt (`0.1.3` – abgestimmt)
-- **Dynamischer Schnell-Drill-Modus:** Generiert 10–15 schnelle Abruf-Impulse direkt aus den Referenz-Tabellen (*Gemischt / Verben / Unregelmäßige / Fälle / Pronomen*, inkl. Schwachstellen-Fokus & optionalem Auto-Vorlesen).
-- **Mini-Dialoge mit 2 Stimmen:** Kurze Alltagsdialoge (2–4 Zeilen) in den Modulen (`dialogues`-Feld, `0.1.x`-kompatibel) mit automatischer Stimmen-/Tonlagen-Trennung (Sprecher A / B).
-- **Optionales Mikrofon-Nachsprechen (`SpeechRecognizer` `el-GR`):** Optionaler Mic-Button an Beispielsätzen, Dialogen und gelösten Übungen mit fehlertolerantem Wort-für-Wort-Treffer-Feedback.
+- Automatisierte Release- & Content-Push-Pipeline (optimierte R8-Release-APK ~1,6 MB + optionale Debug-APK).
 
 ### Geplant für `0.2.0+`
 - Freies griechisches Tippen (`FREE_TEXT`) inkl. konfigurierbarer Tonos-Strenge.

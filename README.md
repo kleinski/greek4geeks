@@ -8,6 +8,18 @@ Nach dem vollständigen Abschluss des Duolingo-Kurses für Neugriechisch konnte 
 
 Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trainingswerkzeug – ohne Gamification-Lärm, dafür mit klaren Regeln, Alltagsbegriffen, sauberer Typografie und modernem Spaced Repetition.
 
+## Einblicke
+
+### Smartphone (Ägäis Light Mode)
+*Start-Dashboard (FSRS & Schnell-Drill), Theorie mit Vertiefung-Toggle sowie Fokus-Übung mit Regel-Feedback & „War unsicher“-Option*
+
+![greek4geeks Smartphone – Ägäis Light Mode](docs/screenshots/smartphone_light.jpg)
+
+### Tablet (Ägäis Dark Mode)
+*Adaptives Two-Pane-Nachschlagewerk mit NavigationRail & Endungs-Highlighting sowie zentrierter Satzbau-Fokusmodus*
+
+![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark.jpg)
+
 ## Funktionsumfang (v0.1.3 · Content v0.1.3)
 
 - **8 Grammatik-Module & 56 Übungen:**

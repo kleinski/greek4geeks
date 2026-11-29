@@ -1,4 +1,4 @@
-# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.0)
+# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.3)
 
 Dieses Dokument definiert das visuelle Fundament für `greek4geeks` (Jetpack Compose + Material 3). Es dient als Ausgangspunkt für das Basis-Design, das anschließend Screen für Screen verfeinert wird.
 
@@ -83,21 +83,25 @@ Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Ein
 
 ---
 
-## 5. Screen-für-Screen Blueprint (`0.1.0`)
+## 5. Screen-für-Screen Blueprint (`0.1.3`)
 
 ### 5.1 Screen 1: Start (Dashboard)
+- **Optionales GitHub-Update-Banner:** Erscheint dezent ganz oben, sobald auf GitHub eine neuere `contentVersion` verfügbar ist (Direkt-Button **„Laden“** ohne App-Neustart).
 - **Hero-Card „Fällige Wiederholungen“:** Zeigt Anzahl fälliger FSRS-Items + geschätzte Dauer (z. B. *„8 Konzepte fällig · ca. 4 Min.“*) und einen klaren primären Button **„Wiederholung starten“**. Sind 0 fällig: ruhiger Leerzustand mit Button *„Freies Training starten“*.
-- **Card „Empfohlener nächster Schritt“:** Verlinkt das nächste noch nicht abgeschlossene Modul im Hybrid-Lernpfad.
-- **Schwerpunkt-Übersicht (4 kompakte Kacheln/Zeilen):** Verb-Aspekt, Passiv/Mediopassiv, Deklination & Fälle, Klitische Pronomen – jeweils mit schlichtem Beherrschungsgrad (FSRS-Stabilität) und Direkt-Sprung.
+- **Card „Schnell-Drill (10 Karten)“:** Horizontale Fokus-Chips (*Gemischt*, *Verben*, *Unregelmäßige*, *Fälle & Nomen*, *Pronomen*, *Schwachstellen*) für schnelle Endungs- und Stamm-Automatisierung.
+- **Card „Empfohlener nächster Schritt“:** Verlinkt das nächste noch nicht gelesene Modul im Hybrid-Lernpfad.
+- **Schwerpunkt-Übersicht (4 kompakte Zeilen):** Verb-Aspekt, Passiv/Mediopassiv, Deklination & Fälle, Klitische Pronomen – jeweils mit schlichtem Beherrschungsgrad (FSRS-Stabilität) und Direkt-Sprung.
 
 ### 5.2 Screen 2: Lernen (Modul-Liste & Theorie)
-- **Modul-Liste:** Sortiert nach empfohlener Reihenfolge (dezenter Index `01`, `02`, …), aber **ohne Sperrsymbole**. Jede Karte zeigt Titel, Kategorie-Chip, Lesestatus und FSRS-Status.
+- **Modul-Liste:** Sortiert nach empfohlener Reihenfolge (dezenter Index `01`–`08`), aber **ohne Sperrsymbole**. Jede Karte zeigt Titel, Kategorie-Chip und Lesestatus.
 - **Theorie-Ansicht:**
   - TopAppBar mit **Vertiefung-Toggle** (FilterChip `Vertiefung` – schaltet alle `deepDive`-Blöcke der Seite sanft ein/aus).
   - Sektionen mit kompaktem Regeltext, **Merksatz-Box** (`keyTakeaways`) und aufklappbaren **Stolperfallen** (`commonPitfalls`).
-  - **Beispiel-Karten:** Griechischer Satz (mit farbigem Highlight), TTS-Play-Button rechts, wörtliche Glosse, deutsche Übersetzung.
-  - **Eingebettete Tabellen:** Direkt lesbar mit Stamm-/Endungs-Hervorhebung und Link in die Vollbild-Referenz.
-  - Fester unterer CTA: **„Modul trainieren“** (startet Session zu den Konzepten dieses Moduls).
+  - **Anklickbare Hör-Chips (`AudioChipsCard`):** Interaktive Laut-Pills (z. B. `π / β / φ + σ → ψ`) zum direkten Anhören von Konsonanten-Verschmelzungen und Stammwechseln.
+  - **Beispiel-Karten:** Griechischer Satz (mit farbigem Highlight), **TTS-Play-Button** und **Mikrofon-Button** (Nachsprechen) rechts, wörtliche Glosse, deutsche Übersetzung.
+  - **Mini-Dialoge (`DialogueCard`):** 2-Stimmen-Sprechblasen (Sprecher A links in Ägäis-Tönung, Sprecher B rechts in warmem Surface), Button **„Dialog abspielen“**, **„Deutsch“**-Toggle sowie Play- & Mic-Button pro Zeile.
+  - **Eingebettete Tabellen:** Mit fixierter linker Spalte, Endungs-Highlighting, **„Deutsch einblenden“**-Toggle und **„DE-Übersicht“**-Overlay.
+  - Fester unterer CTA: **„Modul trainieren“**.
 
 ### 5.3 Screen 3: Übungs-Runner (Fokus-Modus)
 - **Kopfzeile:** Schließen-Icon (`X`), schlanke Fortschrittsleiste, optionales Glühbirnen-Icon für **Hinweis** (mit dezenter Info, falls verfügbar).
