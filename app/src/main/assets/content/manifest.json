@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.5",
-  "updatedAt": "2026-11-29T18:20:00Z",
+  "contentVersion": "0.1.6",
+  "updatedAt": "2026-11-29T18:56:41Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -23,7 +23,9 @@
       "title": "Verbklasse B & unregelmäßige Verben",
       "subtitle": "μιλάω / μπορώ und die Top-12 Vergangenheitsstämme (είδα, είπα, πήγα)",
       "estimatedMinutes": 10,
-      "recommendedPrerequisites": ["mod_aspect_01"]
+      "recommendedPrerequisites": [
+        "mod_aspect_01"
+      ]
     },
     {
       "id": "mod_aspect_03",
@@ -33,7 +35,9 @@
       "title": "Vergangenheit: Verlauf vs. Einmalig",
       "subtitle": "Imperfekt (έγραφα) vs. Aorist (έγραψα) sicher unterscheiden",
       "estimatedMinutes": 9,
-      "recommendedPrerequisites": ["mod_aspect_01"]
+      "recommendedPrerequisites": [
+        "mod_aspect_01"
+      ]
     },
     {
       "id": "mod_passive_01",
@@ -43,7 +47,9 @@
       "title": "Passiv & Mediopassiv",
       "subtitle": "-ομαι-Verben in Gegenwart & Vergangenheit (-θηκα / -τηκα)",
       "estimatedMinutes": 10,
-      "recommendedPrerequisites": ["mod_aspect_01"]
+      "recommendedPrerequisites": [
+        "mod_aspect_01"
+      ]
     },
     {
       "id": "mod_cases_01",
@@ -63,7 +69,9 @@
       "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
       "subtitle": "ο πατέρας, το πρόβλημα → του προβλήματος & καλός/καλή/καλό",
       "estimatedMinutes": 9,
-      "recommendedPrerequisites": ["mod_cases_01"]
+      "recommendedPrerequisites": [
+        "mod_cases_01"
+      ]
     },
     {
       "id": "mod_clitics_01",
@@ -73,7 +81,9 @@
       "title": "Klitische Pronomen",
       "subtitle": "Kurze Pronomen vor dem Verb (μου το έδωσε) & beim Imperativ",
       "estimatedMinutes": 9,
-      "recommendedPrerequisites": ["mod_cases_01"]
+      "recommendedPrerequisites": [
+        "mod_cases_01"
+      ]
     },
     {
       "id": "mod_syntax_01",
@@ -83,7 +93,9 @@
       "title": "Verneinung (δεν vs. μην) & Satzbau",
       "subtitle": "Wann δεν, wann μην? Plus Relativsätze mit που und Bedingungen mit αν",
       "estimatedMinutes": 8,
-      "recommendedPrerequisites": ["mod_aspect_01"]
+      "recommendedPrerequisites": [
+        "mod_aspect_01"
+      ]
     }
   ],
   "tables": [
@@ -92,63 +104,121 @@
       "path": "tables/tbl_alphabet_pronunciation.json",
       "category": "ALPHABET",
       "title": "Griechisches Alphabet & Aussprache",
-      "tags": ["alphabet", "buchstaben", "aussprache", "laute", "tonos"]
+      "tags": [
+        "alphabet",
+        "buchstaben",
+        "aussprache",
+        "laute",
+        "tonos"
+      ]
     },
     {
       "id": "tbl_verb_active_a",
       "path": "tables/tbl_verb_active_a.json",
       "category": "VERBS",
       "title": "Konjugation A Aktiv: γράφω",
-      "tags": ["aspekt", "präsens", "aorist", "konjunktiv", "aktiv"]
+      "tags": [
+        "aspekt",
+        "präsens",
+        "aorist",
+        "konjunktiv",
+        "aktiv"
+      ]
     },
     {
       "id": "tbl_verb_active_b",
       "path": "tables/tbl_verb_active_b.json",
       "category": "VERBS",
       "title": "Verbklasse B (endungsbetont): μιλάω & μπορώ",
-      "tags": ["verben", "klasse b", "μιλάω", "μπορώ", "aorist"]
+      "tags": [
+        "verben",
+        "klasse b",
+        "μιλάω",
+        "μπορώ",
+        "aorist"
+      ]
     },
     {
       "id": "tbl_irregular_verbs",
       "path": "tables/tbl_irregular_verbs.json",
       "category": "VERBS",
       "title": "Top 12 Unregelmäßige Verben (Aorist-Stämme)",
-      "tags": ["verben", "unregelmäßig", "είδα", "είπα", "πήγα", "έφαγα"]
+      "tags": [
+        "verben",
+        "unregelmäßig",
+        "είδα",
+        "είπα",
+        "πήγα",
+        "έφαγα"
+      ]
     },
     {
       "id": "tbl_verb_passive_a",
       "path": "tables/tbl_verb_passive_a.json",
       "category": "VERBS",
       "title": "Passiv / Mediopassiv A: πλένομαι",
-      "tags": ["passiv", "mediopassiv", "ομαι", "θηκα", "aorist"]
+      "tags": [
+        "passiv",
+        "mediopassiv",
+        "ομαι",
+        "θηκα",
+        "aorist"
+      ]
     },
     {
       "id": "tbl_noun_declensions",
       "path": "tables/tbl_noun_declensions.json",
       "category": "NOUNS",
       "title": "Kern-Deklinationen (Mask. / Fem. / Neutr.)",
-      "tags": ["fälle", "kasus", "genitiv", "akkusativ", "vokativ", "akzent"]
+      "tags": [
+        "fälle",
+        "kasus",
+        "genitiv",
+        "akkusativ",
+        "vokativ",
+        "akzent"
+      ]
     },
     {
       "id": "tbl_nouns_adjectives_ext",
       "path": "tables/tbl_nouns_adjectives_ext.json",
       "category": "NOUNS",
       "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
-      "tags": ["nomen", "πατέρας", "πρόβλημα", "adjektive", "fälle"]
+      "tags": [
+        "nomen",
+        "πατέρας",
+        "πρόβλημα",
+        "adjektive",
+        "fälle"
+      ]
     },
     {
       "id": "tbl_clitic_pronouns",
       "path": "tables/tbl_clitic_pronouns.json",
       "category": "PRONOUNS",
       "title": "Klitische Personalpronomen (Genitiv & Akkusativ)",
-      "tags": ["pronomen", "klitika", "wortstellung", "μου", "το"]
+      "tags": [
+        "pronomen",
+        "klitika",
+        "wortstellung",
+        "μου",
+        "το"
+      ]
     },
     {
       "id": "tbl_negation_syntax",
       "path": "tables/tbl_negation_syntax.json",
       "category": "OTHER",
       "title": "Verneinung (δεν vs. μην) & wichtige Satzbausteine",
-      "tags": ["verneinung", "δεν", "μην", "που", "αν", "όταν", "satzbau"]
+      "tags": [
+        "verneinung",
+        "δεν",
+        "μην",
+        "που",
+        "αν",
+        "όταν",
+        "satzbau"
+      ]
     }
   ],
   "vocabSets": [
@@ -171,6 +241,11 @@
       "id": "vocset_core_verbs",
       "path": "vocab/vocset_core_verbs.json",
       "title": "Kernverben & Eigenschaften"
+    },
+    {
+      "id": "vocset_pc_computer",
+      "path": "vocab/vocset_pc_computer.json",
+      "title": "PC & Computer"
     }
   ]
 }

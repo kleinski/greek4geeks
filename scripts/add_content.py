@@ -75,6 +75,43 @@ def slugify(text: str, max_len: int = 24) -> str:
     return (cleaned or "item")[:max_len].strip("_")
 
 
+TOKEN_ARTIFACT_RE = re.compile(r"<\|[^|>]*\|>")
+CJK_OR_CYRILLIC_RE = re.compile(r"[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF]")
+GREEK_CHAR_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
+LATIN_CHAR_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]")
+
+
+def check_text_hygiene(value: Any, field_label: str, *, greek_field: bool = False) -> list[str]:
+    """Detect LLM token artifacts (<|...|>), CJK/Cyrillic glitches, and mixed Greek+Latin words."""
+    if not isinstance(value, str) or not value:
+        return []
+    errs: list[str] = []
+    if TOKEN_ARTIFACT_RE.search(value):
+        errs.append(f"{field_label}: Enthält LLM-Token-Artefakt (<|...|>) in {value!r}.")
+    if CJK_OR_CYRILLIC_RE.search(value):
+        errs.append(f"{field_label}: Enthält ungültige fremde Schriftzeichen in {value!r}.")
+    if greek_field:
+        for word in re.findall(r"[^\s.,;:!?()«»\"'/-]+", value):
+            if GREEK_CHAR_RE.search(word) and LATIN_CHAR_RE.search(word):
+                errs.append(
+                    f"{field_label}: Gemischtes Griechisch+Latein im selben Wort ({word!r}) – Tippfehler/Halluzination."
+                )
+    return errs
+
+
+def strip_duplicate_article(el: str, article: str | None) -> str:
+    """Prevent 'ο ο υπολογιστής' when a model puts the article into both 'article' and 'el'."""
+    if not article:
+        return el
+    art = article.strip()
+    if not art:
+        return el
+    prefix = art + " "
+    if el.lower().startswith(prefix.lower()):
+        return el[len(prefix):].strip()
+    return el
+
+
 def bump_patch_version(version: str) -> str:
     parts = version.strip().split(".")
     if len(parts) != 3 or not all(p.isdigit() for p in parts):
@@ -448,16 +485,30 @@ def apply_import(
 
         short_tag = slugify(set_id.replace("vocset_", ""), max_len=8)
         normalized_entries: list[dict[str, Any]] = []
+        seen_el_in_batch: set[str] = set()
         for i, entry in enumerate(raw_entries):
             if not isinstance(entry, dict):
                 errors.append(f"Eintrag #{i+1} ist kein Objekt.")
                 continue
-            el = (entry.get("el") or "").strip()
+            article = (entry.get("article") or "").strip() or None
+            el = strip_duplicate_article((entry.get("el") or "").strip(), article)
             de = (entry.get("de") or "").strip()
             if not el:
                 errors.append(f"Eintrag #{i+1}: 'el' fehlt.")
             if not de:
                 errors.append(f"Eintrag #{i+1}: 'de' fehlt.")
+            if el:
+                el_key = el.lower()
+                if el_key in seen_el_in_batch:
+                    errors.append(f"Eintrag #{i+1}: Doppeltes griechisches Wort im Set ({el!r}).")
+                seen_el_in_batch.add(el_key)
+
+            errors.extend(check_text_hygiene(el, f"Eintrag #{i+1}.el", greek_field=True))
+            errors.extend(check_text_hygiene(de, f"Eintrag #{i+1}.de"))
+            errors.extend(check_text_hygiene(entry.get("extraForm"), f"Eintrag #{i+1}.extraForm", greek_field=True))
+            errors.extend(check_text_hygiene(entry.get("exampleEl"), f"Eintrag #{i+1}.exampleEl", greek_field=True))
+            errors.extend(check_text_hygiene(entry.get("exampleDe"), f"Eintrag #{i+1}.exampleDe"))
+
             eid = (entry.get("id") or "").strip()
             if not eid or eid in existing_vocab_ids:
                 eid = next_unique_id(f"voc_{short_tag}", existing_vocab_ids)
@@ -466,7 +517,7 @@ def apply_import(
             norm = {
                 "id": eid,
                 "el": el,
-                "article": entry.get("article") or None,
+                "article": article,
                 "de": de,
                 "partOfSpeech": (entry.get("partOfSpeech") or "Wort").strip(),
                 "extraForm": entry.get("extraForm") or None,

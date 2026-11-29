@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_pc_computer",
+  "title": "PC & Computer",
+  "subtitle": "25 wichtige neugriechische Begriffe rund um Computer, Internet und Software",
+  "entries": [
+    {
+      "id": "voc_pc_compu_001",
+      "el": "υπολογιστής",
+      "article": "ο",
+      "de": "Computer / Rechner",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του υπολογιστή · Pl.: οι υπολογιστές",
+      "exampleEl": "Ο υπολογιστής μου είναι πολύ γρήγορος.",
+      "exampleDe": "Mein Computer ist sehr schnell."
+    },
+    {
+      "id": "voc_pc_compu_002",
+      "el": "οθόνη",
+      "article": "η",
+      "de": "Bildschirm / Monitor",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της οθόνης · Pl.: οι οθόνες",
+      "exampleEl": "Η νέα οθόνη είναι πολύ καθαρή.",
+      "exampleDe": "Der neue Bildschirm ist sehr scharf."
+    },
+    {
+      "id": "voc_pc_compu_003",
+      "el": "πληκτρολόγιο",
+      "article": "το",
+      "de": "Tastatur",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πληκτρολογίου · Pl.: τα πληκτρολόγια",
+      "exampleEl": "Αυτό το πληκτρολόγιο έχει ελληνικά γράμματα.",
+      "exampleDe": "Diese Tastatur hat griechische Buchstaben."
+    },
+    {
+      "id": "voc_pc_compu_004",
+      "el": "ποντίκι",
+      "article": "το",
+      "de": "Computermaus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ποντικιού · Pl.: τα ποντίκια",
+      "exampleEl": "Το ποντίκι μου είναι ασύρματο.",
+      "exampleDe": "Meine Maus ist kabellos."
+    },
+    {
+      "id": "voc_pc_compu_005",
+      "el": "μνήμη",
+      "article": "η",
+      "de": "Arbeitsspeicher / Speicher",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μνήμης · Pl.: οι μνήμες",
+      "exampleEl": "Ο υπολογιστής χρειάζεται περισσότερη μνήμη.",
+      "exampleDe": "Der Computer braucht mehr Speicher."
+    },
+    {
+      "id": "voc_pc_compu_006",
+      "el": "επεξεργαστής",
+      "article": "ο",
+      "de": "Prozessor (CPU)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του επεξεργαστή · Pl.: οι επεξεργαστές",
+      "exampleEl": "Ο επεξεργαστής είναι πολύ ισχυρός.",
+      "exampleDe": "Der Prozessor ist sehr leistungsstark."
+    },
+    {
+      "id": "voc_pc_compu_007",
+      "el": "σκληρός δίσκος",
+      "article": "ο",
+      "de": "Festplatte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σκληρού δίσκου · Pl.: οι σκληροί δίσκοι",
+      "exampleEl": "Ο σκληρός δίσκος είναι σχεδόν γεμάτος.",
+      "exampleDe": "Die Festplatte ist fast voll."
+    },
+    {
+      "id": "voc_pc_compu_008",
+      "el": "σαρωτής",
+      "article": "ο",
+      "de": "Scanner",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σαρωτή · Pl.: οι σαρωτές",
+      "exampleEl": "Χρησιμοποίησα τον σαρωτή για το έγγραφο.",
+      "exampleDe": "Ich habe den Scanner für das Dokument benutzt."
+    },
+    {
+      "id": "voc_pc_compu_009",
+      "el": "εκτυπωτής",
+      "article": "ο",
+      "de": "Drucker",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του εκτυπωτή · Pl.: οι εκτυπωτές",
+      "exampleEl": "Ο εκτυπωτής δεν έχει άλλο χαρτί.",
+      "exampleDe": "Der Drucker hat kein Papier mehr."
+    },
+    {
+      "id": "voc_pc_compu_010",
+      "el": "μικρόφωνο",
+      "article": "το",
+      "de": "Mikrofon",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μικροφώνου · Pl.: τα μικρόφωνα",
+      "exampleEl": "Το μικρόφωνο είναι ανοιχτό;",
+      "exampleDe": "Ist das Mikrofon eingeschaltet?"
+    },
+    {
+      "id": "voc_pc_compu_011",
+      "el": "κάμερα",
+      "article": "η",
+      "de": "Kamera / Webcam",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κάμερας · Pl.: οι κάμερες",
+      "exampleEl": "Άνοιξε την κάμερα για τη βιντεοκλήση.",
+      "exampleDe": "Schalte die Kamera für den Videoanruf ein."
+    },
+    {
+      "id": "voc_pc_compu_012",
+      "el": "στικάκι USB",
+      "article": "το",
+      "de": "USB-Stick",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Pl.: τα στικάκια USB",
+      "exampleEl": "Έβαλα τις φωτογραφίες στο στικάκι USB.",
+      "exampleDe": "Ich habe die Fotos auf den USB-Stick kopiert."
+    },
+    {
+      "id": "voc_pc_compu_013",
+      "el": "ασύρματη σύνδεση",
+      "article": "η",
+      "de": "WLAN / Funkverbindung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ασύρματης σύνδεσης",
+      "exampleEl": "Η ασύρματη σύνδεση είναι πολύ σταθερή.",
+      "exampleDe": "Die WLAN-Verbindung ist sehr stabil."
+    },
+    {
+      "id": "voc_pc_compu_014",
+      "el": "οθόνη αφής",
+      "article": "η",
+      "de": "Touchscreen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της οθόνης αφής",
+      "exampleEl": "Το τάμπλετ έχει μεγάλη οθόνη αφής.",
+      "exampleDe": "Das Tablet hat einen großen Touchscreen."
+    },
+    {
+      "id": "voc_pc_compu_015",
+      "el": "πρόγραμμα",
+      "article": "το",
+      "de": "Programm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προγράμματος · Pl.: τα προγράμματα",
+      "exampleEl": "Αυτό το πρόγραμμα είναι πολύ χρήσιμο.",
+      "exampleDe": "Dieses Programm ist sehr nützlich."
+    },
+    {
+      "id": "voc_pc_compu_016",
+      "el": "λογισμικό",
+      "article": "το",
+      "de": "Software",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λογισμικού",
+      "exampleEl": "Το λογισμικό είναι ανοιχτού κώδικα και δωρεάν.",
+      "exampleDe": "Die Software ist Open Source und kostenlos."
+    },
+    {
+      "id": "voc_pc_compu_017",
+      "el": "αρχείο",
+      "article": "το",
+      "de": "Datei",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αρχείου · Pl.: τα αρχεία",
+      "exampleEl": "Σου έστειλα το αρχείο με email.",
+      "exampleDe": "Ich habe dir die Datei per E-Mail geschickt."
+    },
+    {
+      "id": "voc_pc_compu_018",
+      "el": "φάκελος",
+      "article": "ο",
+      "de": "Ordner / Verzeichnis",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φακέλου · Pl.: οι φάκελοι",
+      "exampleEl": "Όλα τα έγγραφα είναι σε αυτόν τον φάκελο.",
+      "exampleDe": "Alle Dokumente sind in diesem Ordner."
+    },
+    {
+      "id": "voc_pc_compu_019",
+      "el": "ανάλυση",
+      "article": "η",
+      "de": "Auflösung (Bildschirm)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ανάλυσης",
+      "exampleEl": "Η οθόνη έχει πολύ υψηλή ανάλυση.",
+      "exampleDe": "Der Bildschirm hat eine sehr hohe Auflösung."
+    },
+    {
+      "id": "voc_pc_compu_020",
+      "el": "ρύθμιση",
+      "article": "η",
+      "de": "Einstellung / Konfiguration",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ρύθμισης · Pl.: οι ρυθμίσεις",
+      "exampleEl": "Άλλαξα τη ρύθμιση της γλώσσας.",
+      "exampleDe": "Ich habe die Spracheinstellung geändert."
+    },
+    {
+      "id": "voc_pc_compu_021",
+      "el": "αποθήκευση",
+      "article": "η",
+      "de": "Speicherung / Speichern",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αποθήκευσης",
+      "exampleEl": "Μην ξεχάσεις την αποθήκευση του αρχείου.",
+      "exampleDe": "Vergiss nicht das Speichern der Datei."
+    },
+    {
+      "id": "voc_pc_compu_022",
+      "el": "διαδίκτυο",
+      "article": "το",
+      "de": "Internet",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διαδικτύου",
+      "exampleEl": "Έχουμε γρήγορο διαδίκτυο στο σπίτι.",
+      "exampleDe": "Wir haben schnelles Internet zu Hause."
+    },
+    {
+      "id": "voc_pc_compu_023",
+      "el": "κωδικός πρόσβασης",
+      "article": "ο",
+      "de": "Passwort",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κωδικού πρόσβασης · Pl.: οι κωδικοί πρόσβασης",
+      "exampleEl": "Πρέπει να αλλάξω τον κωδικό πρόσβασης.",
+      "exampleDe": "Ich muss das Passwort ändern."
+    },
+    {
+      "id": "voc_pc_compu_024",
+      "el": "μικροτσίπ",
+      "article": "το",
+      "de": "Mikrochip / Chip",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Pl.: τα μικροτσίπ",
+      "exampleEl": "Κάθε τηλέφωνο περιέχει πολλά μικροτσίπ.",
+      "exampleDe": "Jedes Telefon enthält viele Mikrochips."
+    },
+    {
+      "id": "voc_pc_compu_025",
+      "el": "ενημέρωση",
+      "article": "η",
+      "de": "Update / Aktualisierung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ενημέρωσης · Pl.: οι ενημερώσεις",
+      "exampleEl": "Εγκατέστησα τη νέα ενημέρωση του συστήματος.",
+      "exampleDe": "Ich habe das neue System-Update installiert."
+    }
+  ]
+}
