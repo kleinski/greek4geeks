@@ -12,6 +12,7 @@ import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsRating
 import de.kleinski.greek4geeks.domain.model.ThemeSource
+import de.kleinski.greek4geeks.domain.model.VocabSet
 import kotlinx.coroutines.flow.Flow
 
 interface ContentRepository {
@@ -21,6 +22,7 @@ interface ContentRepository {
     suspend fun getAllTables(): List<GrammarTable>
     suspend fun getTable(tableId: String): GrammarTable?
     suspend fun getGlossary(): List<GlossaryEntry>
+    suspend fun getAllVocabSets(): List<VocabSet>
     suspend fun isUsingCachedContent(): Boolean
     suspend fun checkForContentUpdate(): ContentUpdateInfo?
     suspend fun syncContent(force: Boolean = false): ContentSyncResult

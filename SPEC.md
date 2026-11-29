@@ -1,12 +1,12 @@
-# greek4geeks – Spezifikation (v0.1.4)
+# greek4geeks – Spezifikation (v0.1.5)
 
-> **Aktueller Stand:** App **`0.1.4`** · Content **`0.1.3`** · JSON-Schema **`0.1.0`**
+> **Aktueller Stand:** App **`0.1.5`** · Content **`0.1.5`** · JSON-Schema **`0.1.0`**
 
 ## 1. Ziel & Leitbild
 
-**greek4geeks** ist eine native Android-App (Kotlin, Jetpack Compose, Material 3) zum systematischen Vertiefen der neugriechischen Grammatik. Die App schließt die Lücke nach spielerischen Einstiegskursen (z. B. Duolingo), indem sie die zugrundeliegenden Regeln, Flexionssysteme und Kontraste transparent erklärt und aktiv trainiert.
+**greek4geeks** ist eine native Android-App (Kotlin, Jetpack Compose, Material 3) zum systematischen Vertiefen der neugriechischen Grammatik und des Alltagswortschatzes. Die App schließt die Lücke nach spielerischen Einstiegskursen (z. B. Duolingo), indem sie die zugrundeliegenden Regeln, Flexionssysteme, Kontraste und Alltagsroutinen transparent erklärt und aktiv trainiert.
 
-Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipiert, dass es auch für andere Lernende nützlich und erweiterbar ist – inklusive Over-the-Air Content-Updates über GitHub sowie architektonischer Vorbereitung für einen späteren Vokabel-Trainer.
+Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipiert, dass es auch für andere Lernende nützlich und erweiterbar ist – inklusive Over-the-Air Content-Updates über GitHub für Module, Tabellen und Vokabel-Sets.
 
 ### Versionierungs-Konvention (entkoppelt)
 - **App-Version (`VERSION`):** Startet bei `0.1.0` und bleibt im Zweig **`0.1.x`**, solange keine öffentlichen Schnittstellen, JSON-Schemas oder Room-Datenbankverträge inkompatibel geändert werden.
@@ -58,6 +58,26 @@ Alle vier Formate sind vollständig implementiert (auch auf Tablets mit angeschl
   - **8 Grammatik-Tabellen** (Verben A/B/Unregelmäßige/Passiv, Nomen-Kernklassen & Erweiterung, Klitika, Verneinung/Satzbau) mit farbig hervorgehobenen Endungen, fixierter linker Zeilen-Spalte, Zell-Fußnoten, **„Deutsch einblenden“**-Inline-Toggle und **„DE-Übersicht“**-Overlay.
 - **Begriffs-Glossar (`glossary.json`):** 12 zentrale Grammatik-Begriffe (u. a. *Aorist*, *Imperfektiv*, *Perfektiv*, *Augment*, *Konjunktiv*, *Mediopassiv*, *Deponens*, *Klitika*, *Tonos*, *Dreisilbenregel*) in Alltagssprache mit vorlesbaren Beispielen – erreichbar über den Filter **„Glossar“** in *Nachschlagen* sowie jederzeit über das **`?`-Icon** in der TopAppBar.
 
+### 2.6 Vokabeltrainer (`Vokabeln`-Tab, Content `0.1.5`)
+- **4 thematische Vokabel-Sets (100 Einträge):** *Alltag & Basis* (`vocset_everyday`), *Reisen & Weg* (`vocset_travel`), *Einkaufen & Zahlen* (`vocset_shopping`) und *Kernverben* (`vocset_core_verbs`), jeweils mit Artikel/Wortart, griechischem Begriff, deutscher Bedeutung und Beispielsatz (`el-GR` TTS + Mikrofon).
+- **Zwei Modi pro Session:**
+  1. **4er-Auswahl:** Griechisch ↔ Deutsch im Wechsel mit plausiblen Distraktoren, automatischer FSRS-Bewertung (`GOOD`/`AGAIN`) + **„War unsicher“** (`HARD`).
+  2. **Anki-Karteikarte:** Vorderseite zeigen → umdrehen → manuelle FSRS-Bewertung (**Nochmal / Schwer / Gut / Leicht**).
+- Vollständig lokal in Room unter `SrsItemType.VOCAB` gespeichert und über GitHub OTA erweiterbar.
+
+### 2.7 Praxis-Spezialtrainer (`Praxis`-Tab)
+10 dedizierte, prozedural generierte Alltags- und Grammatik-Drills (`SpecialTrainerGenerator`), wählbar mit **10, 15 oder 20 Karten** + Auto-Vorlesen:
+1. **Buchstaben & Aussprache** (`ALPHABET`) – alle 24 Buchstaben (`Α α` – `Ω ω`), 8 Buchstabenpaare (`αι`, `ει/οι`, `ου`, `αυ/ευ`, `μπ`, `ντ`, `γκ/γγ`, `τσ/τζ`) & integrierte **Hör-Runde per TTS**
+2. **Uhrzeiten** (`TIME`) – volle Stunden, `και μισή`, `και τέταρτο`, `παρά τέταρτο`, Minuten
+3. **Zahlen 0–999** (`NUMBERS`) – inkl. Genus-Angleichung (`ένας/μία/ένα`, `τρεις/τρία`, `τέσσερις/τέσσερα`) & Hunderter
+4. **Gewichte & Entfernungen** (`UNITS`) – Kilo, Gramm, Liter, Meter, Kilometer, `μισό κιλό`
+5. **Konjugation & Deklination** (`CONJUGATION_DECLENSION`) – Endungs- & Stamm-Drills aus allen Tabellen
+6. **Artikel-Blitz (`ο / η / το`)** (`ARTICLE_BLITZ`) – Genus- & Fall-Sicherheit
+7. **Wochentage, Monate & Datum** (`CALENDAR`) – Tage, Monate, Jahreszeiten, Daten
+8. **Preise & Einkaufen** (`PRICES_SHOPPING`) – `Πόσο κάνει;` / `Πόσο κάνουν;`, Euro & Cent
+9. **Wegbeschreibung & Präpositionen** (`DIRECTIONS`) – Richtungen & `σε + Artikel` (`στο/στη/στον`)
+10. **Pronomen-Trainer** (`PRONOUNS`) – klitische, starke, Besitz-, Frage- & Demonstrativpronomen
+
 ---
 
 ## 3. Spaced Repetition (FSRS)
@@ -70,7 +90,7 @@ Alle vier Formate sind vollständig implementiert (auch auf Tablets mit angeschl
 Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstützt alle Ebenen gleichzeitig:
 - **`CONCEPT`** (Grammatik-Konzept, z. B. `concept_aorist_stem_a`): Bei Fälligkeit zieht `BuildPracticeSessionUseCase` passende Übungen aus dem zugehörigen Aufgaben-Pool – trainiert wird die Regel, nicht auswendig gelernte Sätze.
 - **`EXERCISE`** (Einzelaufgabe, z. B. `ex_clitic_001`): Fehlbeantwortete Aufgaben werden gezielt nachgeplant.
-- **`VOCAB`** (vorbereitet für spätere Versionen): Jede Vokabel lässt sich nativ als eigenes FSRS-Item verwalten, ohne das Room-Schema umzubauen.
+- **`VOCAB`** (Vokabeltrainer, aktiv seit `0.1.5`): Jede Vokabel wird nativ als eigenes FSRS-Item verwaltet (sowohl im 4er-Auswahl- als auch im Anki-Karteikarten-Modus).
 
 ### 3.3 Bewertungs-UX (Automatisch + „War unsicher“)
 - **1. Versuch richtig, ohne Hinweis:** Automatisch **`GOOD`**. Im Feedback-Banner erscheint der optionale Button **„War unsicher“**, der die Bewertung nachträglich aus dem Vor-Zustand auf **`HARD`** herabstuft (kürzeres Intervall, kein harter Reset).
@@ -82,7 +102,7 @@ Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstü
 ## 4. Audio-, Dialog- & Sprech-Konzept
 
 - **Griechische Aussprache & 2-Stimmen-Dialoge (`GreekSpeechPlayer`):** Lokales **Android Text-to-Speech (`Locale("el", "GR")`)** für Beispielsätze, gelöste Übungssätze, Tabellenzellen (mit optionalem `speakText`-Override) und anklickbare **Hör-Chips (`audioChips`)**. Für **Mini-Dialoge** (Sprecher A / B) wählt `GreekSpeechPlayer` automatisch zwei installierte `el-GR`-Stimmen (bzw. unterscheidet bei nur 1 Offline-Stimme per dezenter Tonhöhen-Variation) und spielt Dialoge sequentiell ab. Konfigurierbares Sprechtempo (`0.75×`, `0.92×`, `1.05×`) und Test-Button (*„Καλημέρα!“*) in den Einstellungen.
-- **Optionales Mikrofon-Nachsprechen (`GreekSpeechRecognizer` + `SpeechMatchEvaluator`):** Über das Mikrofon-Icon neben Beispielsätzen, Dialogzeilen, Schnell-Drills und gelösten Übungen (`RECORD_AUDIO` Runtime-Permission) lässt sich Griechisch laut nachsprechen. Die Erkennung (`el-GR`) wird Tonos- und Zeichensetzungs-normalisiert Wort für Wort gegen den Zielsatz geprüft.
+- **Optionales Mikrofon-Nachsprechen (`GreekSpeechRecognizer` + `SpeechMatchEvaluator`):** Über das Mikrofon-Icon neben Beispielsätzen, Dialogzeilen, Schnell-Drills, Vokabeln und gelösten Übungen (`RECORD_AUDIO` Runtime-Permission) lässt sich Griechisch laut nachsprechen. Die Erkennung (`el-GR`) wird Tonos- und Zeichensetzungs-normalisiert Wort für Wort gegen den Zielsatz geprüft (> 50 % Treffer gelten als bestanden) und spielt denselben positiven/negativen Quittierungston (`SfxPlayer`) wie getippte Antworten ab.
 - **Spätere Sprachaufnahmen vorbereitet:** Jedes Beispiel/Item im JSON besitzt ein optionales Feld `audioRef`, sodass gebündelte oder nachgeladene `.ogg`-Dateien künftig Vorrang vor TTS erhalten können.
 - **UI-Feedback-Sounds (`SfxPlayer`):** Dezente, in den Einstellungen abschaltbare Rückmeldetöne bei richtiger/falscher Antwort.
 
@@ -108,7 +128,7 @@ app/src/main/java/de/kleinski/greek4geeks/
 │   ├── model/                 # GrammarModels, SrsModels, ContentSyncModels
 │   ├── repository/            # ContentRepository, SrsRepository, ProgressRepository, SettingsRepository
 │   ├── srs/                   # SrsScheduler + FsrsScheduler (FSRS v4.5)
-│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase, QuickDrillGenerator, SpeechMatchEvaluator, LearningStatsCalculator
+│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase, QuickDrillGenerator, SpecialTrainerGenerator, SpeechMatchEvaluator, LearningStatsCalculator
 ├── data/
 │   ├── dto/                   # kotlinx.serialization DTOs & Domain-Mapper
 │   ├── local/
@@ -123,14 +143,16 @@ app/src/main/java/de/kleinski/greek4geeks/
     ├── Greek4GeeksRoot.kt     # Adaptive Navigation (BottomBar / NavigationRail) & Root-State
     ├── theme/                 # Ägäis Light/Dark + Material You (API 31+) + ExtendedColors
     ├── components/            # FormattedMarkdownText, ExampleSentenceCard, AudioChipsCard, DialogueCard, GrammarTableCard (+ DE-Overlay), SpeakPracticeDialog
-    ├── drill/                 # QuickDrillScreen (dynamischer 10-Karten-Schnell-Drill)
+    ├── drill/                 # QuickDrillScreen (Schnell-Drill & Praxis-Spezialtrainer)
     ├── home/                  # Start-Dashboard: OTA-Banner, fällige FSRS-Karten, Schnell-Drill, Schwerpunkte
-    ├── learn/                 # Modul-Liste & Theorie-Ansicht (Kompakt/Vertiefung, Dialoge, Two-Pane auf Tablet)
+    ├── learn/                 # Modul-Liste & Theorie-Ansicht (Substories, Kompakt/Vertiefung, Dialoge, Two-Pane auf Tablet)
     ├── practice/              # Fokus-Übungs-Runner (4 Formate, Feedback-Banner + Mic, Session-Auswertung)
-    ├── reference/             # Nachschlage-Tab (Tabellen, Alphabet, Glossar-Tab & Glossar-Dialog)
+    ├── praxis/                # PraxisScreen (10 Spezial-Trainer mit 10/15/20-Karten-Auswahl)
+    ├── reference/             # Referenz-Tab (Tabellen, Alphabet, Glossar-Tab & Glossar-Dialog)
     ├── onboarding/            # 4-stufiger Einführungs-Wizard
     ├── settings/              # Einstellungen (Theme, Helligkeit, Vertiefung, Audio, GitHub-Sync)
-    └── stats/                 # Visuelles Lernprofil (5-Achsen-Radar, Top-3-Schwachstellen/Stärken, 14-Tage-Chart)
+    ├── stats/                 # Visuelles Lernprofil (5-Achsen-Radar, Top-3-Schwachstellen/Stärken, 14-Tage-Chart)
+    └── vocab/                 # VocabScreen & VocabSessionScreen (FSRS-Vokabeltrainer: 4er-Auswahl & Anki-Karteikarte)
 ```
 
 ### 5.3 Room-Datenmodell (Schema v1)
@@ -148,7 +170,7 @@ app/src/main/assets/content/
 ├── glossary.json                 # 12 Kernbegriffe in Alltagssprache
 ├── modules/                      # 8 Grammatik-Module (mod_*.json)
 ├── tables/                       # 9 Referenz-Tabellen inkl. Alphabet (tbl_*.json)
-└── vocab/                        # Reserviert für spätere Vokabel-Sets
+└── vocab/                        # 4 thematische Vokabel-Sets (100 Einträge, vocset_*.json)
 ```
 
 **Over-the-Air Update-Mechanik ([ContentSyncManager.kt](file:///Users/kleinski/DEVEL/greek4geeks/app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
@@ -175,19 +197,20 @@ Die formalen JSON-Schemas (Draft 2020-12) liegen im Projekt unter:
 
 ## 6. Release-Stand & Roadmap
 
-### Umgesetzt (`0.1.0` – `0.1.4`)
-- Adaptives Material-3-UI (Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
+### Umgesetzt (`0.1.0` – `0.1.5`)
+- Adaptives Material-3-UI (5 Tabs: *Start*, *Lernen*, *Vokabeln*, *Praxis*, *Referenz*; Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
 - Hybrid-Lernpfad mit **Kapitel-Substories** (`HorizontalPager`, antippbare Story-Balken, „Zurück/Weiter“ am Seitenende, 8 Module, 56 Übungen, 5 Mini-Dialoge mit 2 Stimmen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
-- Nachschlage-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
-- Alle 4 Tap-Übungsformate + **dynamischer Schnell-Drill** (10 Karten, 6 Fokus-Modi inkl. FSRS-Schwachstellen & Auto-Vorlesen) + FSRS in Room (Konzept- & Item-basiert, automatisch + „War unsicher“).
+- **Vokabeltrainer (`Vokabeln`):** 4 thematische Sets (100 Alltagsvokabeln, OTA-erweiterbar), 4er-Auswahl & Anki-Karteikarten-Modus, natives Room-FSRS (`SrsItemType.VOCAB`), TTS & Mikrofon.
+- **Praxis-Spezialtrainer (`Praxis`):** 10 gezielte Alltags- und Grammatik-Trainer (*Buchstaben & Aussprache* inkl. Hör-Runde, *Uhrzeiten*, *Zahlen 0–999*, *Gewichte & Entfernungen*, *Konjugation & Deklination*, *Artikel-Blitz*, *Wochentage/Monate/Datum*, *Preise & Einkaufen*, *Wegbeschreibung & Präpositionen*, *Pronomen-Trainer*) mit 10/15/20 Karten & Auto-Vorlesen.
+- Referenz-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
+- Alle 4 Tap-Übungsformate + **dynamischer Schnell-Drill** + FSRS in Room (Konzept-, Item- & Vokabel-basiert, automatisch + „War unsicher“).
 - **Visuelles Lernprofil & Statistik (`StatsScreen`):** 5-Achsen-Radar-Diagramm (Compose Canvas), Top-3-Schwachstellen mit direktem „Üben“-Button, Top-3-Stärken sowie 14-Tage-Rückblick aus `review_logs` & FSRS.
 - Android TTS (`el-GR`) mit 2-Stimmen-Dialogen & Tempo-Auswahl + optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR` mit Wort-für-Wort-Trefferanzeige) + optionale Feedback-Töne.
-- GitHub Over-the-Air Content-Sync (atomarer Cache, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
+- GitHub Over-the-Air Content-Sync (atomarer Cache für Module, Tabellen & Vokabel-Sets, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
 - Automatisierte Release- & Content-Push-Pipeline (optimierte R8-Release-APK ~1,6 MB + optionale Debug-APK).
 
 ### Geplant für `0.2.0+`
 - Freies griechisches Tippen (`FREE_TEXT`) inkl. konfigurierbarer Tonos-Strenge.
 - Hardware-Tastatur-Shortcuts (`1–4`, `Enter`, Navigation per Tastatur) für Tablets.
-- Vokabel-Trainer-UI & Vokabel-Datensätze (im FSRS- und Content-Modell bereits vorbereitet).
 - Export/Import des lokalen Lernstands (JSON-Backup).
 - *Bewusst dauerhaft draußen:* Gamification (Streaks, XP, Herzen, Badges).

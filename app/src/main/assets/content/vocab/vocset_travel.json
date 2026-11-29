@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_travel",
+  "title": "Reisen, Wege & Orte",
+  "subtitle": "25 wichtige Wörter für Unterwegs, Orientierung und Urlaub in Griechenland",
+  "entries": [
+    { "id": "voc_tr_001", "el": "δρόμος", "article": "ο", "de": "Straße / Weg", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι δρόμοι", "exampleEl": "Αυτός ο δρόμος πάει στο κέντρο.", "exampleDe": "Diese Straße führt ins Zentrum." },
+    { "id": "voc_tr_002", "el": "σταθμός", "article": "ο", "de": "Bahnhof / Station", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι σταθμοί", "exampleEl": "Ο σταθμός του μετρό είναι δίπλα.", "exampleDe": "Die Metro-Station ist direkt daneben." },
+    { "id": "voc_tr_003", "el": "αεροδρόμιο", "article": "το", "de": "Flughafen", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα αεροδρόμια", "exampleEl": "Πρέπει να πάμε στο αεροδρόμιο νωρίς.", "exampleDe": "Wir müssen früh zum Flughafen fahren." },
+    { "id": "voc_tr_004", "el": "λιμάνι", "article": "το", "de": "Hafen", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα λιμάνια", "exampleEl": "Το πλοίο φεύγει από το λιμάνι στις οκτώ.", "exampleDe": "Das Schiff fährt um acht vom Hafen ab." },
+    { "id": "voc_tr_005", "el": "πλοίο", "article": "το", "de": "Schiff / Fähre", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα πλοία", "exampleEl": "Πήραμε το πλοίο για τη Νάξο.", "exampleDe": "Wir haben die Fähre nach Naxos genommen." },
+    { "id": "voc_tr_006", "el": "εισιτήριο", "article": "το", "de": "Fahrkarte / Ticket", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα εισιτήρια", "exampleEl": "Πού μπορώ να αγοράσω εισιτήριο;", "exampleDe": "Wo kann ich ein Ticket kaufen?" },
+    { "id": "voc_tr_007", "el": "ξενοδοχείο", "article": "το", "de": "Hotel", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα ξενοδοχεία", "exampleEl": "Το ξενοδοχείο έχει ωραία θέα.", "exampleDe": "Das Hotel hat eine schöne Aussicht." },
+    { "id": "voc_tr_008", "el": "θάλασσα", "article": "η", "de": "Meer", "partOfSpeech": "Nomen", "extraForm": "Gen.: της θάλασσας", "exampleEl": "Η θάλασσα σήμερα είναι ήρεμη.", "exampleDe": "Das Meer ist heute ruhig." },
+    { "id": "voc_tr_009", "el": "παραλία", "article": "η", "de": "Strand", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι παραλίες", "exampleEl": "Πάμε στην παραλία το απόγευμα;", "exampleDe": "Gehen wir am Nachmittag an den Strand?" },
+    { "id": "voc_tr_010", "el": "νησί", "article": "το", "de": "Insel", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα νησιά", "exampleEl": "Η Κρήτη είναι το μεγαλύτερο νησί.", "exampleDe": "Kreta ist die größte Insel." },
+    { "id": "voc_tr_011", "el": "πόλη", "article": "η", "de": "Stadt", "partOfSpeech": "Nomen", "extraForm": "Gen.: της πόλης · Pl.: οι πόλεις", "exampleEl": "Αυτή η πόλη έχει πολλή ιστορία.", "exampleDe": "Diese Stadt hat viel Geschichte." },
+    { "id": "voc_tr_012", "el": "χωριό", "article": "το", "de": "Dorf", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα χωριά", "exampleEl": "Μείναμε σε ένα μικρό χωριό.", "exampleDe": "Wir haben in einem kleinen Dorf übernachtet." },
+    { "id": "voc_tr_013", "el": "πλατεία", "article": "η", "de": "Platz (Stadtplatz)", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι πλατείες", "exampleEl": "Συναντιόμαστε στην κεντρική πλατεία.", "exampleDe": "Wir treffen uns auf dem Hauptplatz." },
+    { "id": "voc_tr_014", "el": "φαρμακείο", "article": "το", "de": "Apotheke", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα φαρμακεία", "exampleEl": "Υπάρχει φαρμακείο εδώ κοντά;", "exampleDe": "Gibt es hier in der Nähe eine Apotheke?" },
+    { "id": "voc_tr_015", "el": "λεωφορείο", "article": "το", "de": "Bus", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα λεωφορεία", "exampleEl": "Περιμένω το λεωφορείο.", "exampleDe": "Ich warte auf den Bus." },
+    { "id": "voc_tr_016", "el": "αυτοκίνητο", "article": "το", "de": "Auto", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα αυτοκίνητα", "exampleEl": "Νοικιάσαμε ένα μικρό αυτοκίνητο.", "exampleDe": "Wir haben ein kleines Auto gemietet." },
+    { "id": "voc_tr_017", "el": "χάρτης", "article": "ο", "de": "Landkarte / Stadtplan", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι χάρτες", "exampleEl": "Κοίτα στον χάρτη, είμαστε εδώ.", "exampleDe": "Schau auf die Karte, wir sind hier." },
+    { "id": "voc_tr_018", "el": "δεξιά", "de": "rechts", "partOfSpeech": "Adverb", "exampleEl": "Στρίψτε δεξιά στο φανάρι.", "exampleDe": "Biegen Sie an der Ampel rechts ab." },
+    { "id": "voc_tr_019", "el": "αριστερά", "de": "links", "partOfSpeech": "Adverb", "exampleEl": "Η τράπεζα είναι αριστερά.", "exampleDe": "Die Bank ist links." },
+    { "id": "voc_tr_020", "el": "ευθεία", "de": "geradeaus", "partOfSpeech": "Adverb", "exampleEl": "Πηγαίνετε όλο ευθεία.", "exampleDe": "Gehen Sie immer geradeaus." },
+    { "id": "voc_tr_021", "el": "απέναντι", "de": "gegenüber", "partOfSpeech": "Adverb", "exampleEl": "Το καφέ είναι απέναντι από το πάρκο.", "exampleDe": "Das Café ist gegenüber vom Park." },
+    { "id": "voc_tr_022", "el": "δίπλα", "de": "daneben / neben", "partOfSpeech": "Adverb", "exampleEl": "Κάθομαι δίπλα στο παράθυρο.", "exampleDe": "Ich sitze neben dem Fenster." },
+    { "id": "voc_tr_023", "el": "κοντά", "de": "nah / in der Nähe", "partOfSpeech": "Adverb", "exampleEl": "Είναι πολύ κοντά με τα πόδια.", "exampleDe": "Es ist zu Fuß ganz nah." },
+    { "id": "voc_tr_024", "el": "μακριά", "de": "weit weg", "partOfSpeech": "Adverb", "exampleEl": "Δεν είναι μακριά από εδώ.", "exampleDe": "Es ist nicht weit weg von hier." },
+    { "id": "voc_tr_025", "el": "καιρός", "article": "ο", "de": "Wetter / Zeit", "partOfSpeech": "Nomen", "extraForm": "Gen.: του καιρού", "exampleEl": "Τι καιρό θα κάνει αύριο;", "exampleDe": "Wie wird das Wetter morgen?" }
+  ]
+}

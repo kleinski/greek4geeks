@@ -8,9 +8,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -42,10 +44,15 @@ import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.SrsCard
+import de.kleinski.greek4geeks.domain.model.SrsItemType
+import de.kleinski.greek4geeks.domain.model.VocabEntry
+import de.kleinski.greek4geeks.domain.model.VocabSet
 import de.kleinski.greek4geeks.domain.usecase.LearningStatsCalculator
 import de.kleinski.greek4geeks.domain.usecase.PracticeItem
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillCard
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillFocus
+import de.kleinski.greek4geeks.domain.usecase.SpecialTrainerType
 import de.kleinski.greek4geeks.ui.components.SpeakPracticeDialog
 import de.kleinski.greek4geeks.ui.components.SpeakPracticeRequest
 import de.kleinski.greek4geeks.ui.drill.QuickDrillScreen
@@ -53,17 +60,36 @@ import de.kleinski.greek4geeks.ui.home.HomeScreen
 import de.kleinski.greek4geeks.ui.learn.LearnScreen
 import de.kleinski.greek4geeks.ui.onboarding.OnboardingWizardDialog
 import de.kleinski.greek4geeks.ui.practice.PracticeScreen
+import de.kleinski.greek4geeks.ui.praxis.PraxisScreen
 import de.kleinski.greek4geeks.ui.reference.GlossaryDialog
 import de.kleinski.greek4geeks.ui.reference.ReferenceScreen
 import de.kleinski.greek4geeks.ui.settings.SettingsDialog
 import de.kleinski.greek4geeks.ui.stats.StatsScreen
+import de.kleinski.greek4geeks.ui.vocab.VocabPracticeMode
+import de.kleinski.greek4geeks.ui.vocab.VocabScreen
+import de.kleinski.greek4geeks.ui.vocab.VocabSessionScreen
 import kotlinx.coroutines.launch
 
 enum class TopTab(val label: String, val icon: ImageVector) {
     HOME("Start", Icons.Rounded.Home),
     LEARN("Lernen", Icons.Rounded.School),
-    REFERENCE("Nachschlagen", Icons.AutoMirrored.Rounded.MenuBook)
+    VOCAB("Vokabeln", Icons.Rounded.Style),
+    PRAXIS("Praxis", Icons.Rounded.Bolt),
+    REFERENCE("Referenz", Icons.AutoMirrored.Rounded.MenuBook)
 }
+
+private data class ActiveQuickDrillSession(
+    val title: String,
+    val cards: List<QuickDrillCard>,
+    val regenerate: () -> List<QuickDrillCard>
+)
+
+private data class ActiveVocabSession(
+    val title: String,
+    val entries: List<VocabEntry>,
+    val allPool: List<VocabEntry>,
+    val mode: VocabPracticeMode
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,13 +108,15 @@ fun Greek4GeeksRoot(
     var modules by remember { mutableStateOf<List<GrammarModule>>(emptyList()) }
     var tables by remember { mutableStateOf<List<GrammarTable>>(emptyList()) }
     var glossary by remember { mutableStateOf<List<GlossaryEntry>>(emptyList()) }
+    var vocabSets by remember { mutableStateOf<List<VocabSet>>(emptyList()) }
     var loadError by remember { mutableStateOf<String?>(null) }
 
     var currentTab by remember { mutableStateOf(TopTab.HOME) }
     var selectedModuleId by remember { mutableStateOf<String?>(null) }
     var selectedTableId by remember { mutableStateOf<String?>(null) }
     var activePracticeItems by remember { mutableStateOf<List<PracticeItem>?>(null) }
-    var activeQuickDrill by remember { mutableStateOf<Pair<QuickDrillFocus, List<QuickDrillCard>>?>(null) }
+    var activeQuickDrill by remember { mutableStateOf<ActiveQuickDrillSession?>(null) }
+    var activeVocabSession by remember { mutableStateOf<ActiveVocabSession?>(null) }
     var speakPracticeRequest by remember { mutableStateOf<SpeakPracticeRequest?>(null) }
     var showSettings by remember { mutableStateOf(false) }
     var showStatsScreen by remember { mutableStateOf(false) }
@@ -104,11 +132,13 @@ fun Greek4GeeksRoot(
         val mods = container.contentRepository.getAllModules()
         val tbls = container.contentRepository.getAllTables()
         val glos = container.contentRepository.getGlossary()
+        val vocs = container.contentRepository.getAllVocabSets()
         val cached = container.contentRepository.isUsingCachedContent()
         manifest = m
         modules = mods
         tables = tbls
         glossary = glos
+        vocabSets = vocs
         isUsingCachedContent = cached
     }
 
@@ -155,13 +185,62 @@ fun Greek4GeeksRoot(
     val tablesById = remember(tables) { tables.associateBy { it.id } }
     val isExpanded = windowWidthSizeClass != WindowWidthSizeClass.Compact
 
-    // Focus Mode: Quick Drill Screen
+    // Focus Mode: Vocab Session Screen
+    val vocabSession = activeVocabSession
+    if (vocabSession != null) {
+        VocabSessionScreen(
+            sessionTitle = vocabSession.title,
+            entries = vocabSession.entries,
+            allPool = vocabSession.allPool,
+            mode = vocabSession.mode,
+            onRecordVocabRating = { vocabId, rating, wasAutoRated, markedUnsure ->
+                val now = System.currentTimeMillis()
+                val key = SrsCard.key(SrsItemType.VOCAB, vocabId)
+                val existing = container.srsRepository.getCard(key) ?: SrsCard(
+                    cardKey = key,
+                    itemType = SrsItemType.VOCAB,
+                    itemId = vocabId,
+                    moduleId = null
+                )
+                val outcome = container.srsScheduler.schedule(existing, rating, now)
+                container.srsRepository.upsertCard(outcome.updatedCard)
+                container.srsRepository.logReview(
+                    cardKey = key,
+                    rating = rating,
+                    wasAutoRated = wasAutoRated,
+                    markedUnsure = markedUnsure,
+                    responseTimeMs = 0L,
+                    reviewedAt = now
+                )
+            },
+            onSpeak = { text -> container.speechPlayer.speak(text) },
+            onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) },
+            onPlayFeedbackSfx = { ok ->
+                if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                else container.sfxPlayer.playWrong(settings.sfxEnabled)
+            },
+            onClose = { activeVocabSession = null }
+        )
+        speakPracticeRequest?.let { req ->
+            SpeakPracticeDialog(
+                request = req,
+                onSpeakTarget = { container.speechPlayer.speak(it) },
+                onPlayFeedbackSfx = { ok ->
+                    if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                    else container.sfxPlayer.playWrong(settings.sfxEnabled)
+                },
+                onDismiss = { speakPracticeRequest = null }
+            )
+        }
+        return
+    }
+
+    // Focus Mode: Quick Drill / Praxis Special Trainer Screen
     val quickDrillState = activeQuickDrill
     if (quickDrillState != null) {
-        val (drillFocus, drillCards) = quickDrillState
         QuickDrillScreen(
-            focus = drillFocus,
-            cards = drillCards,
+            title = quickDrillState.title,
+            cards = quickDrillState.cards,
             onSpeak = { text -> container.speechPlayer.speak(text) },
             onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) },
             onPlayFeedbackSfx = { ok ->
@@ -169,13 +248,7 @@ fun Greek4GeeksRoot(
                 else container.sfxPlayer.playWrong(settings.sfxEnabled)
             },
             onRestart = {
-                val fresh = container.quickDrillGenerator.generate(
-                    tables = tables,
-                    focus = drillFocus,
-                    srsCards = allCards,
-                    count = 10
-                )
-                activeQuickDrill = drillFocus to fresh
+                activeQuickDrill = quickDrillState.copy(cards = quickDrillState.regenerate())
             },
             onClose = { activeQuickDrill = null }
         )
@@ -183,6 +256,10 @@ fun Greek4GeeksRoot(
             SpeakPracticeDialog(
                 request = req,
                 onSpeakTarget = { container.speechPlayer.speak(it) },
+                onPlayFeedbackSfx = { ok ->
+                    if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                    else container.sfxPlayer.playWrong(settings.sfxEnabled)
+                },
                 onDismiss = { speakPracticeRequest = null }
             )
         }
@@ -225,6 +302,10 @@ fun Greek4GeeksRoot(
             SpeakPracticeDialog(
                 request = req,
                 onSpeakTarget = { container.speechPlayer.speak(it) },
+                onPlayFeedbackSfx = { ok ->
+                    if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                    else container.sfxPlayer.playWrong(settings.sfxEnabled)
+                },
                 onDismiss = { speakPracticeRequest = null }
             )
         }
@@ -263,7 +344,9 @@ fun Greek4GeeksRoot(
                         when (currentTab) {
                             TopTab.HOME -> "greek4geeks"
                             TopTab.LEARN -> "Lernen"
-                            TopTab.REFERENCE -> "Nachschlagen"
+                            TopTab.VOCAB -> "Vokabeln"
+                            TopTab.PRAXIS -> "Praxis"
+                            TopTab.REFERENCE -> "Referenz"
                         }
                     )
                 },
@@ -342,13 +425,15 @@ fun Greek4GeeksRoot(
                                     }
                                 },
                                 onStartQuickDrill = { focus ->
-                                    val cards = container.quickDrillGenerator.generate(
-                                        tables = tables,
-                                        focus = focus,
-                                        srsCards = allCards,
-                                        count = 10
-                                    )
-                                    activeQuickDrill = focus to cards
+                                    val gen = {
+                                        container.quickDrillGenerator.generate(
+                                            tables = tables,
+                                            focus = focus,
+                                            srsCards = allCards,
+                                            count = 10
+                                        )
+                                    }
+                                    activeQuickDrill = ActiveQuickDrillSession(focus.labelDe, gen(), gen)
                                 },
                                 onOpenStats = { showStatsScreen = true },
                                 onOpenModule = { modId ->
@@ -380,6 +465,30 @@ fun Greek4GeeksRoot(
                                 onSpeakSpeaker = { text, speakerIdx -> container.speechPlayer.speak(text, speakerIndex = speakerIdx) },
                                 onPlayDialogue = { lines -> container.speechPlayer.speakDialogue(lines) },
                                 onPracticeSpeak = { el, de -> speakPracticeRequest = SpeakPracticeRequest(el, de) }
+                            )
+
+                            TopTab.VOCAB -> VocabScreen(
+                                vocabSets = vocabSets,
+                                allCards = allCards,
+                                nowMillis = System.currentTimeMillis(),
+                                onStartVocabSession = { title, entries, allPool, mode ->
+                                    activeVocabSession = ActiveVocabSession(title, entries, allPool, mode)
+                                }
+                            )
+
+                            TopTab.PRAXIS -> PraxisScreen(
+                                onStartTrainer = { trainerType: SpecialTrainerType, count: Int ->
+                                    val gen = {
+                                        container.specialTrainerGenerator.generate(
+                                            type = trainerType,
+                                            tables = tables,
+                                            vocabSets = vocabSets,
+                                            srsCards = allCards,
+                                            count = count
+                                        )
+                                    }
+                                    activeQuickDrill = ActiveQuickDrillSession(trainerType.titleDe, gen(), gen)
+                                }
                             )
 
                             TopTab.REFERENCE -> ReferenceScreen(
@@ -449,6 +558,10 @@ fun Greek4GeeksRoot(
         SpeakPracticeDialog(
             request = req,
             onSpeakTarget = { container.speechPlayer.speak(it) },
+            onPlayFeedbackSfx = { ok ->
+                if (ok) container.sfxPlayer.playCorrect(settings.sfxEnabled)
+                else container.sfxPlayer.playWrong(settings.sfxEnabled)
+            },
             onDismiss = { speakPracticeRequest = null }
         )
     }

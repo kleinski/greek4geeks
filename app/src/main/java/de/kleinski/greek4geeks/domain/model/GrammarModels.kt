@@ -54,7 +54,36 @@ data class ContentManifest(
     val contentVersion: String,
     val updatedAt: String?,
     val modules: List<ModuleSummary>,
-    val tables: List<TableSummary>
+    val tables: List<TableSummary>,
+    val vocabSets: List<VocabSetSummary> = emptyList()
+)
+
+data class VocabSetSummary(
+    val id: String,
+    val path: String,
+    val title: String
+)
+
+data class VocabEntry(
+    val id: String,
+    val el: String,
+    val de: String,
+    val partOfSpeech: String,
+    val article: String? = null,
+    val extraForm: String? = null,
+    val exampleEl: String? = null,
+    val exampleDe: String? = null,
+    val audioRef: String? = null
+) {
+    val displayEl: String
+        get() = if (!article.isNullOrBlank()) "$article $el" else el
+}
+
+data class VocabSet(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val entries: List<VocabEntry>
 )
 
 data class ModuleSummary(

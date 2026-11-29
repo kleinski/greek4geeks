@@ -20,6 +20,7 @@ import de.kleinski.greek4geeks.domain.srs.SrsScheduler
 import de.kleinski.greek4geeks.domain.usecase.BuildPracticeSessionUseCase
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillGenerator
 import de.kleinski.greek4geeks.domain.usecase.RecordExerciseOutcomeUseCase
+import de.kleinski.greek4geeks.domain.usecase.SpecialTrainerGenerator
 
 class AppContainer(context: Context) {
     private val database: GreekDatabase = GreekDatabase.create(context)
@@ -35,6 +36,7 @@ class AppContainer(context: Context) {
     val buildPracticeSessionUseCase = BuildPracticeSessionUseCase(contentRepository, srsRepository)
     val recordExerciseOutcomeUseCase = RecordExerciseOutcomeUseCase(srsRepository, srsScheduler)
     val quickDrillGenerator = QuickDrillGenerator()
+    val specialTrainerGenerator = SpecialTrainerGenerator(quickDrillGenerator)
 
     val speechPlayer = GreekSpeechPlayer(context)
     val sfxPlayer = SfxPlayer()

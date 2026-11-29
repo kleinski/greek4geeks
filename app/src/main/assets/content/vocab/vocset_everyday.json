@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_everyday",
+  "title": "Alltag & Café",
+  "subtitle": "25 zentrale Substantive und Ausdrücke für Gespräche, Zuhause und Café",
+  "entries": [
+    { "id": "voc_ev_001", "el": "καφές", "article": "ο", "de": "Kaffee", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι καφέδες", "exampleEl": "Θέλω έναν καφέ, παρακαλώ.", "exampleDe": "Ich möchte bitte einen Kaffee." },
+    { "id": "voc_ev_002", "el": "νερό", "article": "το", "de": "Wasser", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα νερά", "exampleEl": "Μπορώ να έχω ένα ποτήρι νερό;", "exampleDe": "Kann ich ein Glas Wasser haben?" },
+    { "id": "voc_ev_003", "el": "φίλος", "article": "ο", "de": "Freund", "partOfSpeech": "Nomen", "extraForm": "Akk.: τον φίλο · Pl.: οι φίλοι", "exampleEl": "Ο φίλος μου μένει στη Θεσσαλονίκη.", "exampleDe": "Mein Freund wohnt in Thessaloniki." },
+    { "id": "voc_ev_004", "el": "σπίτι", "article": "το", "de": "Haus / Zuhause", "partOfSpeech": "Nomen", "extraForm": "Gen.: του σπιτιού · Pl.: τα σπίτια", "exampleEl": "Το σπίτι μας είναι κοντά στη θάλασσα.", "exampleDe": "Unser Haus ist nah am Meer." },
+    { "id": "voc_ev_005", "el": "βιβλίο", "article": "το", "de": "Buch", "partOfSpeech": "Nomen", "extraForm": "Gen.: του βιβλίου · Pl.: τα βιβλία", "exampleEl": "Διαβάζω ένα ενδιαφέρον βιβλίο.", "exampleDe": "Ich lese ein interessantes Buch." },
+    { "id": "voc_ev_006", "el": "τραπέζι", "article": "το", "de": "Tisch", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα τραπέζια", "exampleEl": "Τα κλειδιά είναι πάνω στο τραπέζι.", "exampleDe": "Die Schlüssel liegen auf dem Tisch." },
+    { "id": "voc_ev_007", "el": "κλειδί", "article": "το", "de": "Schlüssel", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα κλειδιά", "exampleEl": "Πού έβαλα το κλειδί μου;", "exampleDe": "Wo habe ich meinen Schlüssel hingelegt?" },
+    { "id": "voc_ev_008", "el": "πόρτα", "article": "η", "de": "Tür", "partOfSpeech": "Nomen", "extraForm": "Gen.: της πόρτας · Pl.: οι πόρτες", "exampleEl": "Κλείσε την πόρτα, σε παρακαλώ.", "exampleDe": "Schließ bitte die Tür." },
+    { "id": "voc_ev_009", "el": "παράθυρο", "article": "το", "de": "Fenster", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα παράθυρα", "exampleEl": "Άνοιξα το παράθυρο για λίγο αέρα.", "exampleDe": "Ich habe das Fenster für etwas Luft geöffnet." },
+    { "id": "voc_ev_010", "el": "δουλειά", "article": "η", "de": "Arbeit", "partOfSpeech": "Nomen", "extraForm": "Gen.: της δουλειάς", "exampleEl": "Σήμερα έχω πολλή δουλειά.", "exampleDe": "Heute habe ich viel Arbeit." },
+    { "id": "voc_ev_011", "el": "χρόνος", "article": "ο", "de": "Zeit / Jahr", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα χρόνια", "exampleEl": "Δεν έχω πολύ χρόνο σήμερα.", "exampleDe": "Ich habe heute nicht viel Zeit." },
+    { "id": "voc_ev_012", "el": "ώρα", "article": "η", "de": "Stunde / Uhrzeit", "partOfSpeech": "Nomen", "extraForm": "Gen.: της ώρας · Pl.: οι ώρες", "exampleEl": "Τι ώρα είναι τώρα;", "exampleDe": "Wie spät ist es jetzt?" },
+    { "id": "voc_ev_013", "el": "μέρα", "article": "η", "de": "Tag", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι μέρες", "exampleEl": "Είναι μια υπέροχη μέρα.", "exampleDe": "Es ist ein wunderbarer Tag." },
+    { "id": "voc_ev_014", "el": "βράδυ", "article": "το", "de": "Abend", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα βράδια", "exampleEl": "Θα τα πούμε το βράδυ!", "exampleDe": "Wir sehen/sprechen uns am Abend!" },
+    { "id": "voc_ev_015", "el": "πρωί", "article": "το", "de": "Morgen", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα πρωινά", "exampleEl": "Ξυπνάω νωρίς το πρωί.", "exampleDe": "Ich wache morgens früh auf." },
+    { "id": "voc_ev_016", "el": "μήνυμα", "article": "το", "de": "Nachricht", "partOfSpeech": "Nomen", "extraForm": "Gen.: του μηνύματος · Pl.: τα μηνύματα", "exampleEl": "Σου έστειλα ένα μήνυμα.", "exampleDe": "Ich habe dir eine Nachricht geschickt." },
+    { "id": "voc_ev_017", "el": "τηλέφωνο", "article": "το", "de": "Telefon", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα τηλέφωνα", "exampleEl": "Χτύπησε το τηλέφωνο.", "exampleDe": "Das Telefon hat geklingelt." },
+    { "id": "voc_ev_018", "el": "πρόβλημα", "article": "το", "de": "Problem", "partOfSpeech": "Nomen", "extraForm": "Gen.: του προβλήματος · Pl.: τα προβλήματα", "exampleEl": "Κανένα πρόβλημα!", "exampleDe": "Kein Problem!" },
+    { "id": "voc_ev_019", "el": "ιδέα", "article": "η", "de": "Idee", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι ιδέες", "exampleEl": "Αυτή είναι μια πολύ καλή ιδέα.", "exampleDe": "Das ist eine sehr gute Idee." },
+    { "id": "voc_ev_020", "el": "αλήθεια", "article": "η", "de": "Wahrheit", "partOfSpeech": "Nomen", "extraForm": "Gen.: της αλήθειας", "exampleEl": "Πες μου την αλήθεια.", "exampleDe": "Sag mir die Wahrheit." },
+    { "id": "voc_ev_021", "el": "όνομα", "article": "το", "de": "Name", "partOfSpeech": "Nomen", "extraForm": "Gen.: του ονόματος · Pl.: τα ονόματα", "exampleEl": "Ποιο είναι το όνομά σου;", "exampleDe": "Wie ist dein Name?" },
+    { "id": "voc_ev_022", "el": "άνθρωπος", "article": "ο", "de": "Mensch", "partOfSpeech": "Nomen", "extraForm": "Gen.: του ανθρώπου · Pl.: οι άνθρωποι", "exampleEl": "Είναι πολύ ευγενικός άνθρωπος.", "exampleDe": "Er ist ein sehr höflicher Mensch." },
+    { "id": "voc_ev_023", "el": "λόγος", "article": "ο", "de": "Grund / Wort", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι λόγοι", "exampleEl": "Υπάρχει ένας καλός λόγος.", "exampleDe": "Es gibt einen guten Grund." },
+    { "id": "voc_ev_024", "el": "ερώτηση", "article": "η", "de": "Frage", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι ερωτήσεις", "exampleEl": "Έχω μια μικρή ερώτηση.", "exampleDe": "Ich habe eine kleine Frage." },
+    { "id": "voc_ev_025", "el": "απάντηση", "article": "η", "de": "Antwort", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι απαντήσεις", "exampleEl": "Περιμένω την απάντησή σου.", "exampleDe": "Ich warte auf deine Antwort." }
+  ]
+}

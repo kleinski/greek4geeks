@@ -1,4 +1,4 @@
-# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.4)
+# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.5)
 
 Dieses Dokument definiert das visuelle Fundament für `greek4geeks` (Jetpack Compose + Material 3). Es dient als Ausgangspunkt für das Basis-Design, das anschließend Screen für Screen verfeinert wird.
 
@@ -66,24 +66,26 @@ Inspiriert von griechischer Architektur und klassischem Buchdruck – warm, kont
 
 ## 4. Navigation & Adaptive Layouts (Phone vs. Tablet)
 
-Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Einstellungen** (Icon in der TopAppBar):
+Die Top-Level-Navigation gliedert sich in **5 schlanke Hauptbereiche** + **Statistik / Glossar (`?`) / Einstellungen** in der TopAppBar:
 
-1. **Start** *(FSRS-Wiederholung & Überblick)*
-2. **Lernen** *(Hybrid-Lernpfad: Module & Theorie)*
-3. **Nachschlagen** *(Tabellen & Regeln)*
+1. **Start** *(FSRS-Wiederholung, Schnell-Drill & Überblick)*
+2. **Lernen** *(Hybrid-Lernpfad: Module, Substories & Theorie)*
+3. **Vokabeln** *(FSRS-Vokabeltrainer: 4er-Auswahl & Anki-Karteikarte)*
+4. **Praxis** *(10 Spezial-Trainer für Buchstaben, Alltag & Flexion)*
+5. **Referenz** *(Tabellen, Alphabet & Glossar)*
 
 ### Breakpoints (Material 3 `WindowSizeClass`)
 - **Compact (Phone, `< 600.dp`):**
-  - `NavigationBar` unten (3 Einträge).
+  - `NavigationBar` unten (5 kompakte Einträge).
   - Einspaltige Listen, Vollbild-Detail-Screens.
 - **Medium / Expanded (Tablet, `≥ 600.dp`):**
   - `NavigationRail` links.
-  - **Lernen & Nachschlagen:** Two-Pane (`ListDetailPaneScaffold`) – links Modul-/Tabellenliste (`320.dp`), rechts die aktive Theorie bzw. Referenz-Tabelle.
-  - **Übungs-Runner:** Fokus-Modus ohne NavigationRail, zentrierte Arbeitsfläche (`maxWidth = 640.dp`), damit Augenwege und Tap-Distanzen auf dem Tablet angenehm kurz bleiben.
+  - **Lernen & Referenz:** Two-Pane (`ListDetailPaneScaffold`) – links Modul-/Tabellenliste (`320.dp`), rechts die aktive Theorie bzw. Referenz-Tabelle.
+  - **Übungs-, Vokabel- & Praxis-Runner:** Fokus-Modus ohne NavigationRail, zentrierte Arbeitsfläche (`maxWidth = 640.dp`), damit Augenwege und Tap-Distanzen auf dem Tablet angenehm kurz bleiben.
 
 ---
 
-## 5. Screen-für-Screen Blueprint (`0.1.3`)
+## 5. Screen-für-Screen Blueprint (`0.1.5`)
 
 ### 5.1 Screen 1: Start (Dashboard)
 - **Optionales GitHub-Update-Banner:** Erscheint dezent ganz oben, sobald auf GitHub eine neuere `contentVersion` verfügbar ist (Direkt-Button **„Laden“** ohne App-Neustart).
@@ -117,7 +119,16 @@ Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Ein
   - Primärer Button **„Weiter“**.
 - **Session-Abschluss:** Ruhige Zusammenfassung (gelöste Aufgaben, betroffene Konzepte, nächster FSRS-Wiederholungszeitraum).
 
-### 5.4 Screen 4: Nachschlagen (Referenz, Alphabet & Glossar)
+### 5.4 Screen 4: Vokabeln & Praxis
+- **Vokabeln (`VocabScreen` & `VocabSessionScreen`):**
+  - Hero-Card mit FSRS-Fälligkeitszähler, direktem Start-Button und Modus-Umschalter (**4er-Auswahl** | **Karteikarte (Anki)**).
+  - 4 thematische Set-Karten (je 25 Wörter) mit Fortschrittsanzeige.
+  - Fokus-Session unterstützt im 4er-Modus Griechisch↔Deutsch + „War unsicher“ und im Anki-Modus Flip-Karte + 4 FSRS-Bewertungs-Buttons (*Nochmal / Schwer / Gut / Leicht*), jeweils mit TTS & Mikrofon.
+- **Praxis (`PraxisScreen`):**
+  - Wahl der Session-Länge (`10 / 15 / 20 Karten`) oben.
+  - Ruhige Liste aller 10 Spezial-Trainer (*Buchstaben & Aussprache* inkl. Hör-Runde, *Uhrzeiten*, *Zahlen 0–999*, *Gewichte & Entfernungen*, *Konjugation & Deklination*, *Artikel-Blitz*, *Wochentage/Monate/Datum*, *Preise & Einkaufen*, *Wegbeschreibung & Präpositionen*, *Pronomen-Trainer*) – starten direkt in den zentrierten Drill-Runner.
+
+### 5.5 Screen 5: Referenz (Tabellen, Alphabet & Glossar)
 - **Suchleiste** oben + horizontale **Kategorie-Filter-Chips** (*Alle*, *Glossar*, *Alphabet & Laute*, *Verben*, *Nomen*, *Pronomen*).
 - **Begriffs-Glossar:** Zusätzlich jederzeit aus jedem Screen über das **`?`-Icon** in der TopAppBar erreichbar.
 - **Tabellen-Detailansicht:** Fixierte linke Zeilen-Spalte, farbig hervorgehobene Endungen, **„Deutsch einblenden“**-Toggle + **„DE-Übersicht“**-Overlay, Tap auf jede Zelle = Vorlesen (TTS) + Fußnoten-Hinweis, Button **„Tabelle jetzt drillen“** (bei Grammatik-Tabellen).

@@ -19,7 +19,7 @@ data class SpeechEvaluation(
  */
 object SpeechMatchEvaluator {
 
-    fun evaluate(targetEl: String, recognizedEl: String, passThreshold: Float = 0.72f): SpeechEvaluation {
+    fun evaluate(targetEl: String, recognizedEl: String, passThreshold: Float = 0.5f): SpeechEvaluation {
         val rawTargetWords = targetEl
             .split(Regex("\\s+"))
             .map { it.trim() }
@@ -50,7 +50,7 @@ object SpeechMatchEvaluator {
             recognizedText = recognizedEl,
             wordMatches = matches,
             score = score,
-            passed = score >= passThreshold
+            passed = score > passThreshold
         )
     }
 

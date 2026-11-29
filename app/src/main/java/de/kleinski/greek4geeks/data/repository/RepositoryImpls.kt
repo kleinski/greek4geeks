@@ -17,6 +17,7 @@ import de.kleinski.greek4geeks.domain.model.GrammarTable
 import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsRating
+import de.kleinski.greek4geeks.domain.model.VocabSet
 import de.kleinski.greek4geeks.domain.repository.ContentRepository
 import de.kleinski.greek4geeks.domain.repository.ProgressRepository
 import de.kleinski.greek4geeks.domain.repository.SrsRepository
@@ -34,6 +35,7 @@ class ContentRepositoryImpl(
     private var cachedModules: Map<String, GrammarModule>? = null
     private var cachedTables: Map<String, GrammarTable>? = null
     private var cachedGlossary: List<GlossaryEntry>? = null
+    private var cachedVocabSets: List<VocabSet>? = null
 
     override suspend fun getManifest(): ContentManifest = cacheMutex.withLock {
         cachedManifest ?: syncManager.readActiveManifest().toDomain().also { cachedManifest = it }
@@ -73,6 +75,15 @@ class ContentRepositoryImpl(
         }.getOrDefault(emptyList()).also { cachedGlossary = it }
     }
 
+    override suspend fun getAllVocabSets(): List<VocabSet> {
+        val manifest = getManifest()
+        return cacheMutex.withLock {
+            cachedVocabSets ?: manifest.vocabSets.mapNotNull { summary ->
+                runCatching { syncManager.readActiveVocabSet(summary.path).toDomain() }.getOrNull()
+            }.also { cachedVocabSets = it }
+        }
+    }
+
     override suspend fun isUsingCachedContent(): Boolean = syncManager.isUsingCachedContent()
 
     override suspend fun checkForContentUpdate(): ContentUpdateInfo? = syncManager.checkForUpdate()
@@ -85,6 +96,7 @@ class ContentRepositoryImpl(
                 cachedModules = null
                 cachedTables = null
                 cachedGlossary = null
+                cachedVocabSets = null
             }
         }
         return result

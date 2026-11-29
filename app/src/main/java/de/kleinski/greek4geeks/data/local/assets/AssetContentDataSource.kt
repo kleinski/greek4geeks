@@ -5,6 +5,7 @@ import de.kleinski.greek4geeks.data.dto.GlossaryFileDto
 import de.kleinski.greek4geeks.data.dto.GrammarModuleDto
 import de.kleinski.greek4geeks.data.dto.GrammarTableDto
 import de.kleinski.greek4geeks.data.dto.ManifestDto
+import de.kleinski.greek4geeks.data.dto.VocabSetDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -31,6 +32,11 @@ class AssetContentDataSource(
     suspend fun readGlossary(): GlossaryFileDto = withContext(Dispatchers.IO) {
         val text = readAssetText("$CONTENT_ROOT/glossary.json")
         json.decodeFromString<GlossaryFileDto>(text)
+    }
+
+    suspend fun readVocabSet(relativePath: String): VocabSetDto = withContext(Dispatchers.IO) {
+        val text = readAssetText("$CONTENT_ROOT/$relativePath")
+        json.decodeFromString<VocabSetDto>(text)
     }
 
     private fun readAssetText(assetPath: String): String {

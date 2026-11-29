@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,6 +63,7 @@ data class SpeakPracticeRequest(
 fun SpeakPracticeDialog(
     request: SpeakPracticeRequest,
     onSpeakTarget: (String) -> Unit,
+    onPlayFeedbackSfx: (Boolean) -> Unit = {},
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -88,6 +90,12 @@ fun SpeakPracticeDialog(
     val evaluation: SpeechEvaluation? = remember(listenState, request.targetEl) {
         (listenState as? SpeechListenState.Recognized)?.let { rec ->
             SpeechMatchEvaluator.evaluate(request.targetEl, rec.text)
+        }
+    }
+
+    LaunchedEffect(listenState) {
+        if (listenState is SpeechListenState.Recognized && evaluation != null) {
+            onPlayFeedbackSfx(evaluation.passed)
         }
     }
 

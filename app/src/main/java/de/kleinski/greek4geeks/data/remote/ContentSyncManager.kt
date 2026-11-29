@@ -5,6 +5,7 @@ import de.kleinski.greek4geeks.data.dto.GlossaryFileDto
 import de.kleinski.greek4geeks.data.dto.GrammarModuleDto
 import de.kleinski.greek4geeks.data.dto.GrammarTableDto
 import de.kleinski.greek4geeks.data.dto.ManifestDto
+import de.kleinski.greek4geeks.data.dto.VocabSetDto
 import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
 import de.kleinski.greek4geeks.domain.model.ContentSyncResult
 import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
@@ -86,6 +87,16 @@ class ContentSyncManager(
         assetDataSource.readGlossary()
     }
 
+    suspend fun readActiveVocabSet(relativePath: String): VocabSetDto = withContext(Dispatchers.IO) {
+        if (isUsingCachedContent()) {
+            val file = File(cacheDir, relativePath)
+            if (file.isFile) {
+                return@withContext json.decodeFromString<VocabSetDto>(file.readText(Charsets.UTF_8))
+            }
+        }
+        assetDataSource.readVocabSet(relativePath)
+    }
+
     suspend fun checkForUpdate(): ContentUpdateInfo? = withContext(Dispatchers.IO) {
         runCatching {
             val usingCache = isUsingCachedContent()
@@ -133,6 +144,12 @@ class ContentSyncManager(
                 val raw = fetchText("$baseRawUrl${module.path}")
                 json.decodeFromString<GrammarModuleDto>(raw) // validate before swap
                 writeStaged(module.path, raw)
+            }
+
+            for (vocabSet in remoteManifest.vocabSets) {
+                val raw = fetchText("$baseRawUrl${vocabSet.path}")
+                json.decodeFromString<VocabSetDto>(raw) // validate before swap
+                writeStaged(vocabSet.path, raw)
             }
 
             // Glossary is optional for backwards compatibility

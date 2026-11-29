@@ -24,6 +24,9 @@ import de.kleinski.greek4geeks.domain.model.TableRow
 import de.kleinski.greek4geeks.domain.model.TableSummary
 import de.kleinski.greek4geeks.domain.model.TerminologyEntry
 import de.kleinski.greek4geeks.domain.model.TheorySection
+import de.kleinski.greek4geeks.domain.model.VocabEntry
+import de.kleinski.greek4geeks.domain.model.VocabSet
+import de.kleinski.greek4geeks.domain.model.VocabSetSummary
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -35,7 +38,37 @@ data class ManifestDto(
     val language: String,
     val targetLanguage: String,
     val modules: List<ModuleSummaryDto>,
-    val tables: List<TableSummaryDto>
+    val tables: List<TableSummaryDto>,
+    val vocabSets: List<VocabSetSummaryDto> = emptyList()
+)
+
+@Serializable
+data class VocabSetSummaryDto(
+    val id: String,
+    val path: String,
+    val title: String
+)
+
+@Serializable
+data class VocabEntryDto(
+    val id: String,
+    val el: String,
+    val de: String,
+    val partOfSpeech: String,
+    val article: String? = null,
+    val extraForm: String? = null,
+    val exampleEl: String? = null,
+    val exampleDe: String? = null,
+    val audioRef: String? = null
+)
+
+@Serializable
+data class VocabSetDto(
+    val schemaVersion: String,
+    val id: String,
+    val title: String,
+    val subtitle: String = "",
+    val entries: List<VocabEntryDto>
 )
 
 @Serializable
@@ -344,6 +377,26 @@ fun ManifestDto.toDomain() = ContentManifest(
             category = runCatching { TableCategory.valueOf(it.category) }.getOrDefault(TableCategory.OTHER),
             title = it.title,
             tags = it.tags
+        )
+    },
+    vocabSets = vocabSets.map { VocabSetSummary(it.id, it.path, it.title) }
+)
+
+fun VocabSetDto.toDomain() = VocabSet(
+    id = id,
+    title = title,
+    subtitle = subtitle,
+    entries = entries.map {
+        VocabEntry(
+            id = it.id,
+            el = it.el,
+            de = it.de,
+            partOfSpeech = it.partOfSpeech,
+            article = it.article,
+            extraForm = it.extraForm,
+            exampleEl = it.exampleEl,
+            exampleDe = it.exampleDe,
+            audioRef = it.audioRef
         )
     }
 )

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_core_verbs",
+  "title": "Kernverben & Eigenschaften",
+  "subtitle": "25 unverzichtbare Verben (mit Aorist-Stamm) und häufige Adjektive",
+  "entries": [
+    { "id": "voc_vb_001", "el": "αγοράζω", "de": "kaufen", "partOfSpeech": "Verb", "extraForm": "Aorist: αγόρασα · να αγοράσω", "exampleEl": "Αγόρασα ένα καινούριο βιβλίο.", "exampleDe": "Ich habe ein neues Buch gekauft." },
+    { "id": "voc_vb_002", "el": "πληρώνω", "de": "bezahlen", "partOfSpeech": "Verb", "extraForm": "Aorist: πλήρωσα · να πληρώσω", "exampleEl": "Θα πληρώσω εγώ σήμερα.", "exampleDe": "Heute bezahle ich." },
+    { "id": "voc_vb_003", "el": "ρωτάω", "de": "fragen", "partOfSpeech": "Verb", "extraForm": "Aorist: ρώτησα · να ρωτήσω", "exampleEl": "Μπορώ να σε ρωτήσω κάτι;", "exampleDe": "Darf ich dich etwas fragen?" },
+    { "id": "voc_vb_004", "el": "απαντάω", "de": "antworten", "partOfSpeech": "Verb", "extraForm": "Aorist: απάντησα · να απαντήσω", "exampleEl": "Δεν μου απάντησε ακόμα.", "exampleDe": "Er/Sie hat mir noch nicht geantwortet." },
+    { "id": "voc_vb_005", "el": "καταλαβαίνω", "de": "verstehen", "partOfSpeech": "Verb", "extraForm": "Aorist: κατάλαβα · να καταλάβω", "exampleEl": "Τώρα κατάλαβα τον κανόνα!", "exampleDe": "Jetzt habe ich die Regel verstanden!" },
+    { "id": "voc_vb_006", "el": "ξεχνάω", "de": "vergessen", "partOfSpeech": "Verb", "extraForm": "Aorist: ξέχασα · να ξεχάσω", "exampleEl": "Μην ξεχάσεις το διαβατήριό σου.", "exampleDe": "Vergiss deinen Reisepass nicht." },
+    { "id": "voc_vb_007", "el": "θυμάμαι", "de": "sich erinnern", "partOfSpeech": "Verb (Deponens)", "extraForm": "Aorist: θυμήθηκα · να θυμηθώ", "exampleEl": "Δεν θυμάμαι το όνομά του.", "exampleDe": "Ich erinnere mich nicht an seinen Namen." },
+    { "id": "voc_vb_008", "el": "περιμένω", "de": "warten", "partOfSpeech": "Verb", "extraForm": "Aorist: περίμενα", "exampleEl": "Σε περιμένω έξω από το καφέ.", "exampleDe": "Ich warte draußen vor dem Café auf dich." },
+    { "id": "voc_vb_009", "el": "ψάχνω", "de": "suchen", "partOfSpeech": "Verb", "extraForm": "Aorist: έψαξα · να ψάξω", "exampleEl": "Ψάχνω ένα καλό εστιατόριο.", "exampleDe": "Ich suche ein gutes Restaurant." },
+    { "id": "voc_vb_010", "el": "στέλνω", "de": "schicken / senden", "partOfSpeech": "Verb", "extraForm": "Aorist: έστειλα · να στείλω", "exampleEl": "Θα σου στείλω τη διεύθυνση.", "exampleDe": "Ich schicke dir die Adresse." },
+    { "id": "voc_vb_011", "el": "αρχίζω", "de": "anfangen / beginnen", "partOfSpeech": "Verb", "extraForm": "Aorist: άρχισα · να αρχίσω", "exampleEl": "Η ταινία αρχίζει στις εννέα.", "exampleDe": "Der Film fängt um neun an." },
+    { "id": "voc_vb_012", "el": "τελειώνω", "de": "beenden / fertig werden", "partOfSpeech": "Verb", "extraForm": "Aorist: τελείωσα · να τελειώσω", "exampleEl": "Τελείωσα τη δουλειά μου.", "exampleDe": "Ich bin mit meiner Arbeit fertig." },
+    { "id": "voc_vb_013", "el": "βοηθάω", "de": "helfen", "partOfSpeech": "Verb", "extraForm": "Aorist: βοήθησα · να βοηθήσω", "exampleEl": "Μπορείς να με βοηθήσεις λίγο;", "exampleDe": "Kannst du mir kurz helfen?" },
+    { "id": "voc_vb_014", "el": "προσπαθώ", "de": "versuchen", "partOfSpeech": "Verb (B2)", "extraForm": "Aorist: προσπάθησα · να προσπαθήσω", "exampleEl": "Προσπαθώ να μιλάω ελληνικά κάθε μέρα.", "exampleDe": "Ich versuche, jeden Tag Griechisch zu sprechen." },
+    { "id": "voc_vb_015", "el": "αλλάζω", "de": "ändern / wechseln", "partOfSpeech": "Verb", "extraForm": "Aorist: άλλαξα · να αλλάξω", "exampleEl": "Άλλαξα γνώμη.", "exampleDe": "Ich habe meine Meinung geändert." },
+    { "id": "voc_vb_016", "el": "εύκολος", "de": "einfach / leicht", "partOfSpeech": "Adjektiv", "extraForm": "εύκολος / εύκολη / εύκολο", "exampleEl": "Αυτή η άσκηση είναι εύκολη.", "exampleDe": "Diese Übung ist leicht." },
+    { "id": "voc_vb_017", "el": "δύσκολος", "de": "schwierig / schwer", "partOfSpeech": "Adjektiv", "extraForm": "δύσκολος / δύσκολη / δύσκολο", "exampleEl": "Η γραμματική δεν είναι τόσο δύσκολη.", "exampleDe": "Die Grammatik ist gar nicht so schwer." },
+    { "id": "voc_vb_018", "el": "γρήγορος", "de": "schnell", "partOfSpeech": "Adjektiv", "extraForm": "γρήγορος / γρήγορη / γρήγορο", "exampleEl": "Το τρένο είναι πολύ γρήγορο.", "exampleDe": "Der Zug ist sehr schnell." },
+    { "id": "voc_vb_019", "el": "αργός", "de": "langsam", "partOfSpeech": "Adjektiv", "extraForm": "αργός / αργή / αργό", "exampleEl": "Μιλήστε πιο αργά, παρακαλώ.", "exampleDe": "Sprechen Sie bitte langsamer." },
+    { "id": "voc_vb_020", "el": "καινούριος", "de": "neu", "partOfSpeech": "Adjektiv", "extraForm": "καινούριος / καινούρια / καινούριο", "exampleEl": "Έχω ένα καινούριο τηλέφωνο.", "exampleDe": "Ich habe ein neues Telefon." },
+    { "id": "voc_vb_021", "el": "παλιός", "de": "alt (Dinge)", "partOfSpeech": "Adjektiv", "extraForm": "παλιός / παλιά / παλιό", "exampleEl": "Η παλιά πόλη είναι πανέμορφη.", "exampleDe": "Die Altstadt ist wunderschön." },
+    { "id": "voc_vb_022", "el": "μεγάλος", "de": "groß / alt (Person)", "partOfSpeech": "Adjektiv", "extraForm": "μεγάλος / μεγάλη / μεγάλο", "exampleEl": "Έχουν ένα μεγάλο κήπο.", "exampleDe": "Sie haben einen großen Garten." },
+    { "id": "voc_vb_023", "el": "μικρός", "de": "klein / jung", "partOfSpeech": "Adjektiv", "extraForm": "μικρός / μικρή / μικρό", "exampleEl": "Ένα μικρό χωριό στο βουνό.", "exampleDe": "Ein kleines Dorf in den Bergen." },
+    { "id": "voc_vb_024", "el": "σημαντικός", "de": "wichtig", "partOfSpeech": "Adjektiv", "extraForm": "σημαντικός / σημαντική / σημαντικό", "exampleEl": "Αυτό είναι πολύ σημαντικό.", "exampleDe": "Das ist sehr wichtig." },
+    { "id": "voc_vb_025", "el": "έτοιμος", "de": "fertig / bereit", "partOfSpeech": "Adjektiv", "extraForm": "έτοιμος / έτοιμη / έτοιμο", "exampleEl": "Είσαι έτοιμος να φύγουμε;", "exampleDe": "Bist du bereit zum Losgehen?" }
+  ]
+}

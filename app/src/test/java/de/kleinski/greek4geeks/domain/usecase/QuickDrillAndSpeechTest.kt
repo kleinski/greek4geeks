@@ -36,6 +36,21 @@ class QuickDrillAndSpeechTest {
     }
 
     @Test
+    fun speechEvaluator_passesStrictlyAboveFiftyPercent() {
+        val aboveHalf = SpeechMatchEvaluator.evaluate(
+            targetEl = "Καλημέρα φίλε μου",
+            recognizedEl = "Καλημέρα φίλε"
+        )
+        assertTrue("2/3 (~67%) should pass", aboveHalf.passed)
+
+        val exactlyHalf = SpeechMatchEvaluator.evaluate(
+            targetEl = "Καλημέρα φίλε",
+            recognizedEl = "Καλημέρα"
+        )
+        assertFalse("1/2 (50%) must not pass (strictly > 50%)", exactlyHalf.passed)
+    }
+
+    @Test
     fun quickDrillGenerator_producesDistinctOptionsIncludingCorrectAnswer() {
         val table = GrammarTable(
             id = "tbl_test",

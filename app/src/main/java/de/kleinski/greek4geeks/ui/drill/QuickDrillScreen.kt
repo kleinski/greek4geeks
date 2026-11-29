@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -47,13 +48,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillCard
-import de.kleinski.greek4geeks.domain.usecase.QuickDrillFocus
 import de.kleinski.greek4geeks.ui.theme.GreekSentenceStyle
 import de.kleinski.greek4geeks.ui.theme.LocalExtendedColors
 
 @Composable
 fun QuickDrillScreen(
-    focus: QuickDrillFocus,
+    title: String,
     cards: List<QuickDrillCard>,
     onSpeak: (String) -> Unit,
     onPracticeSpeak: (String, String?) -> Unit,
@@ -116,7 +116,7 @@ fun QuickDrillScreen(
                         )
                     }
                     Text(
-                        text = "$correctCount von ${cards.size} richtig ($pct %) · Fokus: ${focus.labelDe}",
+                        text = "$correctCount von ${cards.size} richtig ($pct %) · $title",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -153,6 +153,13 @@ fun QuickDrillScreen(
     val card = cards[currentIndex]
     val answered = selectedOption != null
     val isCorrect = selectedOption == card.correctAnswer
+
+    LaunchedEffect(card.id) {
+        val audioPrompt = card.audioPromptText
+        if (!audioPrompt.isNullOrBlank()) {
+            onSpeak(audioPrompt)
+        }
+    }
 
     Box(
         modifier = modifier
@@ -212,7 +219,7 @@ fun QuickDrillScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Text(
-                    text = "Schnell-Drill · ${focus.labelDe}",
+                    text = "Praxis · $title",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary
                 )
@@ -247,6 +254,20 @@ fun QuickDrillScreen(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 textAlign = TextAlign.Center
                             )
+                        }
+                        if (!card.audioPromptText.isNullOrBlank()) {
+                            OutlinedButton(
+                                onClick = { onSpeak(card.audioPromptText) },
+                                shape = RoundedCornerShape(999.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text("Anhören")
+                            }
                         }
                     }
                 }

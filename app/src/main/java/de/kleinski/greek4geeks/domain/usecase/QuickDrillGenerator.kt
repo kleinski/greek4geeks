@@ -24,7 +24,8 @@ data class QuickDrillCard(
     val correctAnswer: String,
     val speakText: String,
     val options: List<String>,
-    val note: String?
+    val note: String?,
+    val audioPromptText: String? = null
 )
 
 /**

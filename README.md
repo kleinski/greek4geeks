@@ -20,8 +20,9 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 
 ![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark.jpg)
 
-## Funktionsumfang (v0.1.4 · Content v0.1.3)
+## Funktionsumfang (v0.1.5 · Content v0.1.5)
 
+- **5 klare Hauptbereiche:** *Start*, *Lernen*, *Vokabeln*, *Praxis* und *Referenz* (unten als `NavigationBar` auf Smartphones, links als `NavigationRail` auf Tablets).
 - **8 Grammatik-Module & 56 Übungen:**
   1. **Verb-Aspekt & Stammbildung** (Verlauf vs. Einmalig, Aorist-Stamm & `να`-Formen)
   2. **Verbklasse B & unregelmäßige Verben** (`μιλάω` / `μπορώ` und die Top-12 Vergangenheitsstämme wie `είδα`, `είπα`, `πήγα`, `έφαγα`)
@@ -39,12 +40,17 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
   - Interaktiver Tabellen-Drill direkt auf den Referenz-Tabellen mit fixierter Personen-/Kasus-Spalte (`TABLE_DRILL`)
   - Kontrast-Entscheidung (`CONTRAST_CHOICE`)
 - **Spaced Repetition (FSRS) & visuelles Lernprofil:** Lokaler FSRS-Scheduler in Room (SQLite) für Konzepte **und** Einzelaufgaben, mit automatischer Bewertung und optionalem „War unsicher“-Button. Ein eigenes **Statistik- & Lernprofil** (über das Balken-Icon oben) visualisiert Stärken & Schwächen über ein 5-Achsen-Radar-Diagramm, listet die Top-3-Schwachstellen mit direktem „Üben“-Button und zeigt die letzten 14 Tage.
-- **Nachschlage-Bereich, Alphabet & Glossar:**
+- **Vokabeltrainer mit FSRS (`Vokabeln`-Tab):**
+  - **100 Alltagsvokabeln in 4 thematischen Sets** (*Alltag & Basis*, *Reisen & Weg*, *Einkaufen & Zahlen*, *Kernverben*), lokal im Room-FSRS (`VOCAB`) verwaltet und per GitHub-OTA erweiterbar.
+  - **Zwei Modi pro Session wählbar:** **4er-Auswahl** (Griechisch ↔ Deutsch mit „War unsicher“) oder **Anki-Karteikarte** (umdrehen + *Nochmal / Schwer / Gut / Leicht*), jeweils mit `el-GR` TTS und Mikrofon-Nachsprechen.
+- **10 Spezial-Trainer (`Praxis`-Tab):**
+  - *Buchstaben & Aussprache* (alle 24 Buchstaben, 8 Buchstabenpaare & Hör-Runde per TTS), *Uhrzeiten*, *Zahlen (0–999)*, *Gewichte & Entfernungen*, *Konjugation & Deklination*, *Artikel-Blitz (`ο / η / το`)*, *Wochentage, Monate & Datum*, *Preise & Einkaufen*, *Wegbeschreibung & Präpositionen* sowie *Pronomen-Trainer* – wahlweise 10, 15 oder 20 Karten mit Auto-Vorlesen.
+- **Referenz-Bereich, Alphabet & Glossar:**
   - **9 Referenz-Tabellen** inkl. kompletter **Griechisch-Alphabet- & Aussprache-Tabelle** (alle 24 Buchstaben + 8 wichtige Buchstabenpaare, einzeln und im Wort anklickbar).
   - Zuschaltbare deutsche Formen direkt in den Tabellen (**„Deutsch einblenden“**) sowie komplettes **„DE-Übersicht“**-Overlay.
   - Durchsuchbares **Begriffs-Glossar** (12 Kernbegriffe wie *Aorist*, *Imperfektiv*, *Augment* einfach erklärt, jederzeit über `?` erreichbar).
 - **Dynamischer Schnell-Drill (10 Karten):** Unendlich variierte, gemischte Endungs- und Stamm-Drills direkt aus den Referenz-Tabellen (*Gemischt*, *Verben*, *Unregelmäßige*, *Fälle & Nomen*, *Pronomen*, *Schwachstellen*) mit Auto-Vorlesen.
-- **Audio, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen:** Lokale griechische Aussprache über Android TTS (`el-GR`), **5 Alltags-Dialoge** mit 2 unterscheidbaren Stimmen, anklickbare Hör-Chips für Konsonanten-Verschmelzungen sowie optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR`) mit Wort-für-Wort-Trefferanzeige.
+- **Audio, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen:** Lokale griechische Aussprache über Android TTS (`el-GR`), **5 Alltags-Dialoge** mit 2 unterscheidbaren Stimmen, anklickbare Hör-Chips für Konsonanten-Verschmelzungen sowie optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR`) mit Wort-für-Wort-Trefferanzeige (> 50 % = bestanden) und positivem/negativem Quittierungston.
 - **Over-the-Air Content-Updates von GitHub:** Die App prüft die `contentVersion` in `manifest.json` gegen GitHub (`main`), validiert neue JSON-Dateien atomar vor der Übernahme und lädt neue Kapitel & Tabellen live nach – ganz ohne APK-Neuinstallation.
 - **Adaptives Material-3-Design:** Smartphone- und Tablet-Layouts (Two-Pane / `NavigationRail`) sowie umschaltbares **Ägäis-Theme** (Light/Dark) und **Material You** (Dynamic Color ab Android 12).
 
@@ -53,14 +59,14 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 Fertige Android-APKs (Android 8.0+ / API 26+) gibt es direkt unter **[GitHub Releases](https://github.com/kleinski/greek4geeks/releases/latest)**:
 
 ```bash
-adb install -r greek4geeks-0.1.4-android-release.apk
+adb install -r greek4geeks-0.1.5-android-release.apk
 ```
 *(Optional steht im Release auch eine parallel installierbare `*-android-debug.apk` bereit.)*
 
 ## Architektur & Dokumentation
 
 - **Architektur:** Local-First, Clean Architecture / MVVM, Room (SQLite), DataStore, `kotlinx.serialization`.
-- **Modulare Lerninhalte:** JSON-Dateien unter `app/src/main/assets/content/` (`manifest.json`, `glossary.json`, `modules/`, `tables/`), live aktualisierbar über GitHub.
+- **Modulare Lerninhalte:** JSON-Dateien unter `app/src/main/assets/content/` (`manifest.json`, `glossary.json`, `modules/`, `tables/`, `vocab/`), live aktualisierbar über GitHub.
 - **Spezifikation:** [SPEC.md](SPEC.md)
 - **Design-System:** [DESIGN.md](DESIGN.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
@@ -92,7 +98,6 @@ Ich starte die Versionierung bei **`0.1.0`** und halte Releases im Zweig `0.1.x`
 Geplant für **`0.2.0+`**:
 - Freies griechisches Tippen (`FREE_TEXT`) inkl. konfigurierbarer Tonos-Strenge
 - Hardware-Tastatur-Shortcuts für Tablets
-- Vokabel-Trainer (im FSRS- und Content-Modell bereits vorbereitet)
 - Export/Import des lokalen Lernstands
 
 ## Lizenz

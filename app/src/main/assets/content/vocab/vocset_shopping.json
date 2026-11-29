@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_shopping",
+  "title": "Einkaufen, Essen & Maße",
+  "subtitle": "25 praktische Wörter für Markt, Taverne, Preise und Mengen",
+  "entries": [
+    { "id": "voc_sh_001", "el": "ψωμί", "article": "το", "de": "Brot", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα ψωμιά", "exampleEl": "Θα ήθελα ένα φρέσκο ψωμί.", "exampleDe": "Ich hätte gern ein frisches Brot." },
+    { "id": "voc_sh_002", "el": "τυρί", "article": "το", "de": "Käse", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα τυριά", "exampleEl": "Δώστε μου μισό κιλό τυρί φέτα.", "exampleDe": "Geben Sie mir ein halbes Kilo Feta-Käse." },
+    { "id": "voc_sh_003", "el": "γάλα", "article": "το", "de": "Milch", "partOfSpeech": "Nomen", "extraForm": "Gen.: του γάλακτος", "exampleEl": "Πίνω τον καφέ μου χωρίς γάλα.", "exampleDe": "Ich trinke meinen Kaffee ohne Milch." },
+    { "id": "voc_sh_004", "el": "ντομάτα", "article": "η", "de": "Tomate", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι ντομάτες", "exampleEl": "Αυτές οι ντομάτες είναι πολύ νόστιμες.", "exampleDe": "Diese Tomaten sind sehr lecker." },
+    { "id": "voc_sh_005", "el": "ελαιόλαδο", "article": "το", "de": "Olivenöl", "partOfSpeech": "Nomen", "exampleEl": "Βάζουμε ελαιόλαδο στη σαλάτα.", "exampleDe": "Wir geben Olivenöl in den Salat." },
+    { "id": "voc_sh_006", "el": "ψάρι", "article": "το", "de": "Fisch", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα ψάρια", "exampleEl": "Φάγαμε φρέσκο ψάρι στην ταβέρνα.", "exampleDe": "Wir haben frischen Fisch in der Taverne gegessen." },
+    { "id": "voc_sh_007", "el": "κρέας", "article": "το", "de": "Fleisch", "partOfSpeech": "Nomen", "extraForm": "Gen.: του κρέατος", "exampleEl": "Δεν τρώω συχνά κρέας.", "exampleDe": "Ich esse nicht oft Fleisch." },
+    { "id": "voc_sh_008", "el": "φρούτο", "article": "το", "de": "Obst / Frucht", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα φρούτα", "exampleEl": "Αγοράσαμε φρούτα από τη λαϊκή.", "exampleDe": "Wir haben Obst auf dem Wochenmarkt gekauft." },
+    { "id": "voc_sh_009", "el": "κρασί", "article": "το", "de": "Wein", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα κρασιά", "exampleEl": "Προτιμάς λευκό ή κόκκινο κρασί;", "exampleDe": "Bevorzugst du Weiß- oder Rotwein?" },
+    { "id": "voc_sh_010", "el": "λογαριασμός", "article": "ο", "de": "Rechnung", "partOfSpeech": "Nomen", "extraForm": "Akk.: τον λογαριασμό", "exampleEl": "Τον λογαριασμό, παρακαλώ!", "exampleDe": "Die Rechnung, bitte!" },
+    { "id": "voc_sh_011", "el": "τιμή", "article": "η", "de": "Preis", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι τιμές", "exampleEl": "Ποια είναι η τιμή για ένα κιλό;", "exampleDe": "Was ist der Preis für ein Kilo?" },
+    { "id": "voc_sh_012", "el": "κάρτα", "article": "η", "de": "Karte (Kredit-/Bankkarte)", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι κάρτες", "exampleEl": "Μπορώ να πληρώσω με κάρτα;", "exampleDe": "Kann ich mit Karte bezahlen?" },
+    { "id": "voc_sh_013", "el": "μετρητά", "article": "τα", "de": "Bargeld", "partOfSpeech": "Nomen", "extraForm": "nur Plural", "exampleEl": "Έχω μόνο μετρητά μαζί μου.", "exampleDe": "Ich habe nur Bargeld dabei." },
+    { "id": "voc_sh_014", "el": "ρέστα", "article": "τα", "de": "Wechselgeld", "partOfSpeech": "Nomen", "extraForm": "nur Plural", "exampleEl": "Κρατήστε τα ρέστα.", "exampleDe": "Behalten Sie das Wechselgeld." },
+    { "id": "voc_sh_015", "el": "κιλό", "article": "το", "de": "Kilogramm", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα κιλά", "exampleEl": "Ένα κιλό πορτοκάλια, παρακαλώ.", "exampleDe": "Ein Kilo Orangen, bitte." },
+    { "id": "voc_sh_016", "el": "γραμμάριο", "article": "το", "de": "Gramm", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα γραμμάρια", "exampleEl": "Θέλω διακόσια γραμμάρια ελιές.", "exampleDe": "Ich möchte 200 Gramm Oliven." },
+    { "id": "voc_sh_017", "el": "λίτρο", "article": "το", "de": "Liter", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα λίτρα", "exampleEl": "Μισό λίτρο κρασί, παρακαλώ.", "exampleDe": "Einen halben Liter Wein, bitte." },
+    { "id": "voc_sh_018", "el": "μέτρο", "article": "το", "de": "Meter", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα μέτρα", "exampleEl": "Η στάση είναι εκατό μέτρα πιο κάτω.", "exampleDe": "Die Haltestelle ist 100 Meter weiter unten." },
+    { "id": "voc_sh_019", "el": "χιλιόμετρο", "article": "το", "de": "Kilometer", "partOfSpeech": "Nomen", "extraForm": "Pl.: τα χιλιόμετρα", "exampleEl": "Είναι πέντε χιλιόμετρα από την πόλη.", "exampleDe": "Es sind fünf Kilometer von der Stadt." },
+    { "id": "voc_sh_020", "el": "φθηνός", "de": "günstig / billig", "partOfSpeech": "Adjektiv", "extraForm": "φθηνός / φθηνή / φθηνό", "exampleEl": "Τα φρούτα είναι πολύ φθηνά εδώ.", "exampleDe": "Das Obst ist hier sehr günstig." },
+    { "id": "voc_sh_021", "el": "ακριβός", "de": "teuer", "partOfSpeech": "Adjektiv", "extraForm": "ακριβός / ακριβή / ακριβό", "exampleEl": "Αυτό το εστιατόριο είναι λίγο ακριβό.", "exampleDe": "Dieses Restaurant ist etwas teuer." },
+    { "id": "voc_sh_022", "el": "φρέσκος", "de": "frisch", "partOfSpeech": "Adjektiv", "extraForm": "φρέσκος / φρέσκια / φρέσκο", "exampleEl": "Είναι φρέσκο το ψάρι σήμερα;", "exampleDe": "Ist der Fisch heute frisch?" },
+    { "id": "voc_sh_023", "el": "νόστιμος", "de": "lecker / schmackhaft", "partOfSpeech": "Adjektiv", "extraForm": "νόστιμος / νόστιμη / νόστιμο", "exampleEl": "Το φαγητό ήταν πολύ νόστιμο!", "exampleDe": "Das Essen war sehr lecker!" },
+    { "id": "voc_sh_024", "el": "σακούλα", "article": "η", "de": "Tüte / Tasche", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι σακούλες", "exampleEl": "Χρειάζεστε σακούλα;", "exampleDe": "Brauchen Sie eine Tüte?" },
+    { "id": "voc_sh_025", "el": "απόδειξη", "article": "η", "de": "Quittung / Kassenbon", "partOfSpeech": "Nomen", "extraForm": "Pl.: οι αποδείξεις", "exampleEl": "Ορίστε η απόδειξή σας.", "exampleDe": "Hier ist Ihre Quittung." }
+  ]
+}

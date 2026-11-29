@@ -3,6 +3,35 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.5] - 2026-11-29 — Vokabeltrainer (FSRS) & Praxis (10 Spezial-Trainer)
+
+### Neu: Vokabeltrainer (`Vokabeln`-Tab)
+- **Zwei Lernmodi pro Session wählbar:**
+  - **4er-Auswahl:** Griechisch ↔ Deutsch im Wechsel mit plausiblen Distraktoren, automatischer FSRS-Bewertung und **„War unsicher“**-Option.
+  - **Anki-Karteikarte:** Vorderseite zeigen → umdrehen → selbst bewerten (**Nochmal / Schwer / Gut / Leicht**).
+- **100 Alltagsvokabeln in 4 thematischen Sets (`contentVersion: 0.1.5`):** *Alltag & Basis*, *Reisen & Weg*, *Einkaufen & Zahlen*, *Kernverben* – vollständig lokal im Room-FSRS (`SrsItemType.VOCAB`) verwaltet und per GitHub-OTA erweiterbar.
+- **Audio & Nachsprechen:** Jede Vokabel und jeder Beispielsatz lässt sich per `el-GR` TTS anhören und per Mikrofon nachsprechen.
+
+### Neu: `Praxis`-Tab mit 10 Spezial-Trainern
+- **Buchstaben & Aussprache:** Alle 24 Buchstaben (`Α α` – `Ω ω`), die 8 wichtigsten Buchstabenpaare (`αι`, `ει/οι`, `ου`, `αυ/ευ`, `μπ`, `ντ`, `γκ/γγ`, `τσ/τζ`) sowie eine integrierte **Hör-Runde per TTS**.
+- **Uhrzeiten:** Volle Stunden, halb (`και μισή`), Viertel nach/vor (`και τέταρτο` / `παρά τέταρτο`) und Minutenangaben.
+- **Zahlen (0–999):** Kardinalzahlen inklusive Genus-Angleichung (`ένας/μία/ένα`, `τρεις/τρία`, `τέσσερις/τέσσερα`, Hunderter).
+- **Gewichte & Entfernungen:** Kilo, Gramm, Liter, Meter, Kilometer, halbes Kilo (`μισό κιλό`) & Alltags-Bestellungen.
+- **Konjugation & Deklination:** Gezielte Endungs- und Stamm-Drills direkt aus allen Verb- und Nomen-Tabellen.
+- **Artikel-Blitz (`ο / η / το`):** Schnelle Genus- & Fall-Sicherheit für Nomen.
+- **Wochentage, Monate & Datum:** Tage, Monate, Jahreszeiten und Datumsangaben.
+- **Preise & Einkaufen:** `Πόσο κάνει;` / `Πόσο κάνουν;`, Euro & Cent, Bezahlen im Alltag.
+- **Wegbeschreibung & Präpositionen:** `δεξιά / αριστερά / ευθεία`, `απέναντι`, `δίπλα`, `σε + Artikel` (`στο/στη/στον`).
+- **Pronomen-Trainer:** Klitische Pronomen (`μου/σου/του` + `τον/την/το`), starke Pronomen, Besitz-, Frage- und Demonstrativpronomen (`αυτός / εκείνος`).
+- **Session-Länge frei wählbar:** 10, 15 oder 20 Karten + umschaltbares Auto-Vorlesen.
+
+### Verbessertes Mikrofon-Nachsprechen & Navigation
+- **Quittierungston bei allen Aufsprachen:** Nachsprechen spielt jetzt denselben positiven bzw. negativen Rückmeldeton (`SfxPlayer`) wie getippte Antworten ab (respektiert die Audio-Einstellung).
+- **Fairere Auswertung (> 50 %):** Eine Aufsprache gilt als bestanden, sobald mehr als 50 % der Wörter korrekt erkannt wurden.
+- **5 schlanke Haupt-Tabs:** *Start*, *Lernen*, *Vokabeln*, *Praxis* und *Referenz* (unten als `NavigationBar` auf Phones, links als `NavigationRail` auf Tablets).
+
+---
+
 ## [0.1.4] - 2026-11-29 — Kapitel-Substories & visuelles Lernprofil (Statistik)
 
 ### Neu: Visuelles Lernprofil & Stärken-Schwächen-Statistik

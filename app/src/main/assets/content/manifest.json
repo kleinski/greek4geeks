@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.3",
-  "updatedAt": "2026-11-29T17:30:00Z",
+  "contentVersion": "0.1.5",
+  "updatedAt": "2026-11-29T18:20:00Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -151,5 +151,26 @@
       "tags": ["verneinung", "δεν", "μην", "που", "αν", "όταν", "satzbau"]
     }
   ],
-  "vocabSets": []
+  "vocabSets": [
+    {
+      "id": "vocset_everyday",
+      "path": "vocab/vocset_everyday.json",
+      "title": "Alltag & Café"
+    },
+    {
+      "id": "vocset_travel",
+      "path": "vocab/vocset_travel.json",
+      "title": "Reisen, Wege & Orte"
+    },
+    {
+      "id": "vocset_shopping",
+      "path": "vocab/vocset_shopping.json",
+      "title": "Einkaufen, Essen & Maße"
+    },
+    {
+      "id": "vocset_core_verbs",
+      "path": "vocab/vocset_core_verbs.json",
+      "title": "Kernverben & Eigenschaften"
+    }
+  ]
 }

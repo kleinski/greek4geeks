@@ -28,9 +28,23 @@ class ContentDeserializationTest {
         assertTrue(SemVerComparator.isCompatibleSchema(manifest.schemaVersion))
         assertTrue("Expected >= 7 modules", manifest.modules.size >= 7)
         assertTrue("Expected >= 8 tables", manifest.tables.size >= 8)
+        assertTrue("Expected >= 4 vocab sets", manifest.vocabSets.size >= 4)
 
         val glossary = json.decodeFromString<GlossaryFileDto>(File(root, "glossary.json").readText()).toDomain()
         assertTrue("Expected >= 10 glossary entries", glossary.size >= 10)
+
+        val vocabSets = manifest.vocabSets.map { summary ->
+            val dto = json.decodeFromString<VocabSetDto>(File(root, summary.path).readText())
+            assertEquals(summary.id, dto.id)
+            dto.toDomain()
+        }
+        val allVocabEntries = vocabSets.flatMap { it.entries }
+        assertTrue("Expected >= 100 vocab entries, got ${allVocabEntries.size}", allVocabEntries.size >= 100)
+        assertEquals("Duplicate vocab IDs detected", allVocabEntries.size, allVocabEntries.map { it.id }.toSet().size)
+        allVocabEntries.forEach { entry ->
+            assertTrue("Empty Greek term in ${entry.id}", entry.el.isNotBlank())
+            assertTrue("Empty German meaning in ${entry.id}", entry.de.isNotBlank())
+        }
 
         val tables = manifest.tables.associate { summary ->
             val dto = json.decodeFromString<GrammarTableDto>(File(root, summary.path).readText())
