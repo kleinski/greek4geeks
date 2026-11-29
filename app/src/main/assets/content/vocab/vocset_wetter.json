@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_wetter",
+  "title": "Wetter",
+  "subtitle": "Wetter, Klima und Jahreszeiten",
+  "entries": [
+    {
+      "id": "voc_wetter_001",
+      "el": "καιρός",
+      "article": "ο",
+      "de": "Wetter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καιρού",
+      "exampleEl": "Ο καιρός είναι καλός σήμερα.",
+      "exampleDe": "Das Wetter ist heute gut."
+    },
+    {
+      "id": "voc_wetter_002",
+      "el": "ήλιος",
+      "article": "ο",
+      "de": "Sonne",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ήλιου",
+      "exampleEl": "Ο ήλιος λάμπει.",
+      "exampleDe": "Die Sonne scheint."
+    },
+    {
+      "id": "voc_wetter_003",
+      "el": "βροχή",
+      "article": "η",
+      "de": "Regen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βροχής",
+      "exampleEl": "Η βροχή αρχίζει το απόγευμα.",
+      "exampleDe": "Der Regen beginnt am Nachmittag."
+    },
+    {
+      "id": "voc_wetter_004",
+      "el": "σύννεφο",
+      "article": "το",
+      "de": "Wolke",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σύννεφου",
+      "exampleEl": "Ένα σύννεφο καλύπτει τον ήλιο.",
+      "exampleDe": "Eine Wolke verdeckt die Sonne."
+    },
+    {
+      "id": "voc_wetter_005",
+      "el": "άνεμος",
+      "article": "ο",
+      "de": "Wind",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ανέμου",
+      "exampleEl": "Ο άνεμος είναι δυνατός.",
+      "exampleDe": "Der Wind ist stark."
+    },
+    {
+      "id": "voc_wetter_006",
+      "el": "χιόνι",
+      "article": "το",
+      "de": "Schnee",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χιονιού",
+      "exampleEl": "Το χιόνι πέφτει στο βουνό.",
+      "exampleDe": "Der Schnee fällt auf dem Berg."
+    },
+    {
+      "id": "voc_wetter_007",
+      "el": "καταιγίδα",
+      "article": "η",
+      "de": "Gewitter / Sturm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της καταιγίδας",
+      "exampleEl": "Η καταιγίδα πλησιάζει.",
+      "exampleDe": "Das Gewitter zieht näher."
+    },
+    {
+      "id": "voc_wetter_008",
+      "el": "ομίχλη",
+      "article": "η",
+      "de": "Nebel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ομίχλης",
+      "exampleEl": "Η ομίχλη είναι πυκνή.",
+      "exampleDe": "Der Nebel ist dicht."
+    },
+    {
+      "id": "voc_wetter_009",
+      "el": "θερμοκρασία",
+      "article": "η",
+      "de": "Temperatur",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της θερμοκρασίας",
+      "exampleEl": "Η θερμοκρασία είναι είκοσι βαθμοί.",
+      "exampleDe": "Die Temperatur beträgt zwanzig Grad."
+    },
+    {
+      "id": "voc_wetter_010",
+      "el": "βαθμός",
+      "article": "ο",
+      "de": "Grad",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βαθμού",
+      "exampleEl": "Η θερμοκρασία είναι δέκα βαθμοί.",
+      "exampleDe": "Die Temperatur beträgt zehn Grad."
+    },
+    {
+      "id": "voc_wetter_011",
+      "el": "ζέστη",
+      "article": "η",
+      "de": "Hitze",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ζέστης",
+      "exampleEl": "Η ζέστη είναι έντονη το καλοκαίρι.",
+      "exampleDe": "Die Hitze ist im Sommer stark."
+    },
+    {
+      "id": "voc_wetter_012",
+      "el": "κρύο",
+      "article": "το",
+      "de": "Kälte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κρύου",
+      "exampleEl": "Το κρύο είναι δυνατό τον χειμώνα.",
+      "exampleDe": "Die Kälte ist im Winter stark."
+    },
+    {
+      "id": "voc_wetter_013",
+      "el": "λιακάδα",
+      "article": "η",
+      "de": "Sonnenschein",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της λιακάδας",
+      "exampleEl": "Η λιακάδα κρατάει όλη μέρα.",
+      "exampleDe": "Der Sonnenschein hält den ganzen Tag an."
+    },
+    {
+      "id": "voc_wetter_014",
+      "el": "αστραπή",
+      "article": "η",
+      "de": "Blitz",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αστραπής",
+      "exampleEl": "Μια αστραπή φωτίζει τον ουρανό.",
+      "exampleDe": "Ein Blitz erhellt den Himmel."
+    },
+    {
+      "id": "voc_wetter_015",
+      "el": "βροντή",
+      "article": "η",
+      "de": "Donner",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βροντής",
+      "exampleEl": "Η βροντή ακούγεται μακριά.",
+      "exampleDe": "Der Donner ist weit entfernt zu hören."
+    },
+    {
+      "id": "voc_wetter_016",
+      "el": "χαλάζι",
+      "article": "το",
+      "de": "Hagel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χαλαζιού",
+      "exampleEl": "Το χαλάζι πέφτει δυνατά.",
+      "exampleDe": "Der Hagel fällt heftig."
+    },
+    {
+      "id": "voc_wetter_017",
+      "el": "υγρασία",
+      "article": "η",
+      "de": "Luftfeuchtigkeit",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της υγρασίας",
+      "exampleEl": "Η υγρασία είναι υψηλή σήμερα.",
+      "exampleDe": "Die Luftfeuchtigkeit ist heute hoch."
+    },
+    {
+      "id": "voc_wetter_018",
+      "el": "ξηρασία",
+      "article": "η",
+      "de": "Dürre",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ξηρασίας",
+      "exampleEl": "Η ξηρασία κρατάει μήνες.",
+      "exampleDe": "Die Dürre dauert Monate."
+    },
+    {
+      "id": "voc_wetter_019",
+      "el": "πρόγνωση",
+      "article": "η",
+      "de": "Vorhersage",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πρόγνωσης",
+      "exampleEl": "Η πρόγνωση λέει ότι θα βρέξει.",
+      "exampleDe": "Die Vorhersage sagt, dass es regnen wird."
+    },
+    {
+      "id": "voc_wetter_020",
+      "el": "δελτίο καιρού",
+      "article": "το",
+      "de": "Wetterbericht",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δελτίου καιρού",
+      "exampleEl": "Το δελτίο καιρού αρχίζει στις οκτώ.",
+      "exampleDe": "Der Wetterbericht beginnt um acht."
+    },
+    {
+      "id": "voc_wetter_021",
+      "el": "άνοιξη",
+      "article": "η",
+      "de": "Frühling",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της άνοιξης",
+      "exampleEl": "Η άνοιξη είναι ήπια.",
+      "exampleDe": "Der Frühling ist mild."
+    },
+    {
+      "id": "voc_wetter_022",
+      "el": "καλοκαίρι",
+      "article": "το",
+      "de": "Sommer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καλοκαιριού",
+      "exampleEl": "Το καλοκαίρι κάνει ζέστη.",
+      "exampleDe": "Im Sommer ist es heiß."
+    },
+    {
+      "id": "voc_wetter_023",
+      "el": "φθινόπωρο",
+      "article": "το",
+      "de": "Herbst",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φθινοπώρου",
+      "exampleEl": "Το φθινόπωρο βρέχει συχνά.",
+      "exampleDe": "Im Herbst regnet es oft."
+    },
+    {
+      "id": "voc_wetter_024",
+      "el": "χειμώνας",
+      "article": "ο",
+      "de": "Winter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χειμώνα",
+      "exampleEl": "Ο χειμώνας είναι κρύος.",
+      "exampleDe": "Der Winter ist kalt."
+    },
+    {
+      "id": "voc_wetter_025",
+      "el": "ουρανός",
+      "article": "ο",
+      "de": "Himmel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ουρανού",
+      "exampleEl": "Ο ουρανός είναι καθαρός.",
+      "exampleDe": "Der Himmel ist klar."
+    }
+  ]
+}

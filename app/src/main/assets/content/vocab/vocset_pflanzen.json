@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_pflanzen",
+  "title": "Pflanzen",
+  "subtitle": "Pflanzen, Bäume und Garten",
+  "entries": [
+    {
+      "id": "voc_pflanzen_001",
+      "el": "φυτό",
+      "article": "το",
+      "de": "Pflanze",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φυτού",
+      "exampleEl": "Το φυτό χρειάζεται νερό.",
+      "exampleDe": "Die Pflanze braucht Wasser."
+    },
+    {
+      "id": "voc_pflanzen_002",
+      "el": "δέντρο",
+      "article": "το",
+      "de": "Baum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δέντρου",
+      "exampleEl": "Το δέντρο είναι ψηλό.",
+      "exampleDe": "Der Baum ist hoch."
+    },
+    {
+      "id": "voc_pflanzen_003",
+      "el": "λουλούδι",
+      "article": "το",
+      "de": "Blume",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λουλουδιού",
+      "exampleEl": "Το λουλούδι είναι όμορφο.",
+      "exampleDe": "Die Blume ist schön."
+    },
+    {
+      "id": "voc_pflanzen_004",
+      "el": "φύλλο",
+      "article": "το",
+      "de": "Blatt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φύλλου",
+      "exampleEl": "Το φύλλο είναι πράσινο.",
+      "exampleDe": "Das Blatt ist grün."
+    },
+    {
+      "id": "voc_pflanzen_005",
+      "el": "ρίζα",
+      "article": "η",
+      "de": "Wurzel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ρίζας",
+      "exampleEl": "Η ρίζα είναι βαθιά.",
+      "exampleDe": "Die Wurzel ist tief."
+    },
+    {
+      "id": "voc_pflanzen_006",
+      "el": "κορμός",
+      "article": "ο",
+      "de": "Baumstamm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κορμού",
+      "exampleEl": "Ο κορμός είναι χοντρός.",
+      "exampleDe": "Der Stamm ist dick."
+    },
+    {
+      "id": "voc_pflanzen_007",
+      "el": "κλαδί",
+      "article": "το",
+      "de": "Ast",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κλαδιού",
+      "exampleEl": "Το κλαδί είναι μακρύ.",
+      "exampleDe": "Der Ast ist lang."
+    },
+    {
+      "id": "voc_pflanzen_008",
+      "el": "σπόρος",
+      "article": "ο",
+      "de": "Samen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σπόρου",
+      "exampleEl": "Ο σπόρος φυτρώνει την άνοιξη.",
+      "exampleDe": "Der Samen keimt im Frühling."
+    },
+    {
+      "id": "voc_pflanzen_009",
+      "el": "γρασίδι",
+      "article": "το",
+      "de": "Gras",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γρασιδιού",
+      "exampleEl": "Το γρασίδι είναι υγρό.",
+      "exampleDe": "Das Gras ist nass."
+    },
+    {
+      "id": "voc_pflanzen_010",
+      "el": "κήπος",
+      "article": "ο",
+      "de": "Garten",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κήπου",
+      "exampleEl": "Ο κήπος είναι γεμάτος λουλούδια.",
+      "exampleDe": "Der Garten ist voller Blumen."
+    },
+    {
+      "id": "voc_pflanzen_011",
+      "el": "τριαντάφυλλο",
+      "article": "το",
+      "de": "Rose",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τριαντάφυλλου",
+      "exampleEl": "Το τριαντάφυλλο μυρίζει όμορφα.",
+      "exampleDe": "Die Rose duftet schön."
+    },
+    {
+      "id": "voc_pflanzen_012",
+      "el": "μαργαρίτα",
+      "article": "η",
+      "de": "Margerite",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μαργαρίτας",
+      "exampleEl": "Η μαργαρίτα είναι λευκή.",
+      "exampleDe": "Die Margerite ist weiß."
+    },
+    {
+      "id": "voc_pflanzen_013",
+      "el": "ηλίανθος",
+      "article": "ο",
+      "de": "Sonnenblume",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ηλίανθου",
+      "exampleEl": "Ο ηλίανθος στρέφεται προς τον ήλιο.",
+      "exampleDe": "Die Sonnenblume richtet sich zur Sonne."
+    },
+    {
+      "id": "voc_pflanzen_014",
+      "el": "πεύκο",
+      "article": "το",
+      "de": "Kiefer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πεύκου",
+      "exampleEl": "Το πεύκο μένει πράσινο τον χειμώνα.",
+      "exampleDe": "Die Kiefer bleibt im Winter grün."
+    },
+    {
+      "id": "voc_pflanzen_015",
+      "el": "ελιά",
+      "article": "η",
+      "de": "Olivenbaum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ελιάς",
+      "exampleEl": "Η ελιά μεγαλώνει στην Ελλάδα.",
+      "exampleDe": "Der Olivenbaum wächst in Griechenland."
+    },
+    {
+      "id": "voc_pflanzen_016",
+      "el": "βελανιδιά",
+      "article": "η",
+      "de": "Eiche",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βελανιδιάς",
+      "exampleEl": "Η βελανιδιά είναι πολύ παλιά.",
+      "exampleDe": "Die Eiche ist sehr alt."
+    },
+    {
+      "id": "voc_pflanzen_017",
+      "el": "κάκτος",
+      "article": "ο",
+      "de": "Kaktus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κάκτου",
+      "exampleEl": "Ο κάκτος αντέχει στην ξηρασία.",
+      "exampleDe": "Der Kaktus hält Trockenheit aus."
+    },
+    {
+      "id": "voc_pflanzen_018",
+      "el": "μανιτάρι",
+      "article": "το",
+      "de": "Pilz",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μανιταριού",
+      "exampleEl": "Το μανιτάρι μεγαλώνει στο δάσος.",
+      "exampleDe": "Der Pilz wächst im Wald."
+    },
+    {
+      "id": "voc_pflanzen_019",
+      "el": "λαχανικό",
+      "article": "το",
+      "de": "Gemüse",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λαχανικού",
+      "exampleEl": "Το λαχανικό είναι φρέσκο.",
+      "exampleDe": "Das Gemüse ist frisch."
+    },
+    {
+      "id": "voc_pflanzen_020",
+      "el": "φρούτο",
+      "article": "το",
+      "de": "Obst",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φρούτου",
+      "exampleEl": "Το φρούτο είναι γλυκό.",
+      "exampleDe": "Das Obst ist süß."
+    },
+    {
+      "id": "voc_pflanzen_021",
+      "el": "σιτάρι",
+      "article": "το",
+      "de": "Weizen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σιταριού",
+      "exampleEl": "Το σιτάρι μεγαλώνει στο χωράφι.",
+      "exampleDe": "Der Weizen wächst auf dem Feld."
+    },
+    {
+      "id": "voc_pflanzen_022",
+      "el": "αμπέλι",
+      "article": "το",
+      "de": "Weinberg",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αμπελιού",
+      "exampleEl": "Το αμπέλι είναι κοντά στο χωριό.",
+      "exampleDe": "Der Weinberg ist nahe am Dorf."
+    },
+    {
+      "id": "voc_pflanzen_023",
+      "el": "φτέρη",
+      "article": "η",
+      "de": "Farn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φτέρης",
+      "exampleEl": "Η φτέρη μεγαλώνει στη σκιά.",
+      "exampleDe": "Der Farn wächst im Schatten."
+    },
+    {
+      "id": "voc_pflanzen_024",
+      "el": "βότανο",
+      "article": "το",
+      "de": "Kraut",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βοτάνου",
+      "exampleEl": "Το βότανο μυρίζει ωραία.",
+      "exampleDe": "Das Kraut riecht angenehm."
+    },
+    {
+      "id": "voc_pflanzen_025",
+      "el": "τουλίπα",
+      "article": "η",
+      "de": "Tulpe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της τουλίπας",
+      "exampleEl": "Η τουλίπα ανθίζει την άνοιξη.",
+      "exampleDe": "Die Tulpe blüht im Frühling."
+    }
+  ]
+}

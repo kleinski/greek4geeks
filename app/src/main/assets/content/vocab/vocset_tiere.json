@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_tiere",
+  "title": "Tiere",
+  "subtitle": "Häufige Tiere und Haustiere",
+  "entries": [
+    {
+      "id": "voc_tiere_001",
+      "el": "σκύλος",
+      "article": "ο",
+      "de": "Hund",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σκύλου",
+      "exampleEl": "Ο σκύλος τρέχει.",
+      "exampleDe": "Der Hund läuft."
+    },
+    {
+      "id": "voc_tiere_002",
+      "el": "γάτα",
+      "article": "η",
+      "de": "Katze",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γάτας",
+      "exampleEl": "Η γάτα κοιμάται.",
+      "exampleDe": "Die Katze schläft."
+    },
+    {
+      "id": "voc_tiere_003",
+      "el": "πουλί",
+      "article": "το",
+      "de": "Vogel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πουλιού",
+      "exampleEl": "Το πουλί πετάει.",
+      "exampleDe": "Der Vogel fliegt."
+    },
+    {
+      "id": "voc_tiere_004",
+      "el": "ψάρι",
+      "article": "το",
+      "de": "Fisch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ψαριού",
+      "exampleEl": "Το ψάρι κολυμπάει.",
+      "exampleDe": "Der Fisch schwimmt."
+    },
+    {
+      "id": "voc_tiere_005",
+      "el": "άλογο",
+      "article": "το",
+      "de": "Pferd",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αλόγου",
+      "exampleEl": "Το άλογο τρέχει.",
+      "exampleDe": "Das Pferd läuft."
+    },
+    {
+      "id": "voc_tiere_006",
+      "el": "αγελάδα",
+      "article": "η",
+      "de": "Kuh",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αγελάδας",
+      "exampleEl": "Η αγελάδα τρώει χόρτο.",
+      "exampleDe": "Die Kuh frisst Gras."
+    },
+    {
+      "id": "voc_tiere_007",
+      "el": "πρόβατο",
+      "article": "το",
+      "de": "Schaf",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προβάτου",
+      "exampleEl": "Το πρόβατο είναι λευκό.",
+      "exampleDe": "Das Schaf ist weiß."
+    },
+    {
+      "id": "voc_tiere_008",
+      "el": "κατσίκα",
+      "article": "η",
+      "de": "Ziege",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κατσίκας",
+      "exampleEl": "Η κατσίκα ανεβαίνει στο βουνό.",
+      "exampleDe": "Die Ziege steigt auf den Berg."
+    },
+    {
+      "id": "voc_tiere_009",
+      "el": "γουρούνι",
+      "article": "το",
+      "de": "Schwein",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γουρουνιού",
+      "exampleEl": "Το γουρούνι είναι στον στάβλο.",
+      "exampleDe": "Das Schwein ist im Stall."
+    },
+    {
+      "id": "voc_tiere_010",
+      "el": "κουνέλι",
+      "article": "το",
+      "de": "Kaninchen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κουνελιού",
+      "exampleEl": "Το κουνέλι τρώει καρότα.",
+      "exampleDe": "Das Kaninchen frisst Karotten."
+    },
+    {
+      "id": "voc_tiere_011",
+      "el": "ποντίκι",
+      "article": "το",
+      "de": "Maus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ποντικιού",
+      "exampleEl": "Το ποντίκι κρύβεται.",
+      "exampleDe": "Die Maus versteckt sich."
+    },
+    {
+      "id": "voc_tiere_012",
+      "el": "λιοντάρι",
+      "article": "το",
+      "de": "Löwe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λιονταριού",
+      "exampleEl": "Το λιοντάρι ζει στην Αφρική.",
+      "exampleDe": "Der Löwe lebt in Afrika."
+    },
+    {
+      "id": "voc_tiere_013",
+      "el": "τίγρη",
+      "article": "η",
+      "de": "Tiger",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της τίγρης",
+      "exampleEl": "Η τίγρη είναι δυνατή.",
+      "exampleDe": "Der Tiger ist stark."
+    },
+    {
+      "id": "voc_tiere_014",
+      "el": "ελέφαντας",
+      "article": "ο",
+      "de": "Elefant",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ελέφαντα",
+      "exampleEl": "Ο ελέφαντας έχει μεγάλη προβοσκίδα.",
+      "exampleDe": "Der Elefant hat einen großen Rüssel."
+    },
+    {
+      "id": "voc_tiere_015",
+      "el": "αρκούδα",
+      "article": "η",
+      "de": "Bär",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αρκούδας",
+      "exampleEl": "Η αρκούδα κοιμάται τον χειμώνα.",
+      "exampleDe": "Der Bär schläft im Winter."
+    },
+    {
+      "id": "voc_tiere_016",
+      "el": "λύκος",
+      "article": "ο",
+      "de": "Wolf",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λύκου",
+      "exampleEl": "Ο λύκος ζει στο δάσος.",
+      "exampleDe": "Der Wolf lebt im Wald."
+    },
+    {
+      "id": "voc_tiere_017",
+      "el": "αλεπού",
+      "article": "η",
+      "de": "Fuchs",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αλεπούς",
+      "exampleEl": "Η αλεπού είναι έξυπνη.",
+      "exampleDe": "Der Fuchs ist schlau."
+    },
+    {
+      "id": "voc_tiere_018",
+      "el": "ελάφι",
+      "article": "το",
+      "de": "Hirsch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ελαφιού",
+      "exampleEl": "Το ελάφι τρέχει στο δάσος.",
+      "exampleDe": "Der Hirsch läuft im Wald."
+    },
+    {
+      "id": "voc_tiere_019",
+      "el": "βάτραχος",
+      "article": "ο",
+      "de": "Frosch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βατράχου",
+      "exampleEl": "Ο βάτραχος πηδάει.",
+      "exampleDe": "Der Frosch springt."
+    },
+    {
+      "id": "voc_tiere_020",
+      "el": "χελώνα",
+      "article": "η",
+      "de": "Schildkröte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της χελώνας",
+      "exampleEl": "Η χελώνα κινείται αργά.",
+      "exampleDe": "Die Schildkröte bewegt sich langsam."
+    },
+    {
+      "id": "voc_tiere_021",
+      "el": "φίδι",
+      "article": "το",
+      "de": "Schlange",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φιδιού",
+      "exampleEl": "Το φίδι είναι μακρύ.",
+      "exampleDe": "Die Schlange ist lang."
+    },
+    {
+      "id": "voc_tiere_022",
+      "el": "μέλισσα",
+      "article": "η",
+      "de": "Biene",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μέλισσας",
+      "exampleEl": "Η μέλισσα μαζεύει νέκταρ.",
+      "exampleDe": "Die Biene sammelt Nektar."
+    },
+    {
+      "id": "voc_tiere_023",
+      "el": "πεταλούδα",
+      "article": "η",
+      "de": "Schmetterling",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πεταλούδας",
+      "exampleEl": "Η πεταλούδα έχει όμορφα χρώματα.",
+      "exampleDe": "Der Schmetterling hat schöne Farben."
+    },
+    {
+      "id": "voc_tiere_024",
+      "el": "δελφίνι",
+      "article": "το",
+      "de": "Delfin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δελφινιού",
+      "exampleEl": "Το δελφίνι κολυμπάει στη θάλασσα.",
+      "exampleDe": "Der Delfin schwimmt im Meer."
+    },
+    {
+      "id": "voc_tiere_025",
+      "el": "κότα",
+      "article": "η",
+      "de": "Huhn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κότας",
+      "exampleEl": "Η κότα γεννάει αυγά.",
+      "exampleDe": "Das Huhn legt Eier."
+    }
+  ]
+}
