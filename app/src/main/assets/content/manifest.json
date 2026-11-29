@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.9",
-  "updatedAt": "2026-11-29T19:21:29Z",
+  "contentVersion": "0.1.11",
+  "updatedAt": "2026-11-29T20:40:38Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -261,6 +261,11 @@
       "id": "vocset_wetter",
       "path": "vocab/vocset_wetter.json",
       "title": "Wetter"
+    },
+    {
+      "id": "vocset_body_parts",
+      "path": "vocab/vocset_body_parts.json",
+      "title": "Körperteile"
     }
   ]
 }

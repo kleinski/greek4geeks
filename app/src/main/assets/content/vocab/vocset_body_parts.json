@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_body_parts",
+  "title": "Körperteile",
+  "subtitle": "25 wichtige Körperteile auf Neugriechisch mit Artikeln, Formen und Beispielsätzen",
+  "entries": [
+    {
+      "id": "voc_body_001",
+      "el": "κεφάλι",
+      "article": "το",
+      "de": "Kopf",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κεφαλιού · Pl.: τα κεφάλια",
+      "exampleEl": "Με πονάει το κεφάλι μου σήμερα.",
+      "exampleDe": "Mir tut heute der Kopf weh."
+    },
+    {
+      "id": "voc_body_002",
+      "el": "μάτι",
+      "article": "το",
+      "de": "Auge",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ματιού · Pl.: τα μάτια",
+      "exampleEl": "Έχει πολύ όμορφα πράσινα μάτια.",
+      "exampleDe": "Sie hat sehr schöne grüne Augen."
+    },
+    {
+      "id": "voc_body_003",
+      "el": "μύτη",
+      "article": "η",
+      "de": "Nase",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μύτης · Pl.: οι μύτες",
+      "exampleEl": "Η μύτη μου είναι βουλωμένη από το κρύο.",
+      "exampleDe": "Meine Nase ist von der Kälte verstopft."
+    },
+    {
+      "id": "voc_body_004",
+      "el": "αυτί",
+      "article": "το",
+      "de": "Ohr",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αυτιού · Pl.: τα αυτιά",
+      "exampleEl": "Με πονάει το δεξί μου αυτί.",
+      "exampleDe": "Mein rechtes Ohr tut mir weh."
+    },
+    {
+      "id": "voc_body_005",
+      "el": "στόμα",
+      "article": "το",
+      "de": "Mund",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του στόματος · Pl.: τα στόματα",
+      "exampleEl": "Άνοιξε το στόμα σου, παρακαλώ.",
+      "exampleDe": "Öffne bitte deinen Mund."
+    },
+    {
+      "id": "voc_body_006",
+      "el": "χέρι",
+      "article": "το",
+      "de": "Hand / Arm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χεριού · Pl.: τα χέρια",
+      "exampleEl": "Πλύνε τα χέρια σου πριν το φαγητό.",
+      "exampleDe": "Wasch dir vor dem Essen die Hände."
+    },
+    {
+      "id": "voc_body_007",
+      "el": "πόδι",
+      "article": "το",
+      "de": "Fuß / Bein",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ποδιού · Pl.: τα πόδια",
+      "exampleEl": "Περπατήσαμε πολύ και πονάνε τα πόδια μου.",
+      "exampleDe": "Wir sind viel gelaufen und meine Beine tun weh."
+    },
+    {
+      "id": "voc_body_008",
+      "el": "καρδιά",
+      "article": "η",
+      "de": "Herz",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της καρδιάς · Pl.: οι καρδιές",
+      "exampleEl": "Η καρδιά μου χτυπάει δυνατά μετά το τρέξιμο.",
+      "exampleDe": "Mein Herz schlägt stark nach dem Laufen."
+    },
+    {
+      "id": "voc_body_009",
+      "el": "ώμος",
+      "article": "ο",
+      "de": "Schulter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ώμου · Pl.: οι ώμοι",
+      "exampleEl": "Κουβαλάω την τσάντα στον ώμο μου.",
+      "exampleDe": "Ich trage die Tasche auf meiner Schulter."
+    },
+    {
+      "id": "voc_body_010",
+      "el": "πρόσωπο",
+      "article": "το",
+      "de": "Gesicht",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προσώπου · Pl.: τα πρόσωπα",
+      "exampleEl": "Πλένω το πρόσωπό μου με κρύο νερό.",
+      "exampleDe": "Ich wasche mein Gesicht mit kaltem Wasser."
+    },
+    {
+      "id": "voc_body_011",
+      "el": "μαλλιά",
+      "article": "τα",
+      "de": "Haare (Pl.)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: των μαλλιών · Sg.: το μαλλί",
+      "exampleEl": "Έκοψε τα μαλλιά της πολύ κοντά.",
+      "exampleDe": "Sie hat sich die Haare sehr kurz geschnitten."
+    },
+    {
+      "id": "voc_body_012",
+      "el": "λαιμός",
+      "article": "ο",
+      "de": "Hals / Nacken",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λαιμού · Pl.: οι λαιμοί",
+      "exampleEl": "Πονάει ο λαιμός μου, θα πιω ένα ζεστό τσάι.",
+      "exampleDe": "Mein Hals tut weh, ich trinke einen warmen Tee."
+    },
+    {
+      "id": "voc_body_013",
+      "el": "πλάτη",
+      "article": "η",
+      "de": "Rücken",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πλάτης · Pl.: οι πλάτες",
+      "exampleEl": "Με πονάει η πλάτη μου από το γραφείο.",
+      "exampleDe": "Mir tut vom Schreibtisch der Rücken weh."
+    },
+    {
+      "id": "voc_body_014",
+      "el": "μάγουλο",
+      "article": "το",
+      "de": "Wange",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μάγουλου · Pl.: τα μάγουλα",
+      "exampleEl": "Τα μάγουλά του κοκκίνισαν από το κρύο.",
+      "exampleDe": "Seine Wangen wurden rot von der Kälte."
+    },
+    {
+      "id": "voc_body_015",
+      "el": "βραχίονας",
+      "article": "ο",
+      "de": "Oberarm / Arm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βραχίονα · Pl.: οι βραχίονες",
+      "exampleEl": "Γυμνάζει τους βραχίονές του στο γυμναστήριο.",
+      "exampleDe": "Er trainiert seine Oberarme im Fitnessstudio."
+    },
+    {
+      "id": "voc_body_016",
+      "el": "καρπός",
+      "article": "ο",
+      "de": "Handgelenk",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καρπού · Pl.: οι καρποί",
+      "exampleEl": "Φοράει το ρολόι στον αριστερό καρπό.",
+      "exampleDe": "Er trägt die Uhr am linken Handgelenk."
+    },
+    {
+      "id": "voc_body_017",
+      "el": "δάχτυλο",
+      "article": "το",
+      "de": "Finger / Zeh",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δάχτυλου · Pl.: τα δάχτυλα",
+      "exampleEl": "Έκοψα το δάχτυλό μου με το μαχαίρι.",
+      "exampleDe": "Ich habe mich mit dem Messer in den Finger geschnitten."
+    },
+    {
+      "id": "voc_body_018",
+      "el": "νύχι",
+      "article": "το",
+      "de": "Nagel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του νυχιού · Pl.: τα νύχια",
+      "exampleEl": "Έσπασα ένα νύχι καθώς άνοιγα το κουτί.",
+      "exampleDe": "Ich habe mir beim Öffnen der Dose einen Nagel abgebrochen."
+    },
+    {
+      "id": "voc_body_019",
+      "el": "γόνατο",
+      "article": "το",
+      "de": "Knie",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γόνατου · Pl.: τα γόνατα",
+      "exampleEl": "Χτύπησα το γόνατό μου στο τραπέζι.",
+      "exampleDe": "Ich habe mir das Knie am Tisch gestoßen."
+    },
+    {
+      "id": "voc_body_020",
+      "el": "αστράγαλος",
+      "article": "ο",
+      "de": "Knöchel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αστραγάλου · Pl.: οι αστράγαλοι",
+      "exampleEl": "Γύρισε τον αστράγαλό του στο τρέξιμο.",
+      "exampleDe": "Er hat sich beim Laufen den Knöchel verstaucht."
+    },
+    {
+      "id": "voc_body_021",
+      "el": "μηρός",
+      "article": "ο",
+      "de": "Oberschenkel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μηρού · Pl.: οι μηροί",
+      "exampleEl": "Νιώθω κούραση στους μηρούς μετά την ποδηλασία.",
+      "exampleDe": "Ich spüre Müdigkeit in den Oberschenkeln nach dem Radfahren."
+    },
+    {
+      "id": "voc_body_022",
+      "el": "κοιλιά",
+      "article": "η",
+      "de": "Bauch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κοιλιάς · Pl.: οι κοιλιές",
+      "exampleEl": "Με πονάει η κοιλιά μου γιατί έφαγα πολύ.",
+      "exampleDe": "Mir tut der Bauch weh, weil ich zu viel gegessen habe."
+    },
+    {
+      "id": "voc_body_023",
+      "el": "μέση",
+      "article": "η",
+      "de": "unterer Rücken / Taille",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μέσης · Pl.: οι μέσες",
+      "exampleEl": "Με πονάει η μέση μου όταν σηκώνω βάρη.",
+      "exampleDe": "Mir tut der untere Rücken weh, wenn ich schwere Sachen hebe."
+    },
+    {
+      "id": "voc_body_024",
+      "el": "στήθος",
+      "article": "το",
+      "de": "Brust",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του στήθους · Pl.: τα στήθη",
+      "exampleEl": "Πήρε μια βαθιά ανάσα και γέμισε το στήθος του με αέρα.",
+      "exampleDe": "Er holte tief Luft und füllte seine Brust mit Luft."
+    },
+    {
+      "id": "voc_body_025",
+      "el": "αγκώνας",
+      "article": "ο",
+      "de": "Ellbogen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αγκώνα · Pl.: οι αγκώνες",
+      "exampleEl": "Μην ακουμπάς τους αγκώνες σου στο τραπέζι.",
+      "exampleDe": "Stütz deine Ellbogen nicht auf dem Tisch ab."
+    }
+  ]
+}
