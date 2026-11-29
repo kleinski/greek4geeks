@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_verb_active_a",
+  "category": "VERBS",
+  "title": "Konjugation A Aktiv: γράφω",
+  "subtitle": "Gegenüberstellung von Verlaufsstamm (γραφ-) und Einmal-Stamm (γραψ-)",
+  "lemma": {
+    "el": "γράφω",
+    "de": "schreiben",
+    "grammarClass": "Konjugation A (endungsunbetont auf -ω)"
+  },
+  "columns": [
+    { "id": "pres", "label": "Gegenwart / Verlauf (Präsens)", "shortLabel": "Gegenwart" },
+    { "id": "aor", "label": "Vergangenheit einmalig (Aorist)", "shortLabel": "Vergang. (Aorist)" },
+    { "id": "subj_perf", "label": "να + einmalige Handlung", "shortLabel": "να + einmalig" }
+  ],
+  "rows": [
+    {
+      "id": "1sg",
+      "label": "εγώ (1. Sg.)",
+      "shortLabel": "εγώ",
+      "cells": {
+        "pres": { "text": "γράφω", "de": "ich schreibe", "stem": "γράφ", "ending": "ω" },
+        "aor": { "text": "έγραψα", "de": "ich schrieb", "stem": "έγρα", "ending": "ψα", "note": "Betonte Vorsilbe έ- (Augment) bei kurzen Formen." },
+        "subj_perf": { "text": "να γράψω", "de": "dass ich schreibe (1×)", "stem": "να γρά", "ending": "ψω" }
+      }
+    },
+    {
+      "id": "2sg",
+      "label": "εσύ (2. Sg.)",
+      "shortLabel": "εσύ",
+      "cells": {
+        "pres": { "text": "γράφεις", "de": "du schreibst", "stem": "γράφ", "ending": "εις" },
+        "aor": { "text": "έγραψες", "de": "du schriebst", "stem": "έγρα", "ending": "ψες" },
+        "subj_perf": { "text": "να γράψεις", "de": "dass du schreibst (1×)", "stem": "να γρά", "ending": "ψεις" }
+      }
+    },
+    {
+      "id": "3sg",
+      "label": "αυτός/ή/ό (3. Sg.)",
+      "shortLabel": "αυτός",
+      "cells": {
+        "pres": { "text": "γράφει", "de": "er/sie/es schreibt", "stem": "γράφ", "ending": "ει" },
+        "aor": { "text": "έγραψε", "de": "er/sie/es schrieb", "stem": "έγρα", "ending": "ψε" },
+        "subj_perf": { "text": "να γράψει", "de": "dass er/sie schreibt (1×)", "stem": "να γρά", "ending": "ψει" }
+      }
+    },
+    {
+      "id": "1pl",
+      "label": "εμείς (1. Pl.)",
+      "shortLabel": "εμείς",
+      "cells": {
+        "pres": { "text": "γράφουμε", "de": "wir schreiben", "stem": "γράφ", "ending": "ουμε" },
+        "aor": { "text": "γράψαμε", "de": "wir schrieben", "stem": "γρά", "ending": "ψαμε", "note": "Keine Vorsilbe έ-, weil das Wort schon 3 Silben hat." },
+        "subj_perf": { "text": "να γράψουμε", "de": "dass wir schreiben (1×)", "stem": "να γρά", "ending": "ψουμε" }
+      }
+    },
+    {
+      "id": "2pl",
+      "label": "εσείς (2. Pl.)",
+      "shortLabel": "εσείς",
+      "cells": {
+        "pres": { "text": "γράφετε", "de": "ihr schreibt", "stem": "γράφ", "ending": "ετε" },
+        "aor": { "text": "γράψατε", "de": "ihr schriebt", "stem": "γρά", "ending": "ψατε", "note": "Keine Vorsilbe έ- im Plural." },
+        "subj_perf": { "text": "να γράψετε", "de": "dass ihr schreibt (1×)", "stem": "να γρά", "ending": "ψετε" }
+      }
+    },
+    {
+      "id": "3pl",
+      "label": "αυτοί/ές/ά (3. Pl.)",
+      "shortLabel": "αυτοί",
+      "cells": {
+        "pres": { "text": "γράφουν", "de": "sie schreiben", "stem": "γράφ", "ending": "ουν" },
+        "aor": { "text": "έγραψαν", "de": "sie schrieben", "stem": "έγρα", "ending": "ψαν", "note": "Zweisilbig ohne Vorsilbe -> έ- kehrt zurück." },
+        "subj_perf": { "text": "να γράψουν", "de": "dass sie schreiben (1×)", "stem": "να γρά", "ending": "ψουν" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Verlaufsstamm (γραφ-) = Dauer oder Gewohnheit. Einmal-Stamm (γραψ-) = abgeschlossene Einzelhandlung.",
+    "Die Vorsilbe έ- (Augment) erscheint in der Vergangenheit nur bei kurzen (zweisilbigen) Formen."
+  ],
+  "deepDiveNotes": [
+    "Stammauslaut auf Labial (π, β, φ, πτ, φτ) verschmilzt mit dem Aorist-Sigma (-σ-) regulär zu -ψ- (γράφ-ω -> έ-γρα-ψα).",
+    "Im Konjunktiv (να) und Futur (θα) fällt das Vergangenheits-Augment έ- immer weg, der Perfektivstamm γραψ- bleibt aber erhalten."
+  ],
+  "relatedConceptIds": ["concept_aspect_contrast", "concept_aorist_stem_a"]
+}

@@ -1,0 +1,53 @@
+package de.kleinski.greek4geeks
+
+import android.app.Application
+import android.content.Context
+import de.kleinski.greek4geeks.core.audio.GreekSpeechPlayer
+import de.kleinski.greek4geeks.core.audio.SfxPlayer
+import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
+import de.kleinski.greek4geeks.data.local.db.GreekDatabase
+import de.kleinski.greek4geeks.data.local.settings.SettingsDataStore
+import de.kleinski.greek4geeks.data.repository.ContentRepositoryImpl
+import de.kleinski.greek4geeks.data.repository.ProgressRepositoryImpl
+import de.kleinski.greek4geeks.data.repository.SrsRepositoryImpl
+import de.kleinski.greek4geeks.domain.repository.ContentRepository
+import de.kleinski.greek4geeks.domain.repository.ProgressRepository
+import de.kleinski.greek4geeks.domain.repository.SettingsRepository
+import de.kleinski.greek4geeks.domain.repository.SrsRepository
+import de.kleinski.greek4geeks.domain.srs.FsrsScheduler
+import de.kleinski.greek4geeks.domain.srs.SrsScheduler
+import de.kleinski.greek4geeks.domain.usecase.BuildPracticeSessionUseCase
+import de.kleinski.greek4geeks.domain.usecase.RecordExerciseOutcomeUseCase
+
+class AppContainer(context: Context) {
+    private val database: GreekDatabase = GreekDatabase.create(context)
+    private val assetDataSource = AssetContentDataSource(context.assets)
+
+    val contentRepository: ContentRepository = ContentRepositoryImpl(assetDataSource)
+    val srsRepository: SrsRepository = SrsRepositoryImpl(database.srsDao())
+    val progressRepository: ProgressRepository = ProgressRepositoryImpl(database.progressDao())
+    val settingsRepository: SettingsRepository = SettingsDataStore(context)
+
+    val srsScheduler: SrsScheduler = FsrsScheduler()
+    val buildPracticeSessionUseCase = BuildPracticeSessionUseCase(contentRepository, srsRepository)
+    val recordExerciseOutcomeUseCase = RecordExerciseOutcomeUseCase(srsRepository, srsScheduler)
+
+    val speechPlayer = GreekSpeechPlayer(context)
+    val sfxPlayer = SfxPlayer()
+}
+
+class Greek4GeeksApp : Application() {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+    }
+
+    override fun onTerminate() {
+        container.speechPlayer.shutdown()
+        container.sfxPlayer.release()
+        super.onTerminate()
+    }
+}

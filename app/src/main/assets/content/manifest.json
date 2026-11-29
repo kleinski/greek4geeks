@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "0.1.0",
+  "contentVersion": "0.1.0",
+  "updatedAt": "2026-11-29T14:50:00Z",
+  "language": "de",
+  "targetLanguage": "el",
+  "modules": [
+    {
+      "id": "mod_aspect_01",
+      "path": "modules/mod_aspect_01.json",
+      "order": 1,
+      "category": "ASPECT",
+      "title": "Verb-Aspekt & Stammbildung",
+      "subtitle": "Imperfektiv vs. Perfektiv, Aorist-Stamm & να-Konjunktiv",
+      "estimatedMinutes": 8,
+      "recommendedPrerequisites": []
+    },
+    {
+      "id": "mod_passive_01",
+      "path": "modules/mod_passive_01.json",
+      "order": 2,
+      "category": "PASSIVE",
+      "title": "Passiv & Mediopassiv",
+      "subtitle": "-ομαι-Verben im Präsens & Aorist (-θηκα / -τηκα)",
+      "estimatedMinutes": 8,
+      "recommendedPrerequisites": ["mod_aspect_01"]
+    },
+    {
+      "id": "mod_cases_01",
+      "path": "modules/mod_cases_01.json",
+      "order": 3,
+      "category": "CASES",
+      "title": "Deklination & Fälle",
+      "subtitle": "Nominativ, Genitiv, Akkusativ & Vokativ inkl. Akzentverschiebung",
+      "estimatedMinutes": 9,
+      "recommendedPrerequisites": []
+    },
+    {
+      "id": "mod_clitics_01",
+      "path": "modules/mod_clitics_01.json",
+      "order": 4,
+      "category": "CLITICS",
+      "title": "Klitische Pronomen",
+      "subtitle": "Schwache Pronomen vor dem Verb (μου το έδωσε) & beim Imperativ",
+      "estimatedMinutes": 7,
+      "recommendedPrerequisites": ["mod_cases_01"]
+    }
+  ],
+  "tables": [
+    {
+      "id": "tbl_verb_active_a",
+      "path": "tables/tbl_verb_active_a.json",
+      "category": "VERBS",
+      "title": "Konjugation A Aktiv: γράφω",
+      "tags": ["aspekt", "präsens", "aorist", "konjunktiv", "aktiv"]
+    },
+    {
+      "id": "tbl_verb_passive_a",
+      "path": "tables/tbl_verb_passive_a.json",
+      "category": "VERBS",
+      "title": "Passiv / Mediopassiv A: πλένομαι",
+      "tags": ["passiv", "mediopassiv", "ομαι", "θηκα", "aorist"]
+    },
+    {
+      "id": "tbl_noun_declensions",
+      "path": "tables/tbl_noun_declensions.json",
+      "category": "NOUNS",
+      "title": "Kern-Deklinationen (Mask. / Fem. / Neutr.)",
+      "tags": ["fälle", "kasus", "genitiv", "akkusativ", "vokativ", "akzent"]
+    },
+    {
+      "id": "tbl_clitic_pronouns",
+      "path": "tables/tbl_clitic_pronouns.json",
+      "category": "PRONOUNS",
+      "title": "Klitische Personalpronomen (Genitiv & Akkusativ)",
+      "tags": ["pronomen", "klitika", "wortstellung", "μου", "το"]
+    },
+    {
+      "id": "tbl_alphabet_pronunciation",
+      "path": "tables/tbl_alphabet_pronunciation.json",
+      "category": "ALPHABET",
+      "title": "Griechisches Alphabet & Aussprache",
+      "tags": ["alphabet", "buchstaben", "aussprache", "laute", "tonos"]
+    }
+  ],
+  "vocabSets": []
+}

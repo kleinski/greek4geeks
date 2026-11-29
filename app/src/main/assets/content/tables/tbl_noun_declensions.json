@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_noun_declensions",
+  "category": "NOUNS",
+  "title": "Kern-Deklinationen (Mask. / Fem. / Neutr.)",
+  "subtitle": "Die vier Fälle am Beispiel ο φίλος, η ώρα und το βιβλίο",
+  "lemma": {
+    "el": "ο φίλος / η ώρα / το βιβλίο",
+    "de": "der Freund / die Stunde / das Buch",
+    "grammarClass": "Hauptklassen Substantive"
+  },
+  "columns": [
+    { "id": "masc", "label": "Mask. (-ος)", "shortLabel": "Mask." },
+    { "id": "fem", "label": "Fem. (-α)", "shortLabel": "Fem." },
+    { "id": "neut", "label": "Neutr. (-ο)", "shortLabel": "Neutr." }
+  ],
+  "rows": [
+    {
+      "id": "nom_sg",
+      "label": "Nominativ Sg. (Wer?)",
+      "shortLabel": "Nom. Sg.",
+      "cells": {
+        "masc": { "text": "ο φίλος", "de": "der Freund", "stem": "ο φίλ", "ending": "ος" },
+        "fem": { "text": "η ώρα", "de": "die Stunde", "stem": "η ώρ", "ending": "α" },
+        "neut": { "text": "το βιβλίο", "de": "das Buch", "stem": "το βιβλί", "ending": "ο" }
+      }
+    },
+    {
+      "id": "gen_sg",
+      "label": "Genitiv Sg. (Wessen?)",
+      "shortLabel": "Gen. Sg.",
+      "cells": {
+        "masc": { "text": "του φίλου", "de": "des Freundes", "stem": "του φίλ", "ending": "ου" },
+        "fem": { "text": "της ώρας", "de": "der Stunde", "stem": "της ώρ", "ending": "ας", "note": "Femininum bekommt im Genitiv Sg. ein -ς." },
+        "neut": { "text": "του βιβλίου", "de": "des Buches", "stem": "του βιβλί", "ending": "ου" }
+      }
+    },
+    {
+      "id": "acc_sg",
+      "label": "Akkusativ Sg. (Wen?)",
+      "shortLabel": "Akk. Sg.",
+      "cells": {
+        "masc": { "text": "τον φίλο", "de": "den Freund", "stem": "τον φίλ", "ending": "ο", "note": "Das Nominativ-ς fällt im Akkusativ Maskulinum weg!" },
+        "fem": { "text": "την ώρα", "de": "die Stunde", "stem": "την ώρ", "ending": "α" },
+        "neut": { "text": "το βιβλίο", "de": "das Buch", "stem": "το βιβλί", "ending": "ο" }
+      }
+    },
+    {
+      "id": "voc_sg",
+      "label": "Vokativ Sg. (Anrede)",
+      "shortLabel": "Vok. Sg.",
+      "cells": {
+        "masc": { "text": "φίλε!", "de": "Freund! (Anrede)", "stem": "φίλ", "ending": "ε", "note": "Anredeform bei -ος oft auf -ε (z. B. Νίκο / φίλε)." },
+        "fem": { "text": "ώρα", "de": "Stunde!", "stem": "ώρ", "ending": "α" },
+        "neut": { "text": "βιβλίο", "de": "Buch!", "stem": "βιβλί", "ending": "ο" }
+      }
+    },
+    {
+      "id": "nom_pl",
+      "label": "Nominativ Pl. (Wer?)",
+      "shortLabel": "Nom. Pl.",
+      "cells": {
+        "masc": { "text": "οι φίλοι", "de": "die Freunde", "stem": "οι φίλ", "ending": "οι" },
+        "fem": { "text": "οι ώρες", "de": "die Stunden", "stem": "οι ώρ", "ending": "ες" },
+        "neut": { "text": "τα βιβλία", "de": "die Bücher", "stem": "τα βιβλί", "ending": "α" }
+      }
+    },
+    {
+      "id": "gen_pl",
+      "label": "Genitiv Pl. (Wessen?)",
+      "shortLabel": "Gen. Pl.",
+      "cells": {
+        "masc": { "text": "των φίλων", "de": "der Freunde", "stem": "των φίλ", "ending": "ων", "note": "Alle Geschlechter enden im Genitiv Plural auf -ων!" },
+        "fem": { "text": "των ωρών", "de": "der Stunden", "stem": "των ωρ", "ending": "ών", "note": "Bei vielen Feminina wandert der Ton im Gen. Pl. auf -ών." },
+        "neut": { "text": "των βιβλίων", "de": "der Bücher", "stem": "των βιβλί", "ending": "ων" }
+      }
+    },
+    {
+      "id": "acc_pl",
+      "label": "Akkusativ Pl. (Wen?)",
+      "shortLabel": "Akk. Pl.",
+      "cells": {
+        "masc": { "text": "τους φίλους", "de": "die Freunde", "stem": "τους φίλ", "ending": "ους" },
+        "fem": { "text": "τις ώρες", "de": "die Stunden", "stem": "τις ώρ", "ending": "ες" },
+        "neut": { "text": "τα βιβλία", "de": "die Bücher", "stem": "τα βιβλί", "ending": "α" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Es gibt keinen Dativ: Wo im Deutschen der Dativ steht, nutzt Griechisch meist σε + Akkusativ oder den Genitiv (bei Pronomen).",
+    "Im Genitiv Plural enden ausnahmslos alle Substantive auf -ων (mit Artikel των)."
+  ],
+  "deepDiveNotes": [
+    "Akzentverschiebung (Dreisilbenregel): Bei Wörtern auf der drittletzten Silbe (z. B. ο άνθρωπος, το πρόβλημα) rutscht der Ton im Genitiv Sg./Pl. und Akk. Pl. um eine Silbe nach rechts: του ανθρώπου, των ανθρώπων, τους ανθρώπους.",
+    "Artikel-Regel für das Schluss-ν (τον/την): Das -ν bleibt vor Vokalen sowie vor κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ erhalten."
+  ],
+  "relatedConceptIds": ["concept_cases_core", "concept_genitive_accent_shift"]
+}

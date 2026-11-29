@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_alphabet_pronunciation",
+  "category": "ALPHABET",
+  "title": "Griechisches Alphabet & Aussprache",
+  "subtitle": "Alle 24 Buchstaben + wichtige Buchstaben-Kombinationen zum Anklicken & Anhören",
+  "lemma": {
+    "el": "Α α – Ω ω",
+    "de": "Tippe auf Buchstaben oder Beispielwörter zum Anhören",
+    "grammarClass": "Neugriechische Aussprache (Monotonik)"
+  },
+  "columns": [
+    { "id": "letter", "label": "Buchstabe (Name)", "shortLabel": "Buchstabe" },
+    { "id": "de_sound", "label": "DE-Pendant & Laut", "shortLabel": "DE-Laut" },
+    { "id": "word", "label": "Im Wort (Hörbeispiel)", "shortLabel": "Im Wort" }
+  ],
+  "rows": [
+    {
+      "id": "alpha",
+      "label": "Alpha",
+      "shortLabel": "Α α",
+      "cells": {
+        "letter": { "text": "Α α (άλφα)", "speakText": "άλφα", "ending": "Α α" },
+        "de_sound": { "text": "a", "de": "offenes a wie in 'Tag'", "speakable": false },
+        "word": { "text": "αγάπη", "de": "Liebe", "speakText": "αγάπη" }
+      }
+    },
+    {
+      "id": "beta",
+      "label": "Vita",
+      "shortLabel": "Β β",
+      "cells": {
+        "letter": { "text": "Β β (βήτα)", "speakText": "βήτα", "ending": "Β β" },
+        "de_sound": { "text": "w", "de": "immer stimmhaftes w wie 'Wasser' (nie b!)", "speakable": false },
+        "word": { "text": "βιβλίο", "de": "Buch", "speakText": "βιβλίο" }
+      }
+    },
+    {
+      "id": "gamma",
+      "label": "Gamma",
+      "shortLabel": "Γ γ",
+      "cells": {
+        "letter": { "text": "Γ γ (γάμα)", "speakText": "γάμα", "ending": "Γ γ" },
+        "de_sound": { "text": "gh / j", "de": "weiches rachen-g vor a/o/u; wie 'j' vor e/i", "speakable": false },
+        "word": { "text": "γάλα / γεια", "de": "Milch / Hallo", "speakText": "γάλα, γεια" }
+      }
+    },
+    {
+      "id": "delta",
+      "label": "Delta",
+      "shortLabel": "Δ δ",
+      "cells": {
+        "letter": { "text": "Δ δ (δέλτα)", "speakText": "δέλτα", "ending": "Δ δ" },
+        "de_sound": { "text": "th (stimmhaft)", "de": "wie engl. 'this' (nie hartes d!)", "speakable": false },
+        "word": { "text": "δρόμος", "de": "Straße", "speakText": "δρόμος" }
+      }
+    },
+    {
+      "id": "epsilon",
+      "label": "Epsilon",
+      "shortLabel": "Ε ε",
+      "cells": {
+        "letter": { "text": "Ε ε (έψιλον)", "speakText": "έψιλον", "ending": "Ε ε" },
+        "de_sound": { "text": "e", "de": "kurzes offenes e wie in 'Bett'", "speakable": false },
+        "word": { "text": "ελλάδα", "de": "Griechenland", "speakText": "Ελλάδα" }
+      }
+    },
+    {
+      "id": "zeta",
+      "label": "Zita",
+      "shortLabel": "Ζ ζ",
+      "cells": {
+        "letter": { "text": "Ζ ζ (ζήτα)", "speakText": "ζήτα", "ending": "Ζ ζ" },
+        "de_sound": { "text": "s (stimmhaft)", "de": "wie deutsches s in 'Sonne' (nie z!)", "speakable": false },
+        "word": { "text": "ζωή", "de": "Leben", "speakText": "ζωή" }
+      }
+    },
+    {
+      "id": "eta",
+      "label": "Ita",
+      "shortLabel": "Η η",
+      "cells": {
+        "letter": { "text": "Η η (ήτα)", "speakText": "ήτα", "ending": "Η η" },
+        "de_sound": { "text": "i", "de": "klingt exakt wie i (wie ι, υ, ει, οι)", "speakable": false },
+        "word": { "text": "ήλιος", "de": "Sonne", "speakText": "ήλιος" }
+      }
+    },
+    {
+      "id": "theta",
+      "label": "Thita",
+      "shortLabel": "Θ θ",
+      "cells": {
+        "letter": { "text": "Θ θ (θήτα)", "speakText": "θήτα", "ending": "Θ θ" },
+        "de_sound": { "text": "th (stimmlos)", "de": "wie engl. 'think'", "speakable": false },
+        "word": { "text": "θάλασσα", "de": "Meer", "speakText": "θάλασσα" }
+      }
+    },
+    {
+      "id": "iota",
+      "label": "Iota",
+      "shortLabel": "Ι ι",
+      "cells": {
+        "letter": { "text": "Ι ι (γιώτα)", "speakText": "γιώτα", "ending": "Ι ι" },
+        "de_sound": { "text": "i", "de": "klares i wie in 'Igel'", "speakable": false },
+        "word": { "text": "ιδέα", "de": "Idee", "speakText": "ιδέα" }
+      }
+    },
+    {
+      "id": "kappa",
+      "label": "Kappa",
+      "shortLabel": "Κ κ",
+      "cells": {
+        "letter": { "text": "Κ κ (κάπα)", "speakText": "κάπα", "ending": "Κ κ" },
+        "de_sound": { "text": "k", "de": "unbehauchtes k wie in 'Kaffee'", "speakable": false },
+        "word": { "text": "καφές", "de": "Kaffee", "speakText": "καφές" }
+      }
+    },
+    {
+      "id": "lambda",
+      "label": "Lamda",
+      "shortLabel": "Λ λ",
+      "cells": {
+        "letter": { "text": "Λ λ (λάμδα)", "speakText": "λάμδα", "ending": "Λ λ" },
+        "de_sound": { "text": "l", "de": "wie deutsches l in 'Lampe'", "speakable": false },
+        "word": { "text": "λέξη", "de": "Wort", "speakText": "λέξη" }
+      }
+    },
+    {
+      "id": "mu",
+      "label": "Mi",
+      "shortLabel": "Μ μ",
+      "cells": {
+        "letter": { "text": "Μ μ (μι)", "speakText": "μι", "ending": "Μ μ" },
+        "de_sound": { "text": "m", "de": "wie deutsches m", "speakable": false },
+        "word": { "text": "μήλο", "de": "Apfel", "speakText": "μήλο" }
+      }
+    },
+    {
+      "id": "nu",
+      "label": "Ni",
+      "shortLabel": "Ν ν",
+      "cells": {
+        "letter": { "text": "Ν ν (νι)", "speakText": "νι", "ending": "Ν ν" },
+        "de_sound": { "text": "n", "de": "wie deutsches n", "speakable": false },
+        "word": { "text": "νερό", "de": "Wasser", "speakText": "νερό" }
+      }
+    },
+    {
+      "id": "xi",
+      "label": "Xi",
+      "shortLabel": "Ξ ξ",
+      "cells": {
+        "letter": { "text": "Ξ ξ (ξι)", "speakText": "ξι", "ending": "Ξ ξ" },
+        "de_sound": { "text": "x / ks", "de": "wie in 'Taxi' (entsteht aus κ/γ/χ + σ)", "speakable": false },
+        "word": { "text": "ξέρω / άνοιξα", "de": "ich weiß / ich öffnete", "speakText": "ξέρω, άνοιξα" }
+      }
+    },
+    {
+      "id": "omicron",
+      "label": "Omikron",
+      "shortLabel": "Ο ο",
+      "cells": {
+        "letter": { "text": "Ο ο (όμικρον)", "speakText": "όμικρον", "ending": "Ο ο" },
+        "de_sound": { "text": "o", "de": "kurzes o wie in 'offen' (klingt wie ω)", "speakable": false },
+        "word": { "text": "όνομα", "de": "Name", "speakText": "όνομα" }
+      }
+    },
+    {
+      "id": "pi",
+      "label": "Pi",
+      "shortLabel": "Π π",
+      "cells": {
+        "letter": { "text": "Π π (πι)", "speakText": "πι", "ending": "Π π" },
+        "de_sound": { "text": "p", "de": "unbehauchtes p wie in 'Pass'", "speakable": false },
+        "word": { "text": "πόρτα", "de": "Tür", "speakText": "πόρτα" }
+      }
+    },
+    {
+      "id": "rho",
+      "label": "Rho",
+      "shortLabel": "Ρ ρ",
+      "cells": {
+        "letter": { "text": "Ρ ρ (ρω)", "speakText": "ρω", "ending": "Ρ ρ" },
+        "de_sound": { "text": "r (gerollt)", "de": "leicht gerolltes Zungenspitzen-r", "speakable": false },
+        "word": { "text": "ρόδο", "de": "Rose", "speakText": "ρόδο" }
+      }
+    },
+    {
+      "id": "sigma",
+      "label": "Sigma",
+      "shortLabel": "Σ σ/ς",
+      "cells": {
+        "letter": { "text": "Σ σ ς (σίγμα)", "speakText": "σίγμα", "ending": "Σ σ ς" },
+        "de_sound": { "text": "ß / s", "de": "scharfes s (ς nur am Wortende)", "speakable": false },
+        "word": { "text": "σπίτι / φίλος", "de": "Haus / Freund", "speakText": "σπίτι, φίλος" }
+      }
+    },
+    {
+      "id": "tau",
+      "label": "Taf",
+      "shortLabel": "Τ τ",
+      "cells": {
+        "letter": { "text": "Τ τ (ταυ)", "speakText": "ταυ", "ending": "Τ τ" },
+        "de_sound": { "text": "t", "de": "unbehauchtes t wie in 'Tisch'", "speakable": false },
+        "word": { "text": "τραπέζι", "de": "Tisch", "speakText": "τραπέζι" }
+      }
+    },
+    {
+      "id": "upsilon",
+      "label": "Ypsilon",
+      "shortLabel": "Υ υ",
+      "cells": {
+        "letter": { "text": "Υ υ (ύψιλον)", "speakText": "ύψιλον", "ending": "Υ υ" },
+        "de_sound": { "text": "i", "de": "einzeln immer wie i (nie ü!)", "speakable": false },
+        "word": { "text": "ύπνος", "de": "Schlaf", "speakText": "ύπνος" }
+      }
+    },
+    {
+      "id": "phi",
+      "label": "Fi",
+      "shortLabel": "Φ φ",
+      "cells": {
+        "letter": { "text": "Φ φ (φι)", "speakText": "φι", "ending": "Φ φ" },
+        "de_sound": { "text": "f", "de": "wie deutsches f in 'Freund'", "speakable": false },
+        "word": { "text": "φίλος", "de": "Freund", "speakText": "φίλος" }
+      }
+    },
+    {
+      "id": "chi",
+      "label": "Chi",
+      "shortLabel": "Χ χ",
+      "cells": {
+        "letter": { "text": "Χ χ (χι)", "speakText": "χι", "ending": "Χ χ" },
+        "de_sound": { "text": "ch", "de": "wie 'Bach' vor a/o/u; wie 'ich' vor e/i", "speakable": false },
+        "word": { "text": "χαρά / χέρι", "de": "Freude / Hand", "speakText": "χαρά, χέρι" }
+      }
+    },
+    {
+      "id": "psi",
+      "label": "Psi",
+      "shortLabel": "Ψ ψ",
+      "cells": {
+        "letter": { "text": "Ψ ψ (ψι)", "speakText": "ψι", "ending": "Ψ ψ" },
+        "de_sound": { "text": "ps", "de": "wie in 'Kapsel' (entsteht aus π/β/φ + σ)", "speakable": false },
+        "word": { "text": "ψωμί / έγραψα", "de": "Brot / ich schrieb", "speakText": "ψωμί, έγραψα" }
+      }
+    },
+    {
+      "id": "omega",
+      "label": "Omega",
+      "shortLabel": "Ω ω",
+      "cells": {
+        "letter": { "text": "Ω ω (ωμέγα)", "speakText": "ωμέγα", "ending": "Ω ω" },
+        "de_sound": { "text": "o", "de": "klingt im Neugriechischen genau wie ο", "speakable": false },
+        "word": { "text": "ώρα", "de": "Stunde / Uhrzeit", "speakText": "ώρα" }
+      }
+    },
+    {
+      "id": "dig_ai",
+      "label": "Kombi αι",
+      "shortLabel": "αι",
+      "cells": {
+        "letter": { "text": "αι", "speakText": "και", "ending": "αι" },
+        "de_sound": { "text": "e", "de": "klingt genau wie ε (nie ei!)", "speakable": false },
+        "word": { "text": "και / ναι", "de": "und / ja", "speakText": "και, ναι" }
+      }
+    },
+    {
+      "id": "dig_ei_oi",
+      "label": "Kombi ει / οι",
+      "shortLabel": "ει / οι",
+      "cells": {
+        "letter": { "text": "ει / οι", "speakText": "είναι", "ending": "ει / οι" },
+        "de_sound": { "text": "i", "de": "beide klingen wie ein einfaches i", "speakable": false },
+        "word": { "text": "είναι / οι φίλοι", "de": "ist / die Freunde", "speakText": "είναι, οι φίλοι" }
+      }
+    },
+    {
+      "id": "dig_ou",
+      "label": "Kombi ου",
+      "shortLabel": "ου",
+      "cells": {
+        "letter": { "text": "ου", "speakText": "μου", "ending": "ου" },
+        "de_sound": { "text": "u", "de": "das einzige u im Griechischen", "speakable": false },
+        "word": { "text": "μου / ουρανός", "de": "mir / Himmel", "speakText": "μου, ουρανός" }
+      }
+    },
+    {
+      "id": "dig_av_ev",
+      "label": "Kombi αυ / ευ",
+      "shortLabel": "αυ / ευ",
+      "cells": {
+        "letter": { "text": "αυ / ευ", "speakText": "αύριο, ευχαριστώ", "ending": "αυ / ευ" },
+        "de_sound": { "text": "aw/af · ew/ef", "de": "f vor stimmlosen (κ,π,τ,σ,φ,χ,θ), sonst w", "speakable": false },
+        "word": { "text": "αύριο / ευχαριστώ", "de": "morgen / danke", "speakText": "αύριο, ευχαριστώ" }
+      }
+    },
+    {
+      "id": "dig_mp",
+      "label": "Kombi μπ",
+      "shortLabel": "μπ",
+      "cells": {
+        "letter": { "text": "μπ", "speakText": "μπορώ", "ending": "μπ" },
+        "de_sound": { "text": "b / mb", "de": "am Wortanfang hartes b (wie 'Ball')", "speakable": false },
+        "word": { "text": "μπορώ / μπαμπάς", "de": "ich kann / Papa", "speakText": "μπορώ, μπαμπάς" }
+      }
+    },
+    {
+      "id": "dig_nt",
+      "label": "Kombi ντ",
+      "shortLabel": "ντ",
+      "cells": {
+        "letter": { "text": "ντ", "speakText": "ντύνομαι", "ending": "ντ" },
+        "de_sound": { "text": "d / nd", "de": "am Wortanfang hartes d (wie 'Dach')", "speakable": false },
+        "word": { "text": "ντύνομαι / ντομάτα", "de": "ich ziehe mich an / Tomate", "speakText": "ντύνομαι, ντομάτα" }
+      }
+    },
+    {
+      "id": "dig_gk",
+      "label": "Kombi γκ / γγ",
+      "shortLabel": "γκ / γγ",
+      "cells": {
+        "letter": { "text": "γκ / γγ", "speakText": "γκρι, αγγλικά", "ending": "γκ / γγ" },
+        "de_sound": { "text": "g / ng", "de": "hartes g am Anfang, ng im Wortinneren", "speakable": false },
+        "word": { "text": "γκρι / αγγλικά", "de": "grau / Englisch", "speakText": "γκρι, αγγλικά" }
+      }
+    },
+    {
+      "id": "dig_ts_tz",
+      "label": "Kombi τσ / τζ",
+      "shortLabel": "τσ / τζ",
+      "cells": {
+        "letter": { "text": "τσ / τζ", "speakText": "τσάι, τζατζίκι", "ending": "τσ / τζ" },
+        "de_sound": { "text": "z (ts) / ds", "de": "τσ wie deutsches z in 'Zeit', τζ stimmhaft", "speakable": false },
+        "word": { "text": "τσάι / τζατζίκι", "de": "Tee / Tzatziki", "speakText": "τσάι, τζατζίκι" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Es gibt 5 verschiedene Schreibweisen für den Laut 'i': ι, η, υ, ει, οι – sie klingen im Neugriechischen alle identisch.",
+    "Für deutsches b, d, g nutzt das Griechische Buchstabenpaare: μπ = b, ντ = d, γκ = g."
+  ],
+  "deepDiveNotes": [
+    "Dieses Phänomen der vielen i-Laute heißt Itazismus: Im Altgriechischen klangen η, υ, ει, οι noch verschieden, sind aber im Laufe der Jahrhunderte zu einem einzigen i-Laut zusammengefallen."
+  ],
+  "relatedConceptIds": []
+}

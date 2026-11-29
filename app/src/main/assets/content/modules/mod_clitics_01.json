@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_clitics_01",
+  "category": "CLITICS",
+  "title": "Klitische Pronomen",
+  "summary": "Schwache Personalpronomen wie μου, σου, το richtig ordnen – vor normalen Verben (μου το έδωσε) und nach dem Imperativ (δώσε μου το).",
+  "concepts": [
+    {
+      "id": "concept_clitic_order",
+      "title": "Reihenfolge & Stellung vor dem Verb",
+      "shortRule": "Schwache Pronomen stehen direkt VOR dem Verb in der festen Reihenfolge Genitiv (Empfänger) + Akkusativ (Sache)."
+    },
+    {
+      "id": "concept_clitic_imperative",
+      "title": "Klitika beim Imperativ",
+      "shortRule": "Beim positiven Imperativ stehen Klitika HINTER dem Verb (δώσε μου το!); bei Verneinung mit μην wieder DAVOR (μη μου το δώσεις!)."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_clitic_before_verb",
+      "title": "1. Vor dem Verb: Erst Empfänger, dann Sache",
+      "conceptIds": ["concept_clitic_order"],
+      "compact": {
+        "bodyMarkdown": "Im Deutschen sagen wir oft *„Er gab **es mir**“* (erst Sache, dann Empfänger). Im Griechischen ist die Reihenfolge **genau umgekehrt und unveränderlich**:\n\n**Genitiv (Wem?) + Akkusativ (Wen/Was?) + Verb**\n\nBeispiel: **Μου το έδωσε.** *(wörtl.: Mir es gab-er.)*\n\nAuch bei **να**, **θα** und **δεν** klemmen sich die Klitika immer direkt **zwischen Partikel und Verb**: *Δεν **μου το** είπε.* / *Θα **σου το** στείλω.*",
+        "keyTakeaways": [
+          "Feste Reihenfolge: immer Genitiv (μου, σου, του, της, μας, σας, τους) VOR Akkusativ (τον, την, το, τους, τις, τα).",
+          "Bei δεν, να und θα stehen die Klitika NACH der Partikel, aber VOR dem Verb: δεν μου το είπε."
+        ],
+        "commonPitfalls": [
+          "Typischer Deutsch-Transfer: 'Το μου έδωσε' ist ungrammatisch. Immer 'Μου το έδωσε'!"
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Proklise & Objektverdopplung",
+        "bodyMarkdown": "Klitika tragen keinen eigenen Wortakzent und lehnen sich rhythmisch an das Verb an (*Proklise* vor finiten Verben). In der gesprochenen Sprache tritt zudem häufig **Klitik-Verdopplung** auf, wenn das Objekt bekannt ist: *Τον είδα τον φίλο σου* (Ich habe ihn gesehen, deinen Freund).",
+        "terminology": [
+          {
+            "term": "Proklise",
+            "greekTerm": "πρόκλιση",
+            "explanation": "Anlehnung eines unbetonten Pronomens unmittelbar vor dem Verb."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_clitic_pronouns"],
+      "examples": [
+        {
+          "el": "Μου το έδωσε χθες.",
+          "de": "Er/Sie hat es mir gestern gegeben.",
+          "literalDe": "Mir es gab-er/sie gestern.",
+          "highlight": "Μου το",
+          "note": "Genitiv (μου) vor Akkusativ (το) vor Verb (έδωσε)."
+        },
+        {
+          "el": "Θα σου το στείλω αύριο.",
+          "de": "Ich werde es dir morgen schicken.",
+          "literalDe": "Werde dir es ich-schicke morgen.",
+          "highlight": "σου το",
+          "note": "Klitika stehen zwischen θα und Verb."
+        }
+      ]
+    },
+    {
+      "id": "sec_clitic_imperative",
+      "title": "2. Beim Imperativ wandern Klitika nach hinten",
+      "conceptIds": ["concept_clitic_imperative"],
+      "compact": {
+        "bodyMarkdown": "Sobald du einen **positiven Imperativ** (Befehlsform) bildest, springt das Pronomen-Paket **hinter** das Verb – die innere Reihenfolge (*Genitiv vor Akkusativ*) bleibt aber gleich:\n\n- **Δώσε μου το!** (Gib es mir!)\n- **Πες μου το!** (Sag es mir!)\n\nAchtung bei **Verneinung** (*μην*): Das Griechische nutzt statt eines negierten Imperativs *μην + Konjunktiv*. Daher stehen die Klitika wieder **vor** dem Verb: **Μη μου το πεις!**",
+        "keyTakeaways": [
+          "Positiver Imperativ: Verb + Genitiv + Akkusativ (Δώσε μου το!).",
+          "Verneinte Aufforderung (μην): μην + Genitiv + Akkusativ + Verb (Μη μου το δώσεις!)."
+        ],
+        "commonPitfalls": [
+          "Ein zweisilbiger/dreisilbiger Imperativ kann durch das angehängte Klitikum einen zweiten Tonos bekommen: διάβασέ το!"
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Enklise & Doppelakzent",
+        "bodyMarkdown": "Lehnt sich ein Klitikum hinten an ein Wort an (*Enklise*), gilt weiterhin das Dreisilbengesetz für die gesamte rhythmische Einheit. Liegt der Original-Tonos auf der drittletzten Silbe (*διά-βα-σε*), entsteht durch *το* eine vierte Silbe von hinten – daher erscheint ein zweiter Akzent auf der letzten Silbe des Verbs: **διάβασέ το**.",
+        "terminology": [
+          {
+            "term": "Enklise",
+            "greekTerm": "έγκλιση",
+            "explanation": "Anlehnung eines unbetonten Pronomens unmittelbar hinter dem Verb (Imperativ, Partizip)."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_clitic_pronouns"],
+      "examples": [
+        {
+          "el": "Δώσε μου το βιβλίο, σε παρακαλώ.",
+          "de": "Gib mir bitte das Buch.",
+          "highlight": "Δώσε μου",
+          "note": "Klitikum μου direkt hinter dem Imperativ δώσε."
+        },
+        {
+          "el": "Μη μου το λες αυτό!",
+          "de": "Sag mir das nicht!",
+          "highlight": "Μη μου το",
+          "note": "Nach μην stehen die Klitika wieder vor dem Verb."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_clitic_001",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_clitic_order",
+      "difficulty": 1,
+      "promptDe": "Ordne den Satz richtig an.",
+      "translationDe": "Er hat es mir gegeben.",
+      "correctTokens": ["Μου", "το", "έδωσε."],
+      "distractorTokens": ["σε", "εγώ"],
+      "hintDe": "Im Griechischen steht immer zuerst der Empfänger (Genitiv), dann die Sache (Akkusativ), dann das Verb.",
+      "explanationDe": "Feste Reihenfolge: Genitiv (Μου) + Akkusativ (το) + Verb (έδωσε)."
+    },
+    {
+      "id": "ex_clitic_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_clitic_order",
+      "difficulty": 2,
+      "promptDe": "Wähle die korrekte Pronomen-Stellung nach θα.",
+      "sentenceTemplateEl": "Αύριο θα ___ στείλω.",
+      "translationDe": "Morgen werde ich es dir schicken.",
+      "options": ["το σου", "σου το", "σε το", "το σε"],
+      "correctOptionIndex": 1,
+      "hintDe": "Empfänger ('dir') im Genitiv = σου; zuerst Genitiv, dann Akkusativ.",
+      "explanationDe": "Nach θα stehen Klitika in der Reihenfolge Genitiv + Akkusativ: θα σου το στείλω."
+    },
+    {
+      "id": "ex_clitic_003",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_clitic_imperative",
+      "difficulty": 2,
+      "promptDe": "Bilde den positiven Imperativ.",
+      "translationDe": "Gib es mir!",
+      "correctTokens": ["Δώσε", "μου", "το!"],
+      "distractorTokens": ["Μου", "με"],
+      "hintDe": "Beim positiven Imperativ stehen die Pronomen HINTER dem Verb.",
+      "explanationDe": "Beim positiven Imperativ rücken die Klitika hinter das Verb, behalten aber die Folge Genitiv + Akkusativ: Δώσε μου το!"
+    },
+    {
+      "id": "ex_clitic_004",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_clitic_imperative",
+      "difficulty": 2,
+      "promptDe": "Welche Verneinung ist grammatikalisch richtig?",
+      "contextDe": "Du möchtest sagen: „Sag es mir nicht!“",
+      "sentenceEl": null,
+      "choices": [
+        {
+          "label": "Μη μου το πεις!",
+          "sublabel": "μην + Klitika + Verb",
+          "isCorrect": true,
+          "feedbackDe": "Richtig! Bei Verneinung mit μην stehen die Klitika wieder VOR dem Verb."
+        },
+        {
+          "label": "Μη πεις μου το!",
+          "sublabel": "Verb vor Klitika",
+          "isCorrect": false,
+          "feedbackDe": "Nachstellung gilt nur für den positiven Imperativ, nicht für verneinte Formen mit μην."
+        }
+      ],
+      "explanationDe": "Verneinte Aufforderungen nutzen μην + Konjunktiv, daher stehen Klitika davor: Μη μου το πεις!"
+    },
+    {
+      "id": "ex_clitic_005",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_clitic_order",
+      "difficulty": 1,
+      "promptDe": "Ergänze die fehlenden klitischen Pronomen in der Tabelle.",
+      "tableRef": "tbl_clitic_pronouns",
+      "blankCells": [
+        { "rowId": "1sg", "colId": "gen" },
+        { "rowId": "2sg", "colId": "acc" },
+        { "rowId": "3sg_n", "colId": "acc" }
+      ],
+      "extraDistractors": ["του", "της"],
+      "explanationDe": "1. Sg. Genitiv = μου (mir), 2. Sg. Akkusativ = σε (dich), 3. Sg. Neutrum Akkusativ = το (es)."
+    }
+  ]
+}

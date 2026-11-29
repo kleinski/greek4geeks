@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kleinski.de/greek4geeks/schemas/0.1.0/module.schema.json",
+  "title": "greek4geeks Grammar Module",
+  "description": "Self-contained grammar module with concepts, two-tier theory sections, and exercises.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "category",
+    "title",
+    "summary",
+    "concepts",
+    "theorySections",
+    "exercises"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^0\\.1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^mod_[a-z0-9_]+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["ASPECT", "PASSIVE", "CASES", "CLITICS", "SYNTAX", "OTHER"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short German overview shown at the top of the module."
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Granular grammar concepts scheduled by concept-level FSRS.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "shortRule"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^concept_[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "shortRule": {
+            "type": "string",
+            "description": "One-sentence takeaway shown in Reference and feedback banners."
+          }
+        }
+      }
+    },
+    "theorySections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/theorySection"
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/exercise"
+      }
+    }
+  },
+  "$defs": {
+    "exampleSentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["el", "de"],
+      "properties": {
+        "el": {
+          "type": "string",
+          "description": "Modern Greek text with monotonic accents (Tonos)."
+        },
+        "de": {
+          "type": "string",
+          "description": "Natural German translation."
+        },
+        "literalDe": {
+          "type": "string",
+          "description": "Optional literal gloss to highlight Greek structure."
+        },
+        "highlight": {
+          "type": "string",
+          "description": "Optional substring in 'el' to emphasize visually."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional compact grammar note."
+        },
+        "audioRef": {
+          "type": ["string", "null"],
+          "description": "Optional relative path to .ogg recording; falls back to Android TTS (el-GR)."
+        }
+      }
+    },
+    "theorySection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "conceptIds", "compact"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sec_[a-z0-9_]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "conceptIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^concept_[a-z0-9_]+$"
+          }
+        },
+        "compact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bodyMarkdown"],
+          "properties": {
+            "bodyMarkdown": {
+              "type": "string",
+              "description": "Pragmatic, concise German explanation (Markdown subset)."
+            },
+            "keyTakeaways": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": []
+            },
+            "commonPitfalls": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": []
+            }
+          }
+        },
+        "deepDive": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["bodyMarkdown"],
+          "description": "Optional linguistic depth layer (hidden unless toggled on).",
+          "properties": {
+            "title": {
+              "type": "string",
+              "default": "Linguistische Vertiefung"
+            },
+            "bodyMarkdown": {
+              "type": "string"
+            },
+            "terminology": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["term", "explanation"],
+                "properties": {
+                  "term": { "type": "string" },
+                  "greekTerm": { "type": "string" },
+                  "explanation": { "type": "string" }
+                }
+              },
+              "default": []
+            }
+          }
+        },
+        "tableRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^tbl_[a-z0-9_]+$"
+          },
+          "default": []
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exampleSentence"
+          },
+          "default": []
+        }
+      }
+    },
+    "exerciseBase": {
+      "type": "object",
+      "required": ["id", "type", "conceptId", "difficulty", "promptDe", "explanationDe"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ex_[a-z0-9_]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["CLOZE_MC", "SENTENCE_ORDER", "TABLE_DRILL", "CONTRAST_CHOICE", "FREE_TEXT"]
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^concept_[a-z0-9_]+$"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "promptDe": {
+          "type": "string",
+          "description": "Instruction in German."
+        },
+        "hintDe": {
+          "type": ["string", "null"],
+          "description": "Optional hint; using it downgrades auto-rating to HARD."
+        },
+        "explanationDe": {
+          "type": "string",
+          "description": "Compact rule explanation shown after answering."
+        },
+        "deepExplanationDe": {
+          "type": ["string", "null"],
+          "description": "Optional linguistic note shown when Deep Dive is enabled."
+        },
+        "audioRef": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "exercise": {
+      "allOf": [
+        { "$ref": "#/$defs/exerciseBase" },
+        {
+          "oneOf": [
+            {
+              "title": "CLOZE_MC",
+              "properties": {
+                "type": { "const": "CLOZE_MC" },
+                "sentenceTemplateEl": {
+                  "type": "string",
+                  "description": "Greek sentence with '___' placeholder."
+                },
+                "translationDe": { "type": "string" },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "items": { "type": "string" }
+                },
+                "correctOptionIndex": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": ["sentenceTemplateEl", "translationDe", "options", "correctOptionIndex"]
+            },
+            {
+              "title": "SENTENCE_ORDER",
+              "properties": {
+                "type": { "const": "SENTENCE_ORDER" },
+                "translationDe": { "type": "string" },
+                "correctTokens": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": { "type": "string" },
+                  "description": "Ordered Greek tokens forming the target sentence."
+                },
+                "distractorTokens": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "default": [],
+                  "description": "Optional extra decoy chips."
+                },
+                "alternativeOrders": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "default": [],
+                  "description": "Additional grammatically valid token orders."
+                }
+              },
+              "required": ["translationDe", "correctTokens"]
+            },
+            {
+              "title": "TABLE_DRILL",
+              "properties": {
+                "type": { "const": "TABLE_DRILL" },
+                "tableRef": {
+                  "type": "string",
+                  "pattern": "^tbl_[a-z0-9_]+$"
+                },
+                "blankCells": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["rowId", "colId"],
+                    "properties": {
+                      "rowId": { "type": "string" },
+                      "colId": { "type": "string" }
+                    }
+                  },
+                  "description": "Cells from the referenced table to hide and fill via tap."
+                },
+                "extraDistractors": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "default": [],
+                  "description": "Optional extra chip options beyond the hidden cell answers."
+                }
+              },
+              "required": ["tableRef", "blankCells"]
+            },
+            {
+              "title": "CONTRAST_CHOICE",
+              "properties": {
+                "type": { "const": "CONTRAST_CHOICE" },
+                "contextDe": {
+                  "type": "string",
+                  "description": "Situational context or German cue."
+                },
+                "sentenceEl": {
+                  "type": ["string", "null"],
+                  "description": "Optional Greek sentence to evaluate."
+                },
+                "choices": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "isCorrect"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "sublabel": { "type": "string" },
+                      "isCorrect": { "type": "boolean" },
+                      "feedbackDe": { "type": "string" }
+                    }
+                  }
+                }
+              },
+              "required": ["contextDe", "choices"]
+            },
+            {
+              "title": "FREE_TEXT (reserved for 0.2.0+)",
+              "properties": {
+                "type": { "const": "FREE_TEXT" },
+                "translationDe": { "type": "string" },
+                "acceptedAnswersEl": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" }
+                },
+                "tonosStrictDefault": {
+                  "type": "boolean",
+                  "default": false
+                }
+              },
+              "required": ["translationDe", "acceptedAnswersEl"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

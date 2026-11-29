@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "0.1.0",
+  "entries": [
+    {
+      "id": "glos_aorist",
+      "term": "Aorist",
+      "everydayLabel": "Abgeschlossene Vergangenheit (einmalig)",
+      "explanationDe": "Die Standard-Vergangenheit im Griechischen für einmalige, abgeschlossene Handlungen – entspricht im Deutschen meist 'ich schrieb' oder 'ich habe geschrieben'.",
+      "exampleEl": "Χθες έγραψα ένα γράμμα.",
+      "exampleDe": "Gestern habe ich einen Brief geschrieben."
+    },
+    {
+      "id": "glos_imperfektiv",
+      "term": "Imperfektiv",
+      "everydayLabel": "Verlauf / Gewohnheit / Wiederholung",
+      "explanationDe": "Zeigt, dass eine Handlung gerade andauert oder regelmäßig wiederholt wird (z. B. jeden Tag). Nutzt den normalen Präsensstamm.",
+      "exampleEl": "Θέλω να διαβάζω κάθε βράδυ.",
+      "exampleDe": "Ich möchte jeden Abend lesen."
+    },
+    {
+      "id": "glos_perfektiv",
+      "term": "Perfektiv",
+      "everydayLabel": "Einmalige, abgeschlossene Handlung",
+      "explanationDe": "Betrachtet eine Handlung als Ganzes / einmaliges Ereignis (z. B. jetzt einmal einen Kaffee trinken). Nutzt den Aorist-Stamm.",
+      "exampleEl": "Θέλω να πιω έναν καφέ.",
+      "exampleDe": "Ich möchte (jetzt) einen Kaffee trinken."
+    },
+    {
+      "id": "glos_augment",
+      "term": "Augment (έ-)",
+      "everydayLabel": "Vergangenheits-Vorsilbe έ-",
+      "explanationDe": "Ein betontes έ-, das bei kurzen (zweisilbigen) Vergangenheitsformen vorne angehängt wird, damit der Ton auf der drittletzten Silbe liegen kann. Nach να oder θα fällt es immer weg.",
+      "exampleEl": "έγραψα (aber: γράψαμε)",
+      "exampleDe": "ich schrieb (aber: wir schrieben – schon 3 Silben)"
+    },
+    {
+      "id": "glos_konjunktiv",
+      "term": "Konjunktiv (να-Form)",
+      "everydayLabel": "Wunsch-, Ziel- oder Müssen-Form nach να",
+      "explanationDe": "Das Griechische hat keinen Infinitiv ('schreiben'). Nach θέλω (wollen), πρέπει (müssen) oder μπορώ (können) steht stattdessen να + konjugiertes Verb.",
+      "exampleEl": "Πρέπει να φύγω τώρα.",
+      "exampleDe": "Ich muss jetzt gehen."
+    },
+    {
+      "id": "glos_mediopassiv",
+      "term": "Mediopassiv (-ομαι)",
+      "everydayLabel": "Passiv & „sich“-Verben",
+      "explanationDe": "Verben auf -ομαι drücken sowohl echtes Passiv ('wird gelesen') als auch reflexive Handlungen ('ich wasche mich') aus – ohne Hilfsverb wie 'werden'.",
+      "exampleEl": "Το πρωί πλένομαι.",
+      "exampleDe": "Morgens wasche ich mich."
+    },
+    {
+      "id": "glos_deponens",
+      "term": "Deponens",
+      "everydayLabel": "„Schein-Passiv“ (passive Form, aktive Bedeutung)",
+      "explanationDe": "Häufige Alltagsverben, die zwar die passive Endung -ομαι tragen, aber ganz normal aktiv übersetzt werden (z. B. kommen, denken, brauchen).",
+      "exampleEl": "Έρχομαι αύριο.",
+      "exampleDe": "Ich komme morgen."
+    },
+    {
+      "id": "glos_klitika",
+      "term": "Klitische Pronomen (Klitika)",
+      "everydayLabel": "Kurze, unbetonte Pronomen (mir, mich, es)",
+      "explanationDe": "Wörter wie μου (mir), σε (dich), το (es), die sich direkt an das Verb lehnen – normalerweise DAVOR (μου το έδωσε), beim positiven Imperativ HINTER dem Verb (δώσε μου το!).",
+      "exampleEl": "Μου το έδωσε.",
+      "exampleDe": "Er/Sie hat es mir gegeben."
+    },
+    {
+      "id": "glos_kasus",
+      "term": "Kasus (4 Fälle)",
+      "everydayLabel": "Wer- / Wessen- / Wen-Fall + Anrede",
+      "explanationDe": "Griechisch kennt Nominativ (Wer?), Genitiv (Wessen?), Akkusativ (Wen/Was?) und Vokativ (Anrede: φίλε!). Einen Dativ gibt es nicht.",
+      "exampleEl": "ο φίλος → τον φίλο → του φίλου",
+      "exampleDe": "der Freund → den Freund → des Freundes"
+    },
+    {
+      "id": "glos_tonos",
+      "term": "Tonos (Betonungszeichen)",
+      "everydayLabel": "Betonungsstrich auf einem Vokal (ά, έ, ό …)",
+      "explanationDe": "Jedes mehrsilbige griechische Wort hat genau einen Tonos. Er zeigt exakt, welche Silbe betont wird – eine andere Betonung kann die Bedeutung ändern.",
+      "exampleEl": "πότε (wann?) vs. ποτέ (niemals)",
+      "exampleDe": "Unterschiedliche Betonung = anderes Wort!"
+    },
+    {
+      "id": "glos_dreisilbenregel",
+      "term": "Dreisilbenregel",
+      "everydayLabel": "Betonung nur auf den letzten 3 Silben",
+      "explanationDe": "Der Tonos darf im Griechischen niemals weiter vorne als auf der drittletzten Silbe stehen. Wird ein Wort durch eine Endung länger, rutscht der Tonos nach rechts.",
+      "exampleEl": "ο άνθρωπος → του ανθρώπου",
+      "exampleDe": "der Mensch → des Menschen"
+    },
+    {
+      "id": "glos_stamm_endung",
+      "term": "Stamm & Endung",
+      "everydayLabel": "Wortkern + veränderliches Ende",
+      "explanationDe": "Der Stamm trägt die Bedeutung (γραφ- = schreiben), die farbig markierte Endung zeigt Person, Zahl oder Fall (-ω = ich, -ουμε = wir).",
+      "exampleEl": "γράφ-ω / γράφ-ουμε",
+      "exampleDe": "ich schreibe / wir schreiben"
+    }
+  ]
+}

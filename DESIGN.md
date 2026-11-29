@@ -1,0 +1,128 @@
+# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.0)
+
+Dieses Dokument definiert das visuelle Fundament für `greek4geeks` (Jetpack Compose + Material 3). Es dient als Ausgangspunkt für das Basis-Design, das anschließend Screen für Screen verfeinert wird.
+
+---
+
+## 1. Design-Leitprinzipien
+
+1. **Ruhige Typografie statt Gamification-Lärm:** Die App wirkt wie ein modernes, präzises digitales Grammatik-Atelier – viel Weißraum, klare Karten-Hierarchie, keine grellen Animationen, keine Streaks/Herzen.
+2. **Sofortige Lesbarkeit des Griechischen:** Betonungszeichen (**Tonos**: `ά`, `έ`, `ή`, `ί`, `ό`, `ύ`, `ώ`) und Endungen müssen auf einen Blick erkennbar sein.
+3. **Farbe trägt didaktische Bedeutung:** Akzentfarben sind nicht bloß Dekoration, sondern codieren Grammatik (z. B. Flexionsendungen, Imperfektiv vs. Perfektiv, Feedback-Zustände).
+4. **Tablet-First-Respekt:** Auf großen Bildschirmen werden Inhalte niemals plump über 100 % Breite gestreckt, sondern sinnvoll in Two-Pane-Layouts oder zentrierte Lese-/Übungsspalten (`maxWidth = 640.dp`) gegliedert.
+
+---
+
+## 2. Farbsystem & Dual-Theme-Architektur
+
+In den Einstellungen lässt sich das Theme jederzeit umschalten:
+- **Theme-Quelle:** `Ägäis` *(Standard)* | `Material You (Dynamic Color)` *(ab Android 12 / API 31)*
+- **Helligkeit:** `System` | `Hell` | `Dunkel`
+
+### 2.1 Natives Theme: „Ägäis“ (Standard)
+
+Inspiriert von griechischer Architektur und klassischem Buchdruck – warm, kontrastreich, ermüdungsfrei bei längeren Lesesessions.
+
+| Rolle (Material 3) | Light Mode | Dark Mode | Einsatz |
+| :--- | :--- | :--- | :--- |
+| `primary` | `#165A7D` (Tiefes Ägäis-Blau) | `#82C8EA` (Helles Ägäis-Blau) | Primäre CTAs, aktive Tabs, Fokus |
+| `onPrimary` | `#FFFFFF` | `#00344C` | Text/Icons auf Primary |
+| `primaryContainer` | `#D1E9F6` | `#0C425E` | Ausgewählte Chips, Hero-Flächen |
+| `secondary` | `#4D664A` (Gedämpftes Oliv) | `#B3CFAF` | Sekundäre Badges, Fortschritt |
+| `tertiary` | `#B55835` (Warmes Terrakotta) | `#F0A082` | Grammatik-Akzente, Endungen |
+| `background` | `#FAF8F4` (Warmes Kalkweiß) | `#0F161C` (Tiefes Schieferblau) | Haupt-Hintergrund (kein hartes `#FFF`/`#000`) |
+| `surface` | `#FAF8F4` | `#0F161C` | Standard-Flächen |
+| `surfaceContainer` | `#F1EDE5` | `#18222B` | Karten, Theorie-Boxen, Tabellen-Header |
+| `surfaceContainerHigh` | `#E8E2D7` | `#222E39` | Eingabe-Slots, aktive Zellen |
+| `outlineVariant` | `#D5CEC2` | `#2F3D4A` | Feine Tabellen- und Kartenlinien |
+
+### 2.2 Material You (Dynamic Color)
+- Auf Android 12+ (`Build.VERSION.SDK_INT >= 31`) kann optional `dynamicLightColorScheme(context)` / `dynamicDarkColorScheme(context)` aktiviert werden.
+- Die **semantischen Didaktik-Farben** (siehe 2.3) bleiben über ein eigenes `LocalExtendedColors` unabhängig vom Wallpaper lesbar und konsistent.
+
+### 2.3 Semantische Didaktik-Farben (`ExtendedColors`)
+
+| Token | Light | Dark | Didaktische Bedeutung |
+| :--- | :--- | :--- | :--- |
+| `correct` | `#2E6F40` | `#7ED496` | Richtige Antwort, beherrschtes Konzept |
+| `unsure` | `#A66A00` | `#F5BE5B` | „War unsicher“ (`HARD`), Hinweis genutzt |
+| `wrong` | `#B3261E` | `#F28B82` | Falsche Antwort (`AGAIN`) |
+| `endingHighlight` | `#B55835` | `#F0A082` | Hervorgehobene Flexionsendungen (`-ομαι`, `-θηκα`, `-ων`) |
+| `aspectImperfective` | `#165A7D` | `#82C8EA` | Imperfektiv / Dauer / Wiederholung |
+| `aspectPerfective` | `#B55835` | `#F0A082` | Perfektiv / Abgeschlossen / Einzelhandlung |
+
+---
+
+## 3. Typografie & Griechisch-Darstellung
+
+- **Schriftfamilie:** `Noto Sans` (vollständige, optisch ausgewogene Unterstützung für Lateinisch + Griechisch inkl. klar sitzender Tonos-Akzente; gebündelt als Variable/Static Font in `res/font/`, damit das Schriftbild geräteunabhängig identisch bleibt).
+- **Typografische Regeln:**
+  - **Griechische Beispielsätze (`greekSentence`):** `19.sp`, `lineHeight = 28.sp`, `FontWeight.Medium` – bewusst etwas größer als deutscher Fließtext (`15.sp`), damit jeder Tonos mühelos erkennbar ist.
+  - **Flexionsendungen in Tabellen:** Stamm in `onSurface` (`Normal`), Endung in `endingHighlight` (`SemiBold`).
+  - **Wörtliche Glosse (`literalDe`):** `13.sp`, `FontStyle.Italic`, `onSurfaceVariant` – direkt unter dem griechischen Satz, getrennt von der natürlichen deutschen Übersetzung.
+  - **Vertiefungs-Boxen (`deepDive`):** Etwas kompaktere, strukturierte Darstellung (`14.sp`) mit klarem vertikalem Akzentstreifen links, sodass sie sich visuell sofort von der Standard-Erklärung abhebt.
+
+---
+
+## 4. Navigation & Adaptive Layouts (Phone vs. Tablet)
+
+Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Einstellungen** (Icon in der TopAppBar):
+
+1. **Start** *(FSRS-Wiederholung & Überblick)*
+2. **Lernen** *(Hybrid-Lernpfad: Module & Theorie)*
+3. **Nachschlagen** *(Tabellen & Regeln)*
+
+### Breakpoints (Material 3 `WindowSizeClass`)
+- **Compact (Phone, `< 600.dp`):**
+  - `NavigationBar` unten (3 Einträge).
+  - Einspaltige Listen, Vollbild-Detail-Screens.
+- **Medium / Expanded (Tablet, `≥ 600.dp`):**
+  - `NavigationRail` links.
+  - **Lernen & Nachschlagen:** Two-Pane (`ListDetailPaneScaffold`) – links Modul-/Tabellenliste (`320.dp`), rechts die aktive Theorie bzw. Referenz-Tabelle.
+  - **Übungs-Runner:** Fokus-Modus ohne NavigationRail, zentrierte Arbeitsfläche (`maxWidth = 640.dp`), damit Augenwege und Tap-Distanzen auf dem Tablet angenehm kurz bleiben.
+
+---
+
+## 5. Screen-für-Screen Blueprint (`0.1.0`)
+
+### 5.1 Screen 1: Start (Dashboard)
+- **Hero-Card „Fällige Wiederholungen“:** Zeigt Anzahl fälliger FSRS-Items + geschätzte Dauer (z. B. *„8 Konzepte fällig · ca. 4 Min.“*) und einen klaren primären Button **„Wiederholung starten“**. Sind 0 fällig: ruhiger Leerzustand mit Button *„Freies Training starten“*.
+- **Card „Empfohlener nächster Schritt“:** Verlinkt das nächste noch nicht abgeschlossene Modul im Hybrid-Lernpfad.
+- **Schwerpunkt-Übersicht (4 kompakte Kacheln/Zeilen):** Verb-Aspekt, Passiv/Mediopassiv, Deklination & Fälle, Klitische Pronomen – jeweils mit schlichtem Beherrschungsgrad (FSRS-Stabilität) und Direkt-Sprung.
+
+### 5.2 Screen 2: Lernen (Modul-Liste & Theorie)
+- **Modul-Liste:** Sortiert nach empfohlener Reihenfolge (dezenter Index `01`, `02`, …), aber **ohne Sperrsymbole**. Jede Karte zeigt Titel, Kategorie-Chip, Lesestatus und FSRS-Status.
+- **Theorie-Ansicht:**
+  - TopAppBar mit **Vertiefung-Toggle** (FilterChip `Vertiefung` – schaltet alle `deepDive`-Blöcke der Seite sanft ein/aus).
+  - Sektionen mit kompaktem Regeltext, **Merksatz-Box** (`keyTakeaways`) und aufklappbaren **Stolperfallen** (`commonPitfalls`).
+  - **Beispiel-Karten:** Griechischer Satz (mit farbigem Highlight), TTS-Play-Button rechts, wörtliche Glosse, deutsche Übersetzung.
+  - **Eingebettete Tabellen:** Direkt lesbar mit Stamm-/Endungs-Hervorhebung und Link in die Vollbild-Referenz.
+  - Fester unterer CTA: **„Modul trainieren“** (startet Session zu den Konzepten dieses Moduls).
+
+### 5.3 Screen 3: Übungs-Runner (Fokus-Modus)
+- **Kopfzeile:** Schließen-Icon (`X`), schlanke Fortschrittsleiste, optionales Glühbirnen-Icon für **Hinweis** (mit dezenter Info, falls verfügbar).
+- **Aufgabenbereich (je nach Typ):**
+  - **`CLOZE_MC`:** Griechischer Satz mit hervorgehobener Lücke (`[ ___ ]`), deutsche Übersetzung darunter, 2×2-Raster (oder 1-spaltige Liste bei langen Optionen) mit großen, gut treffbaren Choice-Cards.
+  - **`SENTENCE_ORDER`:** Ziel-Zeile (Antwort-Slots, per Tap wieder entfernbar) + Chip-Pool darunter (FlowRow). Ideal für klitische Pronomen.
+  - **`TABLE_DRILL`:** Kompakte Grammatik-Tabelle mit 2–4 aktiv markierten Lücken-Zellen; ausgewählte Zelle ist blau umrandet, Tap auf einen Auswahl-Chip darunter füllt sie aus.
+  - **`CONTRAST_CHOICE`:** Kontext-Karte (z. B. Situation + Satz), darunter 2–3 große Kontrast-Buttons (z. B. *Imperfektiv* in Ägäis-Blau vs. *Perfektiv* in Terrakotta).
+- **Feedback-Banner (erscheint nach Prüfung am unteren Rand):**
+  - Farbiger Status-Header (*Richtig* / *Nicht ganz*) + TTS-Button zum Anhören der korrekten Lösung.
+  - Kompakte **Regel-Erklärung** (`explanationDe`) + optionaler Vertiefungs-Hinweis.
+  - Bei richtiger Antwort ohne Hinweis: dezenter Outlined-Button **„War unsicher“** (stuft FSRS-Bewertung von `GOOD` auf `HARD` herunter, visuell sofort bestätigt).
+  - Primärer Button **„Weiter“**.
+- **Session-Abschluss:** Ruhige Zusammenfassung (gelöste Aufgaben, betroffene Konzepte, nächster FSRS-Wiederholungszeitraum).
+
+### 5.4 Screen 4: Nachschlagen (Referenz)
+- **Suchleiste** oben (filtert Tabellen-Titel, Lemmata und Konzepte in Echtzeit) + horizontale **Kategorie-Filter-Chips** (*Alle*, *Verben*, *Nomen*, *Pronomen*, *Regeln*).
+- **Tabellen-Detailansicht:**
+  - Kopf mit Lemma (z. B. `γράφω` – *schreiben*) und Grammatikklasse (*Konjugation A*).
+  - Sauber ausgerichtete Tabelle mit farbig hervorgehobenen Endungen; **Tap auf jede Zelle** spricht die Form per TTS vor und zeigt bei Bedarf eine Fußnote (z. B. Akzentverschiebung).
+  - Darunter kompakte Hinweise + optional `deepDiveNotes`.
+  - Action-Button: **„Tabelle jetzt drillen“** (springt direkt in `TABLE_DRILL`-Übungen zu dieser Tabelle).
+
+### 5.5 Einstellungen (Modal / Screen)
+- **Darstellung:** Theme (`Ägäis` / `Material You`), Helligkeit (`System` / `Hell` / `Dunkel`).
+- **Didaktik:** Standard-Ebene (`Kompakt` / `Vertiefung immer einblenden`).
+- **Audio:** Griechische TTS-Geschwindigkeit (`0.75x` / `1.0x`), Test-Button (*„Καλημέρα!“*) mit Status-Check der `el-GR`-Stimme, UI-Feedback-Sounds (`An` / `Aus`).
+- **Info:** App-Version (`0.1.0`), Content-Version & Schema-Version aus `manifest.json`.

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_clitic_pronouns",
+  "category": "PRONOUNS",
+  "title": "Klitische Personalpronomen (Genitiv & Akkusativ)",
+  "subtitle": "Kurze, unbetonte Pronomen direkt vor dem Verb (oder hinter dem Imperativ)",
+  "lemma": {
+    "el": "μου το έδωσε / δώσε μου το",
+    "de": "er hat es mir gegeben / gib es mir",
+    "grammarClass": "Kurze Personalpronomen (Klitika)"
+  },
+  "columns": [
+    { "id": "gen", "label": "Genitiv (≈ Dativ: mir/dir)", "shortLabel": "Genitiv (Wem?)" },
+    { "id": "acc", "label": "Akkusativ (mich/dich/es)", "shortLabel": "Akkusativ (Wen?)" }
+  ],
+  "rows": [
+    {
+      "id": "1sg",
+      "label": "1. Sg. (ich)",
+      "shortLabel": "1. Sg.",
+      "cells": {
+        "gen": { "text": "μου", "de": "mir", "ending": "μου", "note": "z. B. μου αρέσει (mir gefällt)" },
+        "acc": { "text": "με", "de": "mich", "ending": "με", "note": "z. B. με βλέπεις (du siehst mich)" }
+      }
+    },
+    {
+      "id": "2sg",
+      "label": "2. Sg. (du)",
+      "shortLabel": "2. Sg.",
+      "cells": {
+        "gen": { "text": "σου", "de": "dir", "ending": "σου" },
+        "acc": { "text": "σε", "de": "dich", "ending": "σε" }
+      }
+    },
+    {
+      "id": "3sg_m",
+      "label": "3. Sg. Mask. (er)",
+      "shortLabel": "3. Sg. m.",
+      "cells": {
+        "gen": { "text": "του", "de": "ihm", "ending": "του" },
+        "acc": { "text": "τον", "de": "ihn", "ending": "τον" }
+      }
+    },
+    {
+      "id": "3sg_f",
+      "label": "3. Sg. Fem. (sie)",
+      "shortLabel": "3. Sg. f.",
+      "cells": {
+        "gen": { "text": "της", "de": "ihr", "ending": "της" },
+        "acc": { "text": "την / τη", "de": "sie", "speakText": "την", "ending": "την" }
+      }
+    },
+    {
+      "id": "3sg_n",
+      "label": "3. Sg. Neutr. (es)",
+      "shortLabel": "3. Sg. n.",
+      "cells": {
+        "gen": { "text": "του", "de": "ihm", "ending": "του" },
+        "acc": { "text": "το", "de": "es", "ending": "το" }
+      }
+    },
+    {
+      "id": "1pl",
+      "label": "1. Pl. (wir)",
+      "shortLabel": "1. Pl.",
+      "cells": {
+        "gen": { "text": "μας", "de": "uns (Dativ)", "ending": "μας", "note": "Gen. & Akk. identisch" },
+        "acc": { "text": "μας", "de": "uns (Akk.)", "ending": "μας" }
+      }
+    },
+    {
+      "id": "2pl",
+      "label": "2. Pl. (ihr)",
+      "shortLabel": "2. Pl.",
+      "cells": {
+        "gen": { "text": "σας", "de": "euch (Dativ)", "ending": "σας", "note": "Gen. & Akk. identisch" },
+        "acc": { "text": "σας", "de": "euch (Akk.)", "ending": "σας" }
+      }
+    },
+    {
+      "id": "3pl",
+      "label": "3. Pl. (sie)",
+      "shortLabel": "3. Pl.",
+      "cells": {
+        "gen": { "text": "τους", "de": "ihnen", "ending": "τους", "note": "alle Geschlechter" },
+        "acc": { "text": "τους / τις / τα", "de": "sie (m/f/n)", "speakText": "τους, τις, τα", "ending": "τους / τις / τα" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Reihenfolge bei zwei Pronomen: IMMER zuerst Genitiv (Empfänger), dann Akkusativ (Sache) -> μου το έδωσε (wörtl.: mir es gab-er).",
+    "Stellung: Bei normalen Verben, να und θα stehen Klitika direkt VOR dem Verb. Beim Imperativ stehen sie HINTER dem Verb."
+  ],
+  "deepDiveNotes": [
+    "Enklise-Betonung: Folgt ein Klitikum auf einen Imperativ, der auf der drittletzten Silbe betont ist, erhält die letzte Silbe des Imperativs einen zweiten Tonos: διάβασέ το! (lies es!).",
+    "Bei verneinten Aufforderungen mit μην rutschen die Klitika wieder VOR das Verb: Μη μου το λες! (Sag es mir nicht!)."
+  ],
+  "relatedConceptIds": ["concept_clitic_order", "concept_clitic_imperative"]
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_aspect_01",
+  "category": "ASPECT",
+  "title": "Verb-Aspekt & Stammbildung",
+  "summary": "Warum das Griechische fast jedes Verb mit zwei Stämmen führt – und wie du nach να und θα sicher zwischen Dauer (Imperfektiv) und Einzelhandlung (Perfektiv) wählst.",
+  "concepts": [
+    {
+      "id": "concept_aspect_contrast",
+      "title": "Dauer/Gewohnheit vs. Einmalig (Aspekt)",
+      "shortRule": "Verlaufsform (Imperfektiv) = Dauer oder Gewohnheit; Einmal-Form (Perfektiv) = abgeschlossene Einzelhandlung."
+    },
+    {
+      "id": "concept_aorist_stem_a",
+      "title": "Vergangenheitsstamm (Aorist, Klasse A)",
+      "shortRule": "Der Stamm für abgeschlossene Handlungen entsteht oft durch ein -σ- (-σ-, -ξ-, -ψ-), das auch nach να und θα bleibt."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_aspect_basics",
+      "title": "1. Zwei Perspektiven auf dieselbe Handlung",
+      "conceptIds": ["concept_aspect_contrast"],
+      "compact": {
+        "bodyMarkdown": "Im Deutschen steckt der Unterschied meist in Signalwörtern (*immer*, *einmal*, *gerade*). Im Neugriechischen wählst du ihn **direkt über den Verbstamm**:\n\n- **Imperfektivstamm (Präsensstamm):** Die Handlung dauert an, läuft gerade ab oder wiederholt sich regelmäßig.\n- **Perfektivstamm (Aoriststamm):** Die Handlung wird als **einmaliger, abgeschlossener Punkt** betrachtet.\n\nBesonders deutlich siehst du das nach **να** (*möchte / muss / kann*) und **θα** (Futur).",
+        "keyTakeaways": [
+          "Signalwörter wie κάθε μέρα (jeden Tag) oder συχνά (oft) verlangen den Imperfektivstamm.",
+          "Einmalige Absichten ('Ich möchte jetzt einen Kaffee trinken') verlangen fast immer den Perfektivstamm."
+        ],
+        "commonPitfalls": [
+          "Typischer Duolingo-Stolperstein: 'Θέλω να πίνω έναν καφέ' klingt, als wolltest du den Kaffee gewohnheitsmäßig oder endlos trinken. Richtig für jetzt einmalig: 'Θέλω να πιω έναν καφέ'."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Aspekt ≠ Zeitstufe",
+        "bodyMarkdown": "Zeitstufe (*Tempus*: Vergangenheit, Gegenwart, Zukunft) und *Aspekt* sind im Griechischen zwei orthogonale Achsen. Nur im Präsens gibt es allein den Imperfektiv. In der Vergangenheit (Imperfekt *έγραφα* vs. Aorist *έγραψα*), im Futur (*θα γράφω* vs. *θα γράψω*) und im Konjunktiv (*να γράφω* vs. *να γράψω*) musst du **immer** aktiv einen Aspekt wählen.",
+        "terminology": [
+          {
+            "term": "Imperfektiv (Dauer-Aspekt)",
+            "greekTerm": "εξακολουθητικός",
+            "explanation": "Betrachtet die Handlung von innen (Verlauf, Wiederholung, Gewohnheit)."
+          },
+          {
+            "term": "Perfektiv (Punkt-Aspekt)",
+            "greekTerm": "συνοπτικός",
+            "explanation": "Fasst die Handlung von außen als abgeschlossene Einheit zusammen."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_verb_active_a"],
+      "audioChips": [
+        {
+          "label": "π / β / φ + σ → ψ",
+          "speakEl": "γράφω, έγραψα",
+          "caption": "γράφω → έγραψα"
+        },
+        {
+          "label": "κ / γ / χ + σ → ξ",
+          "speakEl": "ανοίγω, άνοιξα",
+          "caption": "ανοίγω → άνοιξα"
+        },
+        {
+          "label": "δ / θ / τ / ζ + σ → σ",
+          "speakEl": "διαβάζω, διάβασα",
+          "caption": "διαβάζω → διάβασα"
+        }
+      ],
+      "examples": [
+        {
+          "el": "Θέλω να γράφω ελληνικά κάθε μέρα.",
+          "de": "Ich möchte jeden Tag Griechisch schreiben.",
+          "literalDe": "Ich-will dass ich-schreibe(imperf.) Griechisch jeden Tag.",
+          "highlight": "να γράφω",
+          "note": "Wiederholte Gewohnheit -> Imperfektivstamm (γραφ-)."
+        },
+        {
+          "el": "Θέλω να γράψω ένα μήνυμα τώρα.",
+          "de": "Ich möchte jetzt eine Nachricht schreiben.",
+          "literalDe": "Ich-will dass ich-schreibe(perf.) eine Nachricht jetzt.",
+          "highlight": "να γράψω",
+          "note": "Einmalige abgeschlossene Handlung -> Perfektivstamm (γραψ-)."
+        }
+      ]
+    },
+    {
+      "id": "sec_aorist_stem",
+      "title": "2. Wie entsteht der Perfektivstamm?",
+      "conceptIds": ["concept_aorist_stem_a"],
+      "compact": {
+        "bodyMarkdown": "Bei regelmäßigen Verben der **Konjugation A** hängt der Perfektivstamm ein **-σ-** an den Stamm. Stößt dieses **-σ-** auf bestimmte Konsonanten, verschmelzen sie hörbar:\n\n- **π, β, φ, πτ, φτ + σ → ψ** (*γράφω → γράψω / έγραψα*)\n- **κ, γ, χ, ν, ζ + σ → ξ** (*ανοίγω → ανοίξω / άνοιξα*)\n- **δ, θ, τ, ζ + σ → σ** (*διαβάζω → διαβάσω / διάβασα*)\n\nSobald du den Perfektivstamm kennst, bildest du daraus sofort **Aorist**, **Futur** und **να-Konjunktiv**.",
+        "keyTakeaways": [
+          "Lerne bei jedem neuen Verb immer das Paar: Präsens + Aorist-Stamm (z. B. γράφω / γράψ-).",
+          "Das Vergangenheits-Augment έ- steht nur im Aorist (und nur bei zweisilbigen Formen), niemals nach να oder θα."
+        ],
+        "commonPitfalls": [
+          "Nach να niemals das Augment έ- mitnehmen: nicht 'να έγραψα', sondern 'να γράψω'."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Dreisilbenregel & Augment",
+        "bodyMarkdown": "Im Aorist Aktiv liegt der Ton grundsätzlich auf der **drittletzten Silbe** (Antepaenultima). Hat eine Verbform nur zwei Silben (wie *γρα-ψα* oder *γρα-ψαν*), wird vorne ein betontes Augment **έ-** ergänzt (*έγραψα*, *έγραψαν*). Im Plural (*γράψαμε*, *γράψατε*) hat das Wort bereits drei Silben – das Augment entfällt automatisch.",
+        "terminology": [
+          {
+            "term": "Augment",
+            "greekTerm": "αύξηση",
+            "explanation": "Betontes έ- am Wortanfang zweisilbiger Vergangenheitsformen."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_verb_active_a"],
+      "audioChips": [
+        {
+          "label": "π / β / φ + σ → ψ",
+          "speakEl": "γράφω, έγραψα",
+          "caption": "γράφω → έγραψα"
+        },
+        {
+          "label": "κ / γ / χ + σ → ξ",
+          "speakEl": "ανοίγω, άνοιξα",
+          "caption": "ανοίγω → άνοιξα"
+        },
+        {
+          "label": "δ / θ / τ / ζ + σ → σ",
+          "speakEl": "διαβάζω, διάβασα",
+          "caption": "διαβάζω → διάβασα"
+        }
+      ],
+      "examples": [
+        {
+          "el": "Χθες έγραψα ένα γράμμα, αλλά σήμερα γράψαμε δύο.",
+          "de": "Gestern schrieb ich einen Brief, aber heute schrieben wir zwei.",
+          "highlight": "έγραψα",
+          "note": "1. Sg. braucht Augment έ- (3 Silben), 1. Pl. γράψαμε hat schon 3 Silben."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_aspect_001",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_aspect_contrast",
+      "difficulty": 1,
+      "promptDe": "Welcher Aspekt ist für diese Situation richtig?",
+      "contextDe": "Du sitzt im Café und bestellst jetzt einmalig einen Kaffee: „Ich möchte einen Kaffee trinken.“",
+      "sentenceEl": "Θέλω να ___ έναν καφέ.",
+      "choices": [
+        {
+          "label": "Perfektiv (να πιω)",
+          "sublabel": "Einmalige, abgeschlossene Handlung",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Eine konkrete, einmalige Bestellung nutzt nach να den Perfektivstamm (πιω)."
+        },
+        {
+          "label": "Imperfektiv (να πίνω)",
+          "sublabel": "Dauer oder Gewohnheit",
+          "isCorrect": false,
+          "feedbackDe": "να πίνω würde eine Gewohnheit ausdrücken (z. B. 'Ich möchte jeden Morgen Kaffee trinken')."
+        }
+      ],
+      "explanationDe": "Bei einer einmaligen, konkreten Handlung nach να steht immer der Perfektivstamm (να πιω).",
+      "deepExplanationDe": "πίνω ist ein unregelmäßiges Verb mit suppletivem Perfektivstamm πι- (Aorist ήπια, Konjunktiv να πιω)."
+    },
+    {
+      "id": "ex_aspect_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_aspect_contrast",
+      "difficulty": 1,
+      "promptDe": "Wähle die passende Verbform für eine regelmäßige Gewohnheit.",
+      "sentenceTemplateEl": "Θέλω να ___ ελληνικά κάθε βράδυ.",
+      "translationDe": "Ich möchte jeden Abend Griechisch lesen.",
+      "options": ["διαβάζω", "διαβάσω", "διάβασα", "διαβάζεις"],
+      "correctOptionIndex": 0,
+      "hintDe": "Achte auf das Signalwort «κάθε βράδυ» (jeden Abend).",
+      "explanationDe": "«κάθε βράδυ» zeigt eine Wiederholung an – deshalb verlangt να den Imperfektivstamm (διαβάζω)."
+    },
+    {
+      "id": "ex_aspect_003",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_aorist_stem_a",
+      "difficulty": 2,
+      "promptDe": "Ergänze die korrekte Aorist-Form (1. Person Plural).",
+      "sentenceTemplateEl": "Χθες εμείς ___ ένα μεγάλο email.",
+      "translationDe": "Gestern haben wir eine lange E-Mail geschrieben.",
+      "options": ["έγραψαμε", "γράψαμε", "γράφουμε", "να γράψουμε"],
+      "correctOptionIndex": 1,
+      "hintDe": "Wie viele Silben hat die 1. Plural-Form schon ohne Augment?",
+      "explanationDe": "Im Plural entfällt das Augment έ-, da «γράψαμε» bereits dreisilbig ist und der Ton auf der drittletzten Silbe liegt."
+    },
+    {
+      "id": "ex_aspect_004",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_aorist_stem_a",
+      "difficulty": 2,
+      "promptDe": "Ergänze die fehlenden Formen von γράφω in der Tabelle.",
+      "tableRef": "tbl_verb_active_a",
+      "blankCells": [
+        { "rowId": "1sg", "colId": "aor" },
+        { "rowId": "1pl", "colId": "aor" },
+        { "rowId": "3sg", "colId": "subj_perf" }
+      ],
+      "extraDistractors": ["έγραψαμε", "να γράφει"],
+      "explanationDe": "Merkregel: Die Vorsilbe έ- (Augment) steht nur bei kurzen Vergangenheitsformen (έγραψα), nicht im Plural (γράψαμε) und niemals nach να (να γράψει)."
+    },
+    {
+      "id": "ex_aspect_005",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_aspect_contrast",
+      "difficulty": 2,
+      "promptDe": "Bilde den griechischen Satz für eine einmalige Absicht.",
+      "translationDe": "Morgen werde ich das Buch öffnen.",
+      "correctTokens": ["Αύριο", "θα", "ανοίξω", "το", "βιβλίο."],
+      "distractorTokens": ["ανοίγω", "άνοιξα"],
+      "alternativeOrders": [
+        ["Θα", "ανοίξω", "το", "βιβλίο", "αύριο."]
+      ],
+      "hintDe": "Futur (θα) + Perfektivstamm (ανοίξ- ohne Augment).",
+      "explanationDe": "Für eine einmalige zukünftige Handlung steht θα + Perfektivstamm: θα ανοίξω (γ + σ -> ξ)."
+    }
+  ]
+}

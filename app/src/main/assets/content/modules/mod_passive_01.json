@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_passive_01",
+  "category": "PASSIVE",
+  "title": "Passiv & Mediopassiv",
+  "summary": "Warum so viele griechische Alltagsverben auf -ομαι enden, wie du Passiv und Reflexiv unterscheidest und wie der Aorist auf -θηκα / -τηκα funktioniert.",
+  "concepts": [
+    {
+      "id": "concept_mediopassive_present",
+      "title": "Mediopassiv im Präsens (-ομαι)",
+      "shortRule": "Die Endungen -ομαι, -εσαι, -εται, -όμαστε, -εστε, -ονται decken Passiv, Reflexiv und Deponentien ab."
+    },
+    {
+      "id": "concept_mediopassive_aorist",
+      "title": "Aorist Passiv (-θηκα / -τηκα)",
+      "shortRule": "Der Aorist Passiv nutzt den Baustein -θηκ- (bzw. -τηκ-) mit aktiven Vergangenheitsendungen (-α, -ες, -ε, -αμε, -ατε, -αν)."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_passive_present",
+      "title": "1. Ein System für drei Bedeutungen (-ομαι)",
+      "conceptIds": ["concept_mediopassive_present"],
+      "compact": {
+        "bodyMarkdown": "Im Griechischen gibt es kein Hilfsverb wie *werden* für das Passiv. Stattdessen trägt das Verb direkt die **Mediopassiv-Endungen** (`-ομαι`, `-εσαι`, `-εται`, `-όμαστε`, `-εστε`, `-ονται`).\n\nJe nach Verb bedeutet dieselbe Form:\n1. **Echtes Passiv:** *Το βιβλίο διαβάζεται.* (Das Buch wird gelesen.)\n2. **Reflexiv (sich):** *Πλένομαι.* (Ich wasche mich.)\n3. **Deponens (aktive Bedeutung, passive Form):** *Έρχομαι.* (Ich komme.), *Σκέφτομαι.* (Ich denke.)",
+        "keyTakeaways": [
+          "Lass dich bei Deponentien wie έρχομαι oder χρειάζομαι nicht von der -ομαι-Endung irritieren – sie bedeuten etwas Aktives.",
+          "In der 1. Plural (-όμαστε) rutscht der Ton wegen der Dreisilbenregel immer auf das -ό-."
+        ],
+        "commonPitfalls": [
+          "Häufiger Fehler: 1. Plural *πλένομαστe* falsch auf der ersten Silbe betonen. Korrekt: πλενόμαστε."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Medium vs. Passiv",
+        "bodyMarkdown": "Historisch vereint das neugriechische Mediopassiv das altgriechische *Medium* (Handlung im eigenen Interesse / am Subjekt) und das *Passiv*. Deshalb tragen auch viele Gefühls- und Bewegungsverben (*φοβάμαι*, *κάθομαι*, *κοιμάμαι*) morphologisch passive Endungen.",
+        "terminology": [
+          {
+            "term": "Deponens",
+            "greekTerm": "αποθετικό ρήμα",
+            "explanation": "Verb, das nur passive Endungen (-ομαι) besitzt, aber aktiv übersetzt wird."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_verb_passive_a"],
+      "audioChips": [
+        {
+          "label": "φ + θ → φτ (-τηκα)",
+          "speakEl": "γράφομαι, γράφτηκα",
+          "caption": "γράφομαι → γράφτηκα"
+        },
+        {
+          "label": "χ + θ → χτ (-τηκα)",
+          "speakEl": "δέχομαι, δέχτηκα",
+          "caption": "δέχομαι → δέχτηκα"
+        },
+        {
+          "label": "ζ + θ → στ (-στηκα)",
+          "speakEl": "χρειάζομαι, χρειάστηκα",
+          "caption": "χρειάζομαι → χρειάστηκα"
+        }
+      ],
+      "examples": [
+        {
+          "el": "Το πρωί πλένομαι και ντύνομαι γρήγορα.",
+          "de": "Morgens wasche ich mich und ziehe mich schnell an.",
+          "highlight": "πλένομαι",
+          "note": "Reflexive Bedeutung der -ομαι-Form."
+        },
+        {
+          "el": "Εμείς σκεφτόμαστε να πάμε στην Ελλάδα.",
+          "de": "Wir denken darüber nach, nach Griechenland zu fahren.",
+          "highlight": "σκεφτόμαστε",
+          "note": "Deponens in der 1. Pl. mit Tonos auf -ό-."
+        }
+      ]
+    },
+    {
+      "id": "sec_passive_aorist",
+      "title": "2. Aorist Passiv (-θηκα) & Konjunktiv (-θώ)",
+      "conceptIds": ["concept_mediopassive_aorist"],
+      "compact": {
+        "bodyMarkdown": "Im Aorist Passiv erkennst du fast alle Formen am charakteristischen Baustein **-θηκα** (oder **-τηκα** nach manchen Konsonanten, z. B. *γράφτηκα*).\n\nDas Praktische: Die Personalendungen sind exakt dieselben wie im Aktiv-Aorist (**-α, -ες, -ε, -αμε, -ατε, -αν**).\n\nNach **να** und **θα** fällt das *-κα* weg und die Endung wird betont: **να πλυθώ, να πλυθείς, να πλυθεί**.",
+        "keyTakeaways": [
+          "Aorist Passiv = Passiv-Stamm + -θηκ- / -τηκ- + Aktiv-Endungen (-α, -ες, -ε...).",
+          "Im Konjunktiv Passiv (να + Perfektiv) ist die Endung immer betont: -θώ / -τώ."
+        ],
+        "commonPitfalls": [
+          "Nicht 'να πλύθηκα' nach να verwenden – nach να steht immer die kurze Konjunktivform 'να πλυθώ'."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Wann -θηκα, wann -τηκα?",
+        "bodyMarkdown": "Durch Konsonanten-Dissimilation wird ursprüngliches *-θηκα* nach Spiranten (*φ, χ, σ*) zu **-τηκα**: *γράφ-ομαι → γράφτηκα*, *δέχ-ομαι → δέχτηκα*, *χρειάζ-ομαι → χρειάστηκα*.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_verb_passive_a"],
+      "audioChips": [
+        {
+          "label": "φ + θ → φτ (-τηκα)",
+          "speakEl": "γράφομαι, γράφτηκα",
+          "caption": "γράφομαι → γράφτηκα"
+        },
+        {
+          "label": "χ + θ → χτ (-τηκα)",
+          "speakEl": "δέχομαι, δέχτηκα",
+          "caption": "δέχομαι → δέχτηκα"
+        },
+        {
+          "label": "ζ + θ → στ (-στηκα)",
+          "speakEl": "χρειάζομαι, χρειάστηκα",
+          "caption": "χρειάζομαι → χρειάστηκα"
+        }
+      ],
+      "examples": [
+        {
+          "el": "Το βιβλίο γράφτηκε το 1990.",
+          "de": "Das Buch wurde 1990 geschrieben.",
+          "highlight": "γράφτηκε",
+          "note": "Echtes Passiv im Aorist (φ + θηκε -> φτηκε)."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_passive_001",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_mediopassive_present",
+      "difficulty": 1,
+      "promptDe": "Wähle die korrekte 1. Person Plural im Präsens Mediopassiv.",
+      "sentenceTemplateEl": "Εμείς ___ κάθε πρωί στις επτά.",
+      "translationDe": "Wir waschen uns jeden Morgen um sieben.",
+      "options": ["πλένουμε", "πλενόμαστε", "πλένεστε", "πλένονται"],
+      "correctOptionIndex": 1,
+      "hintDe": "Achte auf die Endung für εμείς und die Betonung auf -ό-.",
+      "explanationDe": "Die 1. Person Plural Mediopassiv endet auf -όμαστε (mit Tonos auf -ό- wegen der Dreisilbenregel)."
+    },
+    {
+      "id": "ex_passive_002",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_mediopassive_present",
+      "difficulty": 1,
+      "promptDe": "Welche Bedeutung hat die -ομαι-Form in diesem Satz?",
+      "contextDe": "Betrachte das Verb im folgenden Satz:",
+      "sentenceEl": "Ο φίλος μου έρχεται αύριο στην Αθήνα.",
+      "choices": [
+        {
+          "label": "Deponens (aktive Bedeutung)",
+          "sublabel": "Passive Form, aber aktiv: 'kommt'",
+          "isCorrect": true,
+          "feedbackDe": "Richtig! έρχομαι ist ein klassisches Deponens – es existiert nur mit -ομαι-Endungen, bedeutet aber aktiv 'kommen'."
+        },
+        {
+          "label": "Echtes Passiv",
+          "sublabel": "Jemand wird bewegt / gebracht",
+          "isCorrect": false,
+          "feedbackDe": "έρχομαι drückt kein Passiv aus, sondern ist ein Deponens ('kommen')."
+        },
+        {
+          "label": "Reflexiv",
+          "sublabel": "Handlung an sich selbst ('sich ...')",
+          "isCorrect": false,
+          "feedbackDe": "Hier liegt keine reflexive Handlung vor, sondern ein Deponens."
+        }
+      ],
+      "explanationDe": "Viele zentrale Alltagsverben (έρχομαι, σκέφτομαι, χρειάζομαι) sind Deponentien: passive Form, aktive Bedeutung."
+    },
+    {
+      "id": "ex_passive_003",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_mediopassive_aorist",
+      "difficulty": 2,
+      "promptDe": "Ergänze den korrekten Aorist Passiv (3. Person Singular).",
+      "sentenceTemplateEl": "Το γράμμα ___ χθες το βράδυ.",
+      "translationDe": "Der Brief wurde gestern Abend geschrieben.",
+      "options": ["έγραψε", "γράφτηκε", "γράφεται", "να γραφτεί"],
+      "correctOptionIndex": 1,
+      "hintDe": "Abgeschlossene Handlung gestern im Passiv (γράφω -> γράφομαι).",
+      "explanationDe": "Im Aorist Passiv bildet γράφομαι die Form γράφτηκε (φ + θηκε -> φτηκε)."
+    },
+    {
+      "id": "ex_passive_004",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_mediopassive_aorist",
+      "difficulty": 2,
+      "promptDe": "Fülle die fehlenden Mediopassiv-Formen von πλένομαι aus.",
+      "tableRef": "tbl_verb_passive_a",
+      "blankCells": [
+        { "rowId": "1pl", "colId": "pres" },
+        { "rowId": "3sg", "colId": "aor" },
+        { "rowId": "1sg", "colId": "subj_perf" }
+      ],
+      "extraDistractors": ["πλύθηκα", "να πλένομαι"],
+      "explanationDe": "Präsens 1. Pl. πλενόμαστε, Aorist 3. Sg. πλύθηκε, Konjunktiv Perfektiv 1. Sg. endungsbetont να πλυθώ."
+    },
+    {
+      "id": "ex_passive_005",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_mediopassive_aorist",
+      "difficulty": 2,
+      "promptDe": "Bilde den Satz im Konjunktiv Passiv (einmalige Handlung).",
+      "translationDe": "Ich muss mich schnell waschen.",
+      "correctTokens": ["Πρέπει", "να", "πλυθώ", "γρήγορα."],
+      "distractorTokens": ["πλύθηκα", "πλένω"],
+      "explanationDe": "Nach πρέπει να steht für eine einmalige Handlung der Konjunktiv Passiv Perfektiv: να πλυθώ."
+    }
+  ]
+}

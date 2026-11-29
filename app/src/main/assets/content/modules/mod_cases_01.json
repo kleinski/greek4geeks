@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_cases_01",
+  "category": "CASES",
+  "title": "Deklination & Fälle",
+  "summary": "Die vier neugriechischen Fälle im Überblick, warum es keinen Dativ gibt und wann der Tonos im Genitiv nach rechts wandert.",
+  "concepts": [
+    {
+      "id": "concept_cases_core",
+      "title": "Die vier Fälle (Nom., Gen., Akk., Vok.)",
+      "shortRule": "Maskulina auf -ος verlieren im Akkusativ Sg. ihr -ς (ο φίλος -> τον φίλο); Feminina gewinnen im Genitiv Sg. ein -ς (η ώρα -> της ώρας)."
+    },
+    {
+      "id": "concept_genitive_accent_shift",
+      "title": "Genitiv & Akzentverschiebung",
+      "shortRule": "Im Genitiv Plural endet jedes Substantiv auf -ων; bei Betonung auf der drittletzten Silbe rutscht der Tonos oft um eine Silbe nach rechts."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_cases_system",
+      "title": "1. Vier Fälle statt Dativ – das klare Grundmuster",
+      "conceptIds": ["concept_cases_core"],
+      "compact": {
+        "bodyMarkdown": "Gute Nachricht für Deutschsprachige: Das Neugriechische hat **keinen Dativ**. Wo Deutsch den Dativ verwendet, steht meist **σε + Akkusativ** (*στο φίλο* = dem Freund) oder bei Pronomen der Genitiv.\n\nDie wichtigste Spiegel-Regel im Singular:\n- **Maskulinum (-ος):** Nominativ hat **-ς** (*ο φίλος*), Akkusativ verliert das **-ς** (*τον φίλο*).\n- **Femininum (-α / -η):** Nominativ & Akkusativ sind gleich (*η/την ώρα*), **Genitiv** bekommt ein **-ς** (*της ώρας*).\n- **Neutrum (-ο / -ι):** Nominativ, Akkusativ und Vokativ sind immer identisch (*το βιβλίο*).",
+        "keyTakeaways": [
+          "Maskulinum: -ς im Nominativ, kein -ς im Akkusativ (ο φίλος -> τον φίλο).",
+          "Femininum: genau umgekehrt – das -ς taucht erst im Genitiv Sg. auf (η ώρα -> της ώρας)."
+        ],
+        "commonPitfalls": [
+          "Häufiger Fehler: 'Βλέπω τον φίλος' – das -ς muss im Akkusativ unbedingt weg: 'Βλέπω τον φίλο'."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Das Schluss-ν beim Artikel",
+        "bodyMarkdown": "Der Akkusativ-Artikel **τον / την** behält sein Schluss-**-ν** verbindlich vor Vokalen sowie vor den Verschlusslauten **κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ** (*την πόρτα*, *τον καφέ*). Vor anderen Konsonanten fällt es im Femininum meist weg (*τη μητέρα*), beim Maskulinum wird *τον* heute oft zur klaren Unterscheidung vom Neutrum (*το*) beibehalten.",
+        "terminology": [
+          {
+            "term": "Vokativ (Anredefall)",
+            "greekTerm": "κλητική",
+            "explanation": "Wird bei direkter Anrede ohne Artikel genutzt: 'Γεια σου, φίλε!' oder 'Νίκο!'."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_noun_declensions"],
+      "examples": [
+        {
+          "el": "Βλέπω τον φίλο της Μαρίας.",
+          "de": "Ich sehe den Freund von Maria.",
+          "literalDe": "Ich-sehe den Freund(Akk.) der Maria(Gen.).",
+          "highlight": "τον φίλο της Μαρίας",
+          "note": "Mask. Akkusativ ohne -ς, Fem. Genitiv mit -ς."
+        }
+      ]
+    },
+    {
+      "id": "sec_genitive_accent",
+      "title": "2. Genitiv Plural (-ων) & wandernder Tonos",
+      "conceptIds": ["concept_genitive_accent_shift"],
+      "compact": {
+        "bodyMarkdown": "Im **Genitiv Plural** gibt es eine der dankbarsten Regeln des Griechischen: **Alle** Substantive – egal ob Maskulinum, Femininum oder Neutrum – haben den Artikel **των** und enden auf **-ων**.\n\nAchte aber auf den **Tonos**: Ist ein Maskulinum auf -ος (oder Neutrum auf -ο) auf der drittletzten Silbe betont (z. B. *ο άνθρωπος*), rutscht der Ton im Genitiv Sg., Genitiv Pl. und Akkusativ Pl. eine Silbe nach rechts: **του ανθρώπου, των ανθρώπων, τους ανθρώπους**.",
+        "keyTakeaways": [
+          "Genitiv Plural = immer των + ...-ων.",
+          "Bei drittletzter Silbe (άνθρωπος) wandert der Tonos im Genitiv nach rechts (ανθρώπου / ανθρώπων)."
+        ],
+        "commonPitfalls": [
+          "Nicht 'του άνθροπου' – die Endung -ου zieht den Tonos eine Silbe nach rechts: του ανθρώπου."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Erbe der altgriechischen Vokallänge",
+        "bodyMarkdown": "Im Altgriechischen waren *-ου*, *-ων* und *-ους* lange Vokale, sodass der Akzent nach dem Dreisilbengesetz nicht mehr auf der drittletzten Silbe stehen durfte. Obwohl das Neugriechische keine langen Vokale mehr unterscheidet, ist diese historische Akzentverschiebung bei vielen Substantiven lebendig geblieben.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_noun_declensions"],
+      "examples": [
+        {
+          "el": "Τα δικαιώματα των ανθρώπων είναι σημαντικά.",
+          "de": "Die Rechte der Menschen sind wichtig.",
+          "highlight": "των ανθρώπων",
+          "note": "ο άνθρωπος -> των ανθρώπων (Tonos wandert auf -ώ-)."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_cases_001",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_cases_core",
+      "difficulty": 1,
+      "promptDe": "Setze das maskuline Substantiv korrekt in den Akkusativ Singular.",
+      "sentenceTemplateEl": "Περιμένω ___ στον σταθμό.",
+      "translationDe": "Ich warte am Bahnhof auf den Freund.",
+      "options": ["ο φίλος", "τον φίλος", "τον φίλο", "του φίλου"],
+      "correctOptionIndex": 2,
+      "hintDe": "Maskulina auf -ος verlieren im Akkusativ ihr -ς.",
+      "explanationDe": "Nach περιμένω steht der Akkusativ. Maskulina auf -ος verlieren im Akkusativ Singular ihr -ς: τον φίλο."
+    },
+    {
+      "id": "ex_cases_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_genitive_accent_shift",
+      "difficulty": 2,
+      "promptDe": "Wähle die korrekt betonte Genitiv-Form von ο άνθρωπος (der Mensch).",
+      "sentenceTemplateEl": "Η ιστορία ___ είναι ενδιαφέρουσα.",
+      "translationDe": "Die Geschichte des Menschen ist interessant.",
+      "options": ["του άνθρωπου", "του ανθρώπου", "τον άνθρωπο", "των άνθρωπων"],
+      "correctOptionIndex": 1,
+      "hintDe": "Bei Betonung auf der drittletzten Silbe wandert der Tonos im Genitiv nach rechts.",
+      "explanationDe": "ο άνθρωπος verschiebt im Genitiv den Tonos um eine Silbe nach rechts: του ανθρώπου."
+    },
+    {
+      "id": "ex_cases_003",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_cases_core",
+      "difficulty": 1,
+      "promptDe": "Welcher Fall steht im hervorgehobenen Ausdruck?",
+      "contextDe": "Achte auf Artikel und -ς-Endung:",
+      "sentenceEl": "Το κλειδί της πόρτας είναι στο τραπέζι.",
+      "choices": [
+        {
+          "label": "Genitiv Singular (Femininum)",
+          "sublabel": "Besitz / Zugehörigkeit ('der Tür')",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Artikel της + Endung -ας kennzeichnen eindeutig den Genitiv Singular Femininum."
+        },
+        {
+          "label": "Akkusativ Plural (Femininum)",
+          "sublabel": "Direktes Objekt ('die Türen')",
+          "isCorrect": false,
+          "feedbackDe": "Akkusativ Plural wäre τις πόρτες (mit τις und -ες)."
+        }
+      ],
+      "explanationDe": "Feminina auf -α/-η bekommen im Genitiv Singular den Artikel της und ein Schluss-ς: της πόρτας."
+    },
+    {
+      "id": "ex_cases_004",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_cases_core",
+      "difficulty": 2,
+      "promptDe": "Ergänze die fehlenden Kasusformen in der Deklinationstabelle.",
+      "tableRef": "tbl_noun_declensions",
+      "blankCells": [
+        { "rowId": "acc_sg", "colId": "masc" },
+        { "rowId": "gen_sg", "colId": "fem" },
+        { "rowId": "gen_pl", "colId": "neut" }
+      ],
+      "extraDistractors": ["τον φίλος", "της ώρα"],
+      "explanationDe": "Mask. Akk. ohne -ς (τον φίλο), Fem. Gen. mit -ς (της ώρας), Gen. Pl. immer auf -ων (των βιβλίων)."
+    },
+    {
+      "id": "ex_cases_005",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_genitive_accent_shift",
+      "difficulty": 2,
+      "promptDe": "Setze den Satz korrekt zusammen.",
+      "translationDe": "Die Bücher der Freunde sind neu.",
+      "correctTokens": ["Τα", "βιβλία", "των", "φίλων", "είναι", "καινούρια."],
+      "distractorTokens": ["τους", "φίλους"],
+      "explanationDe": "Genitiv Plural Maskulinum lautet των φίλων (Artikel των + Endung -ων)."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_verb_passive_a",
+  "category": "VERBS",
+  "title": "Passiv / Mediopassiv A: πλένομαι",
+  "subtitle": "Gegenwart auf -ομαι und abgeschlossene Vergangenheit auf -θηκα",
+  "lemma": {
+    "el": "πλένομαι",
+    "de": "sich waschen / gewaschen werden",
+    "grammarClass": "Mediopassiv Konjugation A"
+  },
+  "columns": [
+    { "id": "pres", "label": "Gegenwart (-ομαι)", "shortLabel": "Gegenwart" },
+    { "id": "aor", "label": "Vergangenheit (-θηκα)", "shortLabel": "Vergang. (-θηκα)" },
+    { "id": "subj_perf", "label": "να + einmalige Handlung", "shortLabel": "να + einmalig" }
+  ],
+  "rows": [
+    {
+      "id": "1sg",
+      "label": "εγώ (1. Sg.)",
+      "shortLabel": "εγώ",
+      "cells": {
+        "pres": { "text": "πλένομαι", "de": "ich wasche mich", "stem": "πλέν", "ending": "ομαι" },
+        "aor": { "text": "πλύθηκα", "de": "ich wusch mich", "stem": "πλύ", "ending": "θηκα", "note": "Keine Vorsilbe nötig, da πλύθηκα schon dreisilbig ist." },
+        "subj_perf": { "text": "να πλυθώ", "de": "dass ich mich wasche (1×)", "stem": "να πλυ", "ending": "θώ", "note": "Betonung springt nach να immer auf die Endung (-θώ)." }
+      }
+    },
+    {
+      "id": "2sg",
+      "label": "εσύ (2. Sg.)",
+      "shortLabel": "εσύ",
+      "cells": {
+        "pres": { "text": "πλένεσαι", "de": "du wäschst dich", "stem": "πλέν", "ending": "εσαι" },
+        "aor": { "text": "πλύθηκες", "de": "du wuschst dich", "stem": "πλύ", "ending": "θηκες" },
+        "subj_perf": { "text": "να πλυθείς", "de": "dass du dich wäschst (1×)", "stem": "να πλυ", "ending": "θείς" }
+      }
+    },
+    {
+      "id": "3sg",
+      "label": "αυτός/ή/ό (3. Sg.)",
+      "shortLabel": "αυτός",
+      "cells": {
+        "pres": { "text": "πλένεται", "de": "er/sie wäscht sich", "stem": "πλέν", "ending": "εται" },
+        "aor": { "text": "πλύθηκε", "de": "er/sie wusch sich", "stem": "πλύ", "ending": "θηκε" },
+        "subj_perf": { "text": "να πλυθεί", "de": "dass er/sie sich wäscht (1×)", "stem": "να πλυ", "ending": "θεί" }
+      }
+    },
+    {
+      "id": "1pl",
+      "label": "εμείς (1. Pl.)",
+      "shortLabel": "εμείς",
+      "cells": {
+        "pres": { "text": "πλενόμαστε", "de": "wir waschen uns", "stem": "πλεν", "ending": "όμαστε", "note": "Tonos wandert wegen der Dreisilbenregel auf -ό-." },
+        "aor": { "text": "πλυθήκαμε", "de": "wir wuschen uns", "stem": "πλυ", "ending": "θήκαμε", "note": "Tonos wandert auf -θή-." },
+        "subj_perf": { "text": "να πλυθούμε", "de": "dass wir uns waschen (1×)", "stem": "να πλυ", "ending": "θούμε" }
+      }
+    },
+    {
+      "id": "2pl",
+      "label": "εσείς (2. Pl.)",
+      "shortLabel": "εσείς",
+      "cells": {
+        "pres": { "text": "πλένεστε", "de": "ihr wascht euch", "stem": "πλέν", "ending": "εστε" },
+        "aor": { "text": "πλυθήκατε", "de": "ihr wuscht euch", "stem": "πλυ", "ending": "θήκατε" },
+        "subj_perf": { "text": "να πλυθείτε", "de": "dass ihr euch wascht (1×)", "stem": "να πλυ", "ending": "θείτε" }
+      }
+    },
+    {
+      "id": "3pl",
+      "label": "αυτοί/ές/ά (3. Pl.)",
+      "shortLabel": "αυτοί",
+      "cells": {
+        "pres": { "text": "πλένονται", "de": "sie waschen sich", "stem": "πλέν", "ending": "ονται" },
+        "aor": { "text": "πλύθηκαν", "de": "sie wuschen sich", "stem": "πλύ", "ending": "θηκαν" },
+        "subj_perf": { "text": "να πλυθούν", "de": "dass sie sich waschen (1×)", "stem": "να πλυ", "ending": "θούν" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Die griechischen -ομαι-Formen drücken sowohl echtes Passiv ('wird gewaschen') als auch Reflexiv ('wäscht sich') aus.",
+    "Nach να + einmalig liegt die Betonung immer auf der letzten/vorletzten Silbe (-θώ, -θείς, -θεί)."
+  ],
+  "deepDiveNotes": [
+    "Das Passiv-Suffix -θηκ- wandelt sich nach bestimmten Konsonanten (φ, χ, ζ/σ -> -φτηκα / -χτηκα / -στηκα) durch Dissimilation zu -τηκα (z. B. γράφομαι -> γράφτηκα).",
+    "Deponentien (wie έρχομαι, σκέφτομαι, κοιμάμαι) tragen passive Endungen, haben aber aktive Bedeutung."
+  ],
+  "relatedConceptIds": ["concept_mediopassive_present", "concept_mediopassive_aorist"]
+}
