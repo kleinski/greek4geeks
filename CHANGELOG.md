@@ -3,6 +3,16 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.2] - 2026-11-29 — Optimierte Release-APK & parallele Debug-APK
+
+### Build & Verteilung
+- **Optimierte Release-APK (`isMinifyEnabled` + `isShrinkResources`):** Kleinere, schnellere Release-APK (`greek4geeks-0.1.2-android-release.apk`) als Standard-Download.
+- **Optionale Debug-APK parallel installierbar:** Debug-Builds nutzen `applicationIdSuffix = ".debug"`, sodass Debug- und Release-Version problemlos nebeneinander auf demselben Gerät installiert werden können.
+- **Automatische Versionierung in Gradle:** `versionName` und `versionCode` werden direkt aus `VERSION` gelesen.
+- **README aktualisiert** auf den aktuellen Funktionsumfang (8 Module, 9 Tabellen, Glossar, Alphabet, GitHub OTA Content-Sync).
+
+---
+
 ## [0.1.1] - 2026-11-29 — GitHub Content-Sync & Content-Ausbau (8 Module, 56 Übungen)
 
 ### Neu: Over-the-Air Content-Updates von GitHub

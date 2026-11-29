@@ -48,7 +48,14 @@ def extract_changelog_section(version: str) -> tuple[str, str]:
     return subtitle, body
 
 
-def build_release_body(version: str, changelog_notes: str, apk_name: str, sha256: str) -> str:
+def build_release_body(
+    version: str,
+    changelog_notes: str,
+    rel_name: str,
+    rel_sha256: str,
+    dbg_name: str,
+    dbg_sha256: str,
+) -> str:
     return f"""## greek4geeks v{version}
 
 {changelog_notes}
@@ -56,12 +63,15 @@ def build_release_body(version: str, changelog_notes: str, apk_name: str, sha256
 ---
 
 ### Download & Installation (Android 8.0+ / API 26+)
-- **APK:** `{apk_name}`
-- **SHA-256:** `{sha256}`
-- Installation per ADB:
-  ```bash
-  adb install -r {apk_name}
-  ```
+- **Release APK (empfohlen, R8-optimiert):** `{rel_name}`
+  - SHA-256: `{rel_sha256}`
+- **Debug APK (optional, parallel installierbar unter `.debug`):** `{dbg_name}`
+  - SHA-256: `{dbg_sha256}`
+
+Installation per ADB:
+```bash
+adb install -r {rel_name}
+```
 """
 
 
@@ -183,15 +193,21 @@ def main() -> None:
     subtitle, notes = extract_changelog_section(version)
     title = f"greek4geeks v{version} — {subtitle}" if subtitle else f"greek4geeks v{version}"
 
+    apk_rel = ROOT_DIR / f"greek4geeks-{version}-android-release.apk"
     apk_dbg = ROOT_DIR / f"greek4geeks-{version}-android-debug.apk"
-    if not apk_dbg.is_file():
-        raise FileNotFoundError(f"Missing release artifact: {apk_dbg}")
+    for p in (apk_rel, apk_dbg):
+        if not p.is_file():
+            raise FileNotFoundError(f"Missing release artifact: {p}")
 
-    sha256 = sha256_file(apk_dbg)
-    body = build_release_body(version, notes, apk_dbg.name, sha256)
-    assets = [(apk_dbg, "application/vnd.android.package-archive")]
+    rel_sha256 = sha256_file(apk_rel)
+    dbg_sha256 = sha256_file(apk_dbg)
+    body = build_release_body(version, notes, apk_rel.name, rel_sha256, apk_dbg.name, dbg_sha256)
+    assets = [
+        (apk_rel, "application/vnd.android.package-archive"),
+        (apk_dbg, "application/vnd.android.package-archive"),
+    ]
 
-    print(f"Preparing greek4geeks v{version} (APK sha256: {sha256[:16]}...)")
+    print(f"Preparing greek4geeks v{version} (release sha256: {rel_sha256[:16]}..., debug sha256: {dbg_sha256[:16]}...)")
     publish_github_release(version, title, body, assets, dry_run=args.dry_run)
 
 

@@ -4,7 +4,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-echo "🔨 Building greek4geeks Android APK..."
+echo "🔨 Building greek4geeks Android APKs (release + debug)..."
 cd "$ROOT_DIR"
 
 if [ -z "${JAVA_HOME:-}" ] || [ ! -d "$JAVA_HOME" ]; then
@@ -24,11 +24,14 @@ if [ -z "${ANDROID_HOME:-}" ] && [ -d "$HOME/Library/Android/sdk" ]; then
 fi
 
 VERSION="$(cat "$ROOT_DIR/VERSION" | tr -d '[:space:]')"
-./gradlew assembleDebug
+./gradlew assembleRelease assembleDebug
 
-OUT_APK="$ROOT_DIR/greek4geeks-${VERSION}-android-debug.apk"
-cp "$ROOT_DIR/app/build/outputs/apk/debug/app-debug.apk" "$OUT_APK"
+OUT_REL="$ROOT_DIR/greek4geeks-${VERSION}-android-release.apk"
+OUT_DBG="$ROOT_DIR/greek4geeks-${VERSION}-android-debug.apk"
+cp "$ROOT_DIR/app/build/outputs/apk/release/app-release.apk" "$OUT_REL"
+cp "$ROOT_DIR/app/build/outputs/apk/debug/app-debug.apk" "$OUT_DBG"
 
 echo ""
 echo "✅ Build successful!"
-echo "📦 Debug APK: $OUT_APK"
+echo "📦 Release APK: $OUT_REL"
+echo "📦 Debug APK:   $OUT_DBG"
