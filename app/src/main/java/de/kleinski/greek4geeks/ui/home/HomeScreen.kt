@@ -16,8 +16,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GrammarCategory
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.SrsCard
@@ -41,6 +44,9 @@ fun HomeScreen(
     allCards: List<SrsCard>,
     readModuleIds: Set<String>,
     nowMillis: Long,
+    availableUpdate: ContentUpdateInfo?,
+    isSyncingContent: Boolean,
+    onSyncContent: () -> Unit,
     onStartDueReview: () -> Unit,
     onOpenModule: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -56,6 +62,50 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        // Optional Banner: New GitHub Content Available
+        if (availableUpdate?.isUpdateAvailable == true) {
+            item {
+                Surface(
+                    modifier = Modifier
+                        .widthIn(max = 720.dp)
+                        .fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.tertiaryContainer
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.CloudDownload,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Neue Lerninhalte verfügbar (v${availableUpdate.remoteVersion})",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                            Text(
+                                text = "Direkt ohne APK-Update von GitHub laden.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f)
+                            )
+                        }
+                        FilledTonalButton(
+                            onClick = onSyncContent,
+                            enabled = !isSyncingContent,
+                            shape = RoundedCornerShape(999.dp)
+                        ) {
+                            Text(if (isSyncingContent) "Lädt…" else "Laden")
+                        }
+                    }
+                }
+            }
+        }
+
         // Hero Card: FSRS Review
         item {
             Surface(

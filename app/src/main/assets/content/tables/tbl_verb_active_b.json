@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_verb_active_b",
+  "category": "VERBS",
+  "title": "Verbklasse B (endungsbetont): μιλάω & μπορώ",
+  "subtitle": "Verben mit Tonos auf der letzten Silbe (-άω/-ώ = B1, -ώ/-είς = B2)",
+  "lemma": {
+    "el": "μιλάω (μιλώ) / μπορώ",
+    "de": "sprechen (B1) / können (B2)",
+    "grammarClass": "Konjugation B1 & B2"
+  },
+  "columns": [
+    { "id": "b1_pres", "label": "B1 Gegenwart (μιλάω)", "shortLabel": "B1 (μιλάω)" },
+    { "id": "b1_aor", "label": "B1 Vergangenheit", "shortLabel": "B1 Vergang." },
+    { "id": "b2_pres", "label": "B2 Gegenwart (μπορώ)", "shortLabel": "B2 (μπορώ)" }
+  ],
+  "rows": [
+    {
+      "id": "1sg",
+      "label": "εγώ (1. Sg.)",
+      "shortLabel": "εγώ",
+      "cells": {
+        "b1_pres": { "text": "μιλάω", "de": "ich spreche", "stem": "μιλ", "ending": "άω", "note": "Kurzform μιλώ ist gleichwertig." },
+        "b1_aor": { "text": "μίλησα", "de": "ich sprach", "stem": "μίλ", "ending": "ησα", "note": "Viele B1-Verben bilden den Aorist auf -ησα." },
+        "b2_pres": { "text": "μπορώ", "de": "ich kann", "stem": "μπορ", "ending": "ώ" }
+      }
+    },
+    {
+      "id": "2sg",
+      "label": "εσύ (2. Sg.)",
+      "shortLabel": "εσύ",
+      "cells": {
+        "b1_pres": { "text": "μιλάς", "de": "du sprichst", "stem": "μιλ", "ending": "άς" },
+        "b1_aor": { "text": "μίλησες", "de": "du sprachst", "stem": "μίλ", "ending": "ησες" },
+        "b2_pres": { "text": "μπορείς", "de": "du kannst", "stem": "μπορ", "ending": "είς" }
+      }
+    },
+    {
+      "id": "3sg",
+      "label": "αυτός/ή/ό (3. Sg.)",
+      "shortLabel": "αυτός",
+      "cells": {
+        "b1_pres": { "text": "μιλάει", "de": "er/sie spricht", "stem": "μιλ", "ending": "άει" },
+        "b1_aor": { "text": "μίλησε", "de": "er/sie sprach", "stem": "μίλ", "ending": "ησε" },
+        "b2_pres": { "text": "μπορεί", "de": "er/sie kann", "stem": "μπορ", "ending": "εί" }
+      }
+    },
+    {
+      "id": "1pl",
+      "label": "εμείς (1. Pl.)",
+      "shortLabel": "εμείς",
+      "cells": {
+        "b1_pres": { "text": "μιλάμε", "de": "wir sprechen", "stem": "μιλ", "ending": "άμε" },
+        "b1_aor": { "text": "μιλήσαμε", "de": "wir sprachen", "stem": "μιλ", "ending": "ήσαμε" },
+        "b2_pres": { "text": "μπορούμε", "de": "wir können", "stem": "μπορ", "ending": "ούμε" }
+      }
+    },
+    {
+      "id": "2pl",
+      "label": "εσείς (2. Pl.)",
+      "shortLabel": "εσείς",
+      "cells": {
+        "b1_pres": { "text": "μιλάτε", "de": "ihr sprecht", "stem": "μιλ", "ending": "άτε" },
+        "b1_aor": { "text": "μιλήσατε", "de": "ihr spracht", "stem": "μιλ", "ending": "ήσατε" },
+        "b2_pres": { "text": "μπορείτε", "de": "ihr könnt", "stem": "μπορ", "ending": "είτε" }
+      }
+    },
+    {
+      "id": "3pl",
+      "label": "αυτοί/ές/ά (3. Pl.)",
+      "shortLabel": "αυτοί",
+      "cells": {
+        "b1_pres": { "text": "μιλάνε", "de": "sie sprechen", "stem": "μιλ", "ending": "άνε", "note": "Auch μιλούν ist korrekt." },
+        "b1_aor": { "text": "μίλησαν", "de": "sie sprachen", "stem": "μίλ", "ending": "ησαν" },
+        "b2_pres": { "text": "μπορούν", "de": "sie können", "stem": "μπορ", "ending": "ούν" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Klasse B1 erkennst du am -άω / -άς / -άει (z. B. μιλάω, αγαπάω, ρωτάω, περνάω).",
+    "Klasse B2 erkennst du am betonten -ώ / -είς / -εί (z. B. μπορώ, οδηγώ, τηλεφωνώ, ευχαριστώ)."
+  ],
+  "deepDiveNotes": [
+    "In der 3. Person Plural überschneiden sich B1 und B2 zunehmend: Neben μιλάνε ist schriftsprachlich μιλούν gebräuchlich. Der Aorist fast aller B-Verben endet auf -ησα (μίλησα, μπόρεσα mit -εσα)."
+  ],
+  "relatedConceptIds": ["concept_verb_class_b"]
+}

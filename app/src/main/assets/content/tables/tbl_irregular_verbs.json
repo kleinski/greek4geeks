@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_irregular_verbs",
+  "category": "VERBS",
+  "title": "Top 12 Unregelmäßige Verben (Aorist-Stämme)",
+  "subtitle": "Die häufigsten Alltagsverben mit eigenem Vergangenheitsstamm",
+  "lemma": {
+    "el": "βλέπω → είδα · λέω → είπα · πάω → πήγα",
+    "de": "Einmal gelernt, funktionieren sie in Vergangenheit, Futur & να-Form",
+    "grammarClass": "Unregelmäßige Kernverben"
+  },
+  "columns": [
+    { "id": "pres", "label": "Gegenwart (1. Sg.)", "shortLabel": "Gegenwart" },
+    { "id": "aor", "label": "Vergangenheit (Aorist)", "shortLabel": "Vergang. (Aorist)" },
+    { "id": "subj", "label": "να + einmalig", "shortLabel": "να + einmalig" }
+  ],
+  "rows": [
+    {
+      "id": "vlepo",
+      "label": "sehen",
+      "shortLabel": "sehen",
+      "cells": {
+        "pres": { "text": "βλέπω", "de": "ich sehe", "stem": "βλέπ", "ending": "ω" },
+        "aor": { "text": "είδα", "de": "ich sah", "stem": "είδ", "ending": "α" },
+        "subj": { "text": "να δω", "de": "dass ich sehe (1×)", "stem": "να δ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "leo",
+      "label": "sagen",
+      "shortLabel": "sagen",
+      "cells": {
+        "pres": { "text": "λέω", "de": "ich sage", "stem": "λέ", "ending": "ω" },
+        "aor": { "text": "είπα", "de": "ich sagte", "stem": "είπ", "ending": "α" },
+        "subj": { "text": "να πω", "de": "dass ich sage (1×)", "stem": "να π", "ending": "ω" }
+      }
+    },
+    {
+      "id": "pao",
+      "label": "gehen / fahren",
+      "shortLabel": "gehen",
+      "cells": {
+        "pres": { "text": "πάω", "de": "ich gehe", "stem": "πά", "ending": "ω" },
+        "aor": { "text": "πήγα", "de": "ich ging", "stem": "πήγ", "ending": "α" },
+        "subj": { "text": "να πάω", "de": "dass ich gehe (1×)", "stem": "να πά", "ending": "ω" }
+      }
+    },
+    {
+      "id": "troo",
+      "label": "essen",
+      "shortLabel": "essen",
+      "cells": {
+        "pres": { "text": "τρώω", "de": "ich esse", "stem": "τρώ", "ending": "ω" },
+        "aor": { "text": "έφαγα", "de": "ich aß", "stem": "έφαγ", "ending": "α" },
+        "subj": { "text": "να φάω", "de": "dass ich esse (1×)", "stem": "να φά", "ending": "ω" }
+      }
+    },
+    {
+      "id": "pino",
+      "label": "trinken",
+      "shortLabel": "trinken",
+      "cells": {
+        "pres": { "text": "πίνω", "de": "ich trinke", "stem": "πίν", "ending": "ω" },
+        "aor": { "text": "ήπια", "de": "ich trank", "stem": "ήπι", "ending": "α" },
+        "subj": { "text": "να πιω", "de": "dass ich trinke (1×)", "stem": "να πι", "ending": "ω" }
+      }
+    },
+    {
+      "id": "erchomai",
+      "label": "kommen",
+      "shortLabel": "kommen",
+      "cells": {
+        "pres": { "text": "έρχομαι", "de": "ich komme", "stem": "έρχ", "ending": "ομαι" },
+        "aor": { "text": "ήρθα", "de": "ich kam", "stem": "ήρθ", "ending": "α" },
+        "subj": { "text": "να έρθω", "de": "dass ich komme (1×)", "stem": "να έρθ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "pairno",
+      "label": "nehmen",
+      "shortLabel": "nehmen",
+      "cells": {
+        "pres": { "text": "παίρνω", "de": "ich nehme", "stem": "παίρν", "ending": "ω" },
+        "aor": { "text": "πήρα", "de": "ich nahm", "stem": "πήρ", "ending": "α" },
+        "subj": { "text": "να πάρω", "de": "dass ich nehme (1×)", "stem": "να πάρ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "vazo",
+      "label": "legen / stellen",
+      "shortLabel": "stellen",
+      "cells": {
+        "pres": { "text": "βάζω", "de": "ich stelle/lege", "stem": "βάζ", "ending": "ω" },
+        "aor": { "text": "έβαλα", "de": "ich stellte/legte", "stem": "έβαλ", "ending": "α" },
+        "subj": { "text": "να βάλω", "de": "dass ich stelle (1×)", "stem": "να βάλ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "dino",
+      "label": "geben",
+      "shortLabel": "geben",
+      "cells": {
+        "pres": { "text": "δίνω", "de": "ich gebe", "stem": "δίν", "ending": "ω" },
+        "aor": { "text": "έδωσα", "de": "ich gab", "stem": "έδω", "ending": "σα" },
+        "subj": { "text": "να δώσω", "de": "dass ich gebe (1×)", "stem": "να δώ", "ending": "σω" }
+      }
+    },
+    {
+      "id": "vrisko",
+      "label": "finden",
+      "shortLabel": "finden",
+      "cells": {
+        "pres": { "text": "βρίσκω", "de": "ich finde", "stem": "βρίσκ", "ending": "ω" },
+        "aor": { "text": "βρήκα", "de": "ich fand", "stem": "βρήκ", "ending": "α" },
+        "subj": { "text": "να βρω", "de": "dass ich finde (1×)", "stem": "να βρ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "fevgo",
+      "label": "weggehen",
+      "shortLabel": "weggehen",
+      "cells": {
+        "pres": { "text": "φεύγω", "de": "ich gehe weg", "stem": "φεύγ", "ending": "ω" },
+        "aor": { "text": "έφυγα", "de": "ich ging weg", "stem": "έφυγ", "ending": "α" },
+        "subj": { "text": "να φύγω", "de": "dass ich gehe (1×)", "stem": "να φύγ", "ending": "ω" }
+      }
+    },
+    {
+      "id": "mpaino",
+      "label": "hineingehen",
+      "shortLabel": "eintreten",
+      "cells": {
+        "pres": { "text": "μπαίνω", "de": "ich gehe hinein", "stem": "μπαίν", "ending": "ω" },
+        "aor": { "text": "μπήκα", "de": "ich ging hinein", "stem": "μπήκ", "ending": "α" },
+        "subj": { "text": "να μπω", "de": "dass ich eintrete (1×)", "stem": "να μπ", "ending": "ω" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Auch unregelmäßige Verben nutzen im Aorist die ganz normalen Endungen: -α, -ες, -ε, -αμε, -ατε, -αν (z. B. είδα, είδες, είδε, είδαμε!).",
+    "Einsilbige να-Formen wie να δω, να πω, να πιω, να βρω, να μπω haben im Plural zwei Silben: να δούμε, να πούμε, να πιούμε."
+  ],
+  "deepDiveNotes": [
+    "Linguistisch heißen extrem verschiedene Stämme wie βλέπω / είδα oder τρώω / έφαγα 'Suppletion' – genau wie im Deutschen 'gehen / ging' oder 'sein / war'."
+  ],
+  "relatedConceptIds": ["concept_irregular_aorist"]
+}

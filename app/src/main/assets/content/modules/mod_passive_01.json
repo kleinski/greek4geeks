@@ -204,6 +204,56 @@
       "correctTokens": ["Πρέπει", "να", "πλυθώ", "γρήγορα."],
       "distractorTokens": ["πλύθηκα", "πλένω"],
       "explanationDe": "Nach πρέπει να steht für eine einmalige Handlung der Konjunktiv Passiv Perfektiv: να πλυθώ."
+    },
+    {
+      "id": "ex_passive_006",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_mediopassive_present",
+      "difficulty": 1,
+      "promptDe": "Wähle die korrekte 2. Person Singular für das Deponens σκέφτομαι (denken).",
+      "sentenceTemplateEl": "Τι ___ για αυτή την ιδέα;",
+      "translationDe": "Was denkst du über diese Idee?",
+      "options": ["σκέφτομαι", "σκέφτεσαι", "σκέφτεται", "σκέφτεστε"],
+      "correctOptionIndex": 1,
+      "hintDe": "2. Person Singular Mediopassiv endet auf -εσαι.",
+      "explanationDe": "εγώ σκέφτομαι, εσύ σκέφτεσαι, αυτός σκέφτεται."
+    },
+    {
+      "id": "ex_passive_007",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_mediopassive_aorist",
+      "difficulty": 2,
+      "promptDe": "Ergänze den Aorist Passiv von χρειάζομαι (brauchen, 1. Sg.).",
+      "sentenceTemplateEl": "Χθες ___ βοήθεια.",
+      "translationDe": "Gestern habe ich Hilfe gebraucht.",
+      "options": ["χρειάζομαι", "χρειάστηκα", "χρειάθηκα", "να χρειαστώ"],
+      "correctOptionIndex": 1,
+      "hintDe": "ζ + θηκα wird zu -στηκα.",
+      "explanationDe": "χρειάζομαι bildet die abgeschlossene Vergangenheit auf -στηκα: χρειάστηκα."
+    },
+    {
+      "id": "ex_passive_008",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_mediopassive_aorist",
+      "difficulty": 2,
+      "promptDe": "Welche Form ist nach «θέλω να» richtig?",
+      "contextDe": "„Ich möchte mich kurz ausruhen.“ (ξεκουράζομαι)",
+      "sentenceEl": "Θέλω να ___ λίγο.",
+      "choices": [
+        {
+          "label": "ξεκουραστώ",
+          "sublabel": "Kurze να-Form Passiv (Endung betont)",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Nach να fällt -ηκα weg und die Endung -τώ wird betont."
+        },
+        {
+          "label": "ξεκουράστηκα",
+          "sublabel": "Vergangenheitsform (Aorist)",
+          "isCorrect": false,
+          "feedbackDe": "ξεκουράστηκα bedeutet 'ich ruhte mich aus' – nach να steht nie die Vergangenheitsform."
+        }
+      ],
+      "explanationDe": "Nach να steht beim Mediopassiv immer die endungsbetonte Kurzform (-θώ / -τώ): να ξεκουραστώ."
     }
   ]
 }

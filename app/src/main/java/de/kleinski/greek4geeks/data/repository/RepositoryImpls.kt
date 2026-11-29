@@ -1,14 +1,16 @@
 package de.kleinski.greek4geeks.data.repository
 
 import de.kleinski.greek4geeks.data.dto.toDomain
-import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
 import de.kleinski.greek4geeks.data.local.db.ModuleProgressEntity
 import de.kleinski.greek4geeks.data.local.db.ProgressDao
 import de.kleinski.greek4geeks.data.local.db.ReviewLogEntity
 import de.kleinski.greek4geeks.data.local.db.SrsDao
 import de.kleinski.greek4geeks.data.local.db.toDomain
 import de.kleinski.greek4geeks.data.local.db.toEntity
+import de.kleinski.greek4geeks.data.remote.ContentSyncManager
 import de.kleinski.greek4geeks.domain.model.ContentManifest
+import de.kleinski.greek4geeks.domain.model.ContentSyncResult
+import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
@@ -23,7 +25,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class ContentRepositoryImpl(
-    private val assetDataSource: AssetContentDataSource
+    private val syncManager: ContentSyncManager
 ) : ContentRepository {
 
     private val cacheMutex = Mutex()
@@ -33,14 +35,14 @@ class ContentRepositoryImpl(
     private var cachedGlossary: List<GlossaryEntry>? = null
 
     override suspend fun getManifest(): ContentManifest = cacheMutex.withLock {
-        cachedManifest ?: assetDataSource.readManifest().toDomain().also { cachedManifest = it }
+        cachedManifest ?: syncManager.readActiveManifest().toDomain().also { cachedManifest = it }
     }
 
     override suspend fun getAllModules(): List<GrammarModule> {
         val manifest = getManifest()
         val modules = cacheMutex.withLock {
             cachedModules ?: manifest.modules.associate { summary ->
-                summary.id to assetDataSource.readModule(summary.path).toDomain()
+                summary.id to syncManager.readActiveModule(summary.path).toDomain()
             }.also { cachedModules = it }
         }
         return manifest.modules.mapNotNull { modules[it.id] }
@@ -54,7 +56,7 @@ class ContentRepositoryImpl(
         val manifest = getManifest()
         val tables = cacheMutex.withLock {
             cachedTables ?: manifest.tables.associate { summary ->
-                summary.id to assetDataSource.readTable(summary.path).toDomain()
+                summary.id to syncManager.readActiveTable(summary.path).toDomain()
             }.also { cachedTables = it }
         }
         return manifest.tables.mapNotNull { tables[it.id] }
@@ -66,8 +68,25 @@ class ContentRepositoryImpl(
 
     override suspend fun getGlossary(): List<GlossaryEntry> = cacheMutex.withLock {
         cachedGlossary ?: runCatching {
-            assetDataSource.readGlossary().toDomain()
+            syncManager.readActiveGlossary().toDomain()
         }.getOrDefault(emptyList()).also { cachedGlossary = it }
+    }
+
+    override suspend fun isUsingCachedContent(): Boolean = syncManager.isUsingCachedContent()
+
+    override suspend fun checkForContentUpdate(): ContentUpdateInfo? = syncManager.checkForUpdate()
+
+    override suspend fun syncContent(force: Boolean): ContentSyncResult {
+        val result = syncManager.syncFromRemote(force = force)
+        if (result is ContentSyncResult.Updated) {
+            cacheMutex.withLock {
+                cachedManifest = null
+                cachedModules = null
+                cachedTables = null
+                cachedGlossary = null
+            }
+        }
+        return result
     }
 }
 

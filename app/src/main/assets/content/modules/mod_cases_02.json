@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_cases_02",
+  "category": "CASES",
+  "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
+  "summary": "Wie Maskulina wie ο πατέρας / ο μαθητής, Neutra auf -μα (το πρόβλημα) und Adjektive (καλός / καλή / καλό) dekliniert werden.",
+  "concepts": [
+    {
+      "id": "concept_nouns_ext",
+      "title": "Substantive auf -ας, -ης und -μα",
+      "shortRule": "Maskulina auf -ας/-ης streichen in Gen./Akk./Vok. Sg. einfach das -ς; Neutra auf -μα hängen im Genitiv und Plural ein -τ- an (του προβλήματος)."
+    },
+    {
+      "id": "concept_adjectives_agreement",
+      "title": "Adjektiv-Angleichung (καλός / καλή / καλό)",
+      "shortRule": "Adjektive passen sich in Geschlecht, Zahl und Fall exakt an ihr Substantiv an (ο καλός φίλος → τον καλό φίλο → της καλής φίλης)."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_nouns_as_is_ma",
+      "title": "1. Maskulina auf -ας/-ης & Neutra auf -μα",
+      "conceptIds": ["concept_nouns_ext"],
+      "compact": {
+        "bodyMarkdown": "Neben `-ος / -α / -ο` begegnen dir im Alltag ständig drei weitere Klassen:\n\n- **Maskulina auf `-ας` / `-ης`** (*ο πατέρας*, *ο άντρας*, *ο μαθητής*, *ο καφές*): Im Singular verlierst du in **allen anderen Fällen** einfach das **-ς** (*του πατέρα, τον πατέρα, πατέρα!*). Plural: `-ες` (*οι πατέρες, οι μαθητές*).\n- **Neutra auf `-μα`** (*το πρόβλημα*, *το όνομα*, *το γράμμα*, *το μάθημα*): Im Genitiv und Plural wächst das Wort um eine **-τ-Silbe**: **του προβλήματος**, **τα προβλήματα**, **των προβλημάτων**.",
+        "keyTakeaways": [
+          "Bei -ας/-ης im Singular ist nur der Nominativ mit -ς – Genitiv, Akkusativ und Vokativ sind alle ohne -ς!",
+          "Wörter auf -μα sind fast immer Neutrum (το) und bilden den Plural auf -ματα."
+        ],
+        "commonPitfalls": [
+          "Typischer Fehler: 'του πρόβλημα' statt 'του προβλήματος' (oder 'τα όνομα' statt 'τα ονόματα')."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Imparisyllaba & Akzentwanderung",
+        "bodyMarkdown": "Neutra auf *-μα* sind „ungleichsilbig“ (*ανισοσύλλαβα*): Weil durch *-ματος* eine neue Silbe dazukommt, zwingt die Dreisilbenregel den Tonos von *πρό-βλη-μα* eine Silbe nach rechts zu **προ-βλή-μα-τος**.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_nouns_adjectives_ext"],
+      "audioChips": [
+        { "label": "ο πατέρας → του πατέρα", "speakEl": "ο πατέρας, του πατέρα, οι πατέρες", "caption": "Mask. auf -ας" },
+        { "label": "το πρόβλημα → του προβλήματος", "speakEl": "το πρόβλημα, του προβλήματος, τα προβλήματα", "caption": "Neutr. auf -μα" }
+      ],
+      "examples": [
+        {
+          "el": "Το σπίτι του πατέρα μου είναι κοντά.",
+          "de": "Das Haus meines Vaters ist in der Nähe.",
+          "highlight": "του πατέρα",
+          "note": "ο πατέρας verliert im Genitiv das -ς."
+        },
+        {
+          "el": "Η λύση του προβλήματος είναι απλή.",
+          "de": "Die Lösung des Problems ist einfach.",
+          "highlight": "του προβλήματος",
+          "note": "το πρόβλημα → του προβλήματος (Silbe + Tonos wandert)."
+        }
+      ]
+    },
+    {
+      "id": "sec_adjectives",
+      "title": "2. Adjektive passen sich immer an",
+      "conceptIds": ["concept_adjectives_agreement"],
+      "compact": {
+        "bodyMarkdown": "Griechische Adjektive stehen wie im Deutschen meist **vor** dem Substantiv und übernehmen **Geschlecht, Zahl und Fall**.\n\nDie Hauptgruppe endet auf **`-ος / -η / -ο`** (oder `-ος / -α / -ο` nach Vokal, z. B. *ωραίος / ωραία / ωραίο*):\n- Mask.: *ο καλός φίλος* → *τον καλό φίλο* → *του καλού φίλου*\n- Fem.: *η καλή μέρα* → *την καλή μέρα* → *της καλής μέρας*\n- Neutr.: *το καλό βιβλίο* → *τα καλά βιβλία*",
+        "keyTakeaways": [
+          "Kennst du die Endungen von φίλος, ώρα und βιβλίο, kannst du automatisch fast alle Adjektive deklinieren!",
+          "Im Akkusativ Maskulinum verliert auch das Adjektiv sein -ς: τον καλό φίλο."
+        ],
+        "commonPitfalls": [
+          "Nicht 'τον καλός φίλο' – Artikel, Adjektiv UND Substantiv stehen gemeinsam im Akkusativ: τον καλό φίλο."
+        ]
+      },
+      "deepDive": null,
+      "tableRefs": ["tbl_noun_declensions"],
+      "examples": [
+        {
+          "el": "Αγόρασα ένα καινούριο βιβλίο για τον καλό μου φίλο.",
+          "de": "Ich habe ein neues Buch für meinen guten Freund gekauft.",
+          "highlight": "τον καλό μου φίλο",
+          "note": "Akkusativ Maskulinum: sowohl καλό als auch φίλο ohne -ς."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_cases2_001",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_nouns_ext",
+      "difficulty": 1,
+      "promptDe": "Setze ο πατέρας in den Genitiv Singular.",
+      "sentenceTemplateEl": "Αυτό είναι το αυτοκίνητο ___ μου.",
+      "translationDe": "Das ist das Auto meines Vaters.",
+      "options": ["του πατέρας", "του πατέρα", "του πατέρου", "των πατέρων"],
+      "correctOptionIndex": 1,
+      "hintDe": "Maskulina auf -ας verlieren im Genitiv einfach ihr -ς.",
+      "explanationDe": "ο πατέρας → του πατέρα (kein -ου wie bei -ος, sondern einfach -ς weg!)."
+    },
+    {
+      "id": "ex_cases2_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_nouns_ext",
+      "difficulty": 2,
+      "promptDe": "Wähle den korrekten Genitiv Singular von το πρόβλημα.",
+      "sentenceTemplateEl": "Βρήκαμε τη λύση ___.",
+      "translationDe": "Wir haben die Lösung des Problems gefunden.",
+      "options": ["του πρόβλημα", "του προβλήματος", "του προβλήματου", "των προβλήματα"],
+      "correctOptionIndex": 1,
+      "hintDe": "Neutra auf -μα hängen im Genitiv -τος an.",
+      "explanationDe": "Neutra auf -μα bilden den Genitiv auf -ματος (mit Akzentverschiebung): του προβλήματος."
+    },
+    {
+      "id": "ex_cases2_003",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_adjectives_agreement",
+      "difficulty": 1,
+      "promptDe": "Wähle die passende Adjektiv-Form im Akkusativ Maskulinum.",
+      "sentenceTemplateEl": "Θέλω έναν ___ καφέ, παρακαλώ.",
+      "translationDe": "Ich möchte bitte einen kalten Kaffee.",
+      "options": ["κρύος", "κρύο", "κρύα", "κρύου"],
+      "correctOptionIndex": 1,
+      "hintDe": "ο καφές ist Maskulinum; im Akkusativ fällt das -ς am Adjektiv weg.",
+      "explanationDe": "Maskulinum Akkusativ Singular: έναν κρύο καφέ (ohne -ς)."
+    },
+    {
+      "id": "ex_cases2_004",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_nouns_ext",
+      "difficulty": 1,
+      "promptDe": "Welches Geschlecht hat «το μάθημα» (die Unterrichtsstunde)?",
+      "contextDe": "Lass dich nicht von der Endung -α täuschen!",
+      "sentenceEl": "Το μάθημα αρχίζει στις εννέα.",
+      "choices": [
+        {
+          "label": "Neutrum (το) – Plural: τα μαθήματα",
+          "sublabel": "Wörter auf -μα sind im Griechischen fast immer Neutrum",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Alle -μα-Wörter (μάθημα, πρόβλημα, όνομα, γράμμα) sind Neutrum mit Plural -ματα."
+        },
+        {
+          "label": "Femininum (η) – Plural: οι μαθήμες",
+          "sublabel": "Wie η ώρα",
+          "isCorrect": false,
+          "feedbackDe": "Die Endung -μα kennzeichnet die neutrale -μα/-ματα-Klasse, nicht Femininum."
+        }
+      ],
+      "explanationDe": "Substantive auf -μα sind Neutrum (το) und bilden den Plural auf -ματα (τα μαθήματα)."
+    },
+    {
+      "id": "ex_cases2_005",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_nouns_ext",
+      "difficulty": 2,
+      "promptDe": "Ergänze die fehlenden Formen in der erweiterten Deklinationstabelle.",
+      "tableRef": "tbl_nouns_adjectives_ext",
+      "blankCells": [
+        { "rowId": "gen_sg", "colId": "masc_as" },
+        { "rowId": "gen_sg", "colId": "neut_ma" },
+        { "rowId": "nom_pl", "colId": "neut_ma" }
+      ],
+      "extraDistractors": ["του πατέρας", "τα πρόβλημα"],
+      "explanationDe": "του πατέρα (ohne -ς), του προβλήματος (-τος), τα προβλήματα (-ματα)."
+    },
+    {
+      "id": "ex_cases2_006",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_adjectives_agreement",
+      "difficulty": 2,
+      "promptDe": "Setze den Satz mit angeglichenem Adjektiv zusammen.",
+      "translationDe": "Ich habe eine gute Idee.",
+      "correctTokens": ["Έχω", "μια", "καλή", "ιδέα."],
+      "distractorTokens": ["καλός", "καλό"],
+      "explanationDe": "η ιδέα ist Femininum → das Adjektiv passt sich an: μια καλή ιδέα."
+    }
+  ]
+}

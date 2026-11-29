@@ -216,6 +216,54 @@
       ],
       "hintDe": "Futur (θα) + Perfektivstamm (ανοίξ- ohne Augment).",
       "explanationDe": "Für eine einmalige zukünftige Handlung steht θα + Perfektivstamm: θα ανοίξω (γ + σ -> ξ)."
+    },
+    {
+      "id": "ex_aspect_006",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_aorist_stem_a",
+      "difficulty": 2,
+      "promptDe": "Welcher Stamm entsteht bei ανοίγω (öffnen) im Aorist (γ + σ)?",
+      "sentenceTemplateEl": "Χθες ___ το παράθυρο γιατί έκανε ζέστη.",
+      "translationDe": "Gestern habe ich das Fenster geöffnet, weil es warm war.",
+      "options": ["ανοίγω", "άνοιξα", "άνοιψα", "άνοιγα"],
+      "correctOptionIndex": 1,
+      "hintDe": "κ, γ, χ + σ verschmelzen zu ξ.",
+      "explanationDe": "Bei ανοίγω verschmilzt γ + σ zu ξ: άνοιξα (ich öffnete einmalig)."
+    },
+    {
+      "id": "ex_aspect_007",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_aspect_contrast",
+      "difficulty": 2,
+      "promptDe": "Welche Zukunft passt zu einer neuen Gewohnheit?",
+      "contextDe": "Neujahrsvorsatz: „Ab morgen werde ich jeden Tag spazieren gehen.“",
+      "sentenceEl": "Από αύριο θα ___ κάθε μέρα.",
+      "choices": [
+        {
+          "label": "περπατάω (Verlauf / Gewohnheit)",
+          "sublabel": "Wiederholte Handlung jeden Tag",
+          "isCorrect": true,
+          "feedbackDe": "Genau! 'κάθε μέρα' (jeden Tag) verlangt nach θα den Verlaufsstamm."
+        },
+        {
+          "label": "περπατήσω (Einmalig)",
+          "sublabel": "Nur ein einziges Mal spazieren gehen",
+          "isCorrect": false,
+          "feedbackDe": "περπατήσω wäre für einen einzelnen Spaziergang."
+        }
+      ],
+      "explanationDe": "Bei regelmäßigen Handlungen steht auch im Futur (θα) der Imperfektivstamm."
+    },
+    {
+      "id": "ex_aspect_008",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_aorist_stem_a",
+      "difficulty": 2,
+      "promptDe": "Bilde den Satz in der abgeschlossenen Vergangenheit.",
+      "translationDe": "Gestern habe ich die Nachricht gelesen.",
+      "correctTokens": ["Χθες", "διάβασα", "το", "μήνυμα."],
+      "distractorTokens": ["διαβάζω", "να"],
+      "explanationDe": "διαβάζω bildet den Aorist mit ζ + σ → σ: διάβασα."
     }
   ]
 }

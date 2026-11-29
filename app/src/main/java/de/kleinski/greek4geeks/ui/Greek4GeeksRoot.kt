@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.kleinski.greek4geeks.AppContainer
 import de.kleinski.greek4geeks.domain.model.AppSettings
 import de.kleinski.greek4geeks.domain.model.ContentManifest
+import de.kleinski.greek4geeks.domain.model.ContentSyncResult
+import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
@@ -80,6 +82,49 @@ fun Greek4GeeksRoot(
     var showSettings by remember { mutableStateOf(false) }
     var showGlossaryDialog by remember { mutableStateOf(false) }
     var forceShowOnboarding by remember { mutableStateOf(false) }
+    var isUsingCachedContent by remember { mutableStateOf(false) }
+    var availableUpdate by remember { mutableStateOf<ContentUpdateInfo?>(null) }
+    var isSyncingContent by remember { mutableStateOf(false) }
+    var syncStatusMessage by remember { mutableStateOf<String?>(null) }
+
+    suspend fun reloadContentFromRepo() {
+        val m = container.contentRepository.getManifest()
+        val mods = container.contentRepository.getAllModules()
+        val tbls = container.contentRepository.getAllTables()
+        val glos = container.contentRepository.getGlossary()
+        val cached = container.contentRepository.isUsingCachedContent()
+        manifest = m
+        modules = mods
+        tables = tbls
+        glossary = glos
+        isUsingCachedContent = cached
+    }
+
+    fun triggerContentSync() {
+        if (isSyncingContent) return
+        scope.launch {
+            isSyncingContent = true
+            syncStatusMessage = null
+            when (val res = container.contentRepository.syncContent(force = false)) {
+                is ContentSyncResult.UpToDate -> {
+                    syncStatusMessage = "Bereits auf dem neuesten Stand (v${res.version})."
+                    availableUpdate = null
+                }
+                is ContentSyncResult.Updated -> {
+                    reloadContentFromRepo()
+                    availableUpdate = null
+                    syncStatusMessage = "Aktualisiert auf v${res.newVersion} (${res.moduleCount} Module, ${res.tableCount} Tabellen)."
+                }
+                is ContentSyncResult.IncompatibleSchema -> {
+                    syncStatusMessage = "Neue Inhalte erfordern ein App-Update (Schema v${res.remoteSchemaVersion})."
+                }
+                is ContentSyncResult.Error -> {
+                    syncStatusMessage = "Update fehlgeschlagen: ${res.message}"
+                }
+            }
+            isSyncingContent = false
+        }
+    }
 
     LaunchedEffect(settings.ttsSpeechRate) {
         container.speechPlayer.setSpeechRate(settings.ttsSpeechRate)
@@ -87,17 +132,12 @@ fun Greek4GeeksRoot(
 
     LaunchedEffect(Unit) {
         runCatching {
-            val m = container.contentRepository.getManifest()
-            val mods = container.contentRepository.getAllModules()
-            val tbls = container.contentRepository.getAllTables()
-            val glos = container.contentRepository.getGlossary()
-            manifest = m
-            modules = mods
-            tables = tbls
-            glossary = glos
+            reloadContentFromRepo()
         }.onFailure { err ->
             loadError = err.message ?: "Fehler beim Laden der Lerninhalte."
         }
+        // Non-blocking background check for newer GitHub content
+        availableUpdate = container.contentRepository.checkForContentUpdate()
     }
 
     val tablesById = remember(tables) { tables.associateBy { it.id } }
@@ -211,6 +251,9 @@ fun Greek4GeeksRoot(
                                 allCards = allCards,
                                 readModuleIds = readModuleIds,
                                 nowMillis = System.currentTimeMillis(),
+                                availableUpdate = availableUpdate,
+                                isSyncingContent = isSyncingContent,
+                                onSyncContent = { triggerContentSync() },
                                 onStartDueReview = {
                                     scope.launch {
                                         activePracticeItems = container.buildPracticeSessionUseCase
@@ -273,12 +316,16 @@ fun Greek4GeeksRoot(
             ttsAvailability = ttsAvailability,
             contentVersion = manifest?.contentVersion ?: "0.1.0",
             schemaVersion = manifest?.schemaVersion ?: "0.1.0",
+            isUsingCachedContent = isUsingCachedContent,
+            isSyncingContent = isSyncingContent,
+            syncStatusMessage = syncStatusMessage,
             onSetThemeSource = { src -> scope.launch { container.settingsRepository.setThemeSource(src) } },
             onSetDarkMode = { pref -> scope.launch { container.settingsRepository.setDarkMode(pref) } },
             onSetDeepDiveDefault = { en -> scope.launch { container.settingsRepository.setDeepDiveByDefault(en) } },
             onSetTtsRate = { rate -> scope.launch { container.settingsRepository.setTtsSpeechRate(rate) } },
             onSetSfxEnabled = { en -> scope.launch { container.settingsRepository.setSfxEnabled(en) } },
             onTestTts = { container.speechPlayer.speak("Καλημέρα! Καλώς ήρθες στο greek4geeks.") },
+            onSyncContent = { triggerContentSync() },
             onReplayOnboarding = {
                 showSettings = false
                 forceShowOnboarding = true

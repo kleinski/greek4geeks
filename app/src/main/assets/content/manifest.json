@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.0",
-  "updatedAt": "2026-11-29T14:50:00Z",
+  "contentVersion": "0.1.2",
+  "updatedAt": "2026-11-29T16:55:00Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -11,48 +11,109 @@
       "order": 1,
       "category": "ASPECT",
       "title": "Verb-Aspekt & Stammbildung",
-      "subtitle": "Imperfektiv vs. Perfektiv, Aorist-Stamm & να-Konjunktiv",
-      "estimatedMinutes": 8,
+      "subtitle": "Verlauf vs. Einmalig, Aorist-Stamm & να-Formen",
+      "estimatedMinutes": 10,
       "recommendedPrerequisites": []
+    },
+    {
+      "id": "mod_aspect_02",
+      "path": "modules/mod_aspect_02.json",
+      "order": 2,
+      "category": "ASPECT",
+      "title": "Verbklasse B & unregelmäßige Verben",
+      "subtitle": "μιλάω / μπορώ und die Top-12 Vergangenheitsstämme (είδα, είπα, πήγα)",
+      "estimatedMinutes": 10,
+      "recommendedPrerequisites": ["mod_aspect_01"]
+    },
+    {
+      "id": "mod_aspect_03",
+      "path": "modules/mod_aspect_03.json",
+      "order": 3,
+      "category": "ASPECT",
+      "title": "Vergangenheit: Verlauf vs. Einmalig",
+      "subtitle": "Imperfekt (έγραφα) vs. Aorist (έγραψα) sicher unterscheiden",
+      "estimatedMinutes": 9,
+      "recommendedPrerequisites": ["mod_aspect_01"]
     },
     {
       "id": "mod_passive_01",
       "path": "modules/mod_passive_01.json",
-      "order": 2,
+      "order": 4,
       "category": "PASSIVE",
       "title": "Passiv & Mediopassiv",
-      "subtitle": "-ομαι-Verben im Präsens & Aorist (-θηκα / -τηκα)",
-      "estimatedMinutes": 8,
+      "subtitle": "-ομαι-Verben in Gegenwart & Vergangenheit (-θηκα / -τηκα)",
+      "estimatedMinutes": 10,
       "recommendedPrerequisites": ["mod_aspect_01"]
     },
     {
       "id": "mod_cases_01",
       "path": "modules/mod_cases_01.json",
-      "order": 3,
+      "order": 5,
       "category": "CASES",
       "title": "Deklination & Fälle",
       "subtitle": "Nominativ, Genitiv, Akkusativ & Vokativ inkl. Akzentverschiebung",
-      "estimatedMinutes": 9,
+      "estimatedMinutes": 10,
       "recommendedPrerequisites": []
+    },
+    {
+      "id": "mod_cases_02",
+      "path": "modules/mod_cases_02.json",
+      "order": 6,
+      "category": "CASES",
+      "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
+      "subtitle": "ο πατέρας, το πρόβλημα → του προβλήματος & καλός/καλή/καλό",
+      "estimatedMinutes": 9,
+      "recommendedPrerequisites": ["mod_cases_01"]
     },
     {
       "id": "mod_clitics_01",
       "path": "modules/mod_clitics_01.json",
-      "order": 4,
+      "order": 7,
       "category": "CLITICS",
       "title": "Klitische Pronomen",
-      "subtitle": "Schwache Pronomen vor dem Verb (μου το έδωσε) & beim Imperativ",
-      "estimatedMinutes": 7,
+      "subtitle": "Kurze Pronomen vor dem Verb (μου το έδωσε) & beim Imperativ",
+      "estimatedMinutes": 9,
       "recommendedPrerequisites": ["mod_cases_01"]
+    },
+    {
+      "id": "mod_syntax_01",
+      "path": "modules/mod_syntax_01.json",
+      "order": 8,
+      "category": "SYNTAX",
+      "title": "Verneinung (δεν vs. μην) & Satzbau",
+      "subtitle": "Wann δεν, wann μην? Plus Relativsätze mit που und Bedingungen mit αν",
+      "estimatedMinutes": 8,
+      "recommendedPrerequisites": ["mod_aspect_01"]
     }
   ],
   "tables": [
+    {
+      "id": "tbl_alphabet_pronunciation",
+      "path": "tables/tbl_alphabet_pronunciation.json",
+      "category": "ALPHABET",
+      "title": "Griechisches Alphabet & Aussprache",
+      "tags": ["alphabet", "buchstaben", "aussprache", "laute", "tonos"]
+    },
     {
       "id": "tbl_verb_active_a",
       "path": "tables/tbl_verb_active_a.json",
       "category": "VERBS",
       "title": "Konjugation A Aktiv: γράφω",
       "tags": ["aspekt", "präsens", "aorist", "konjunktiv", "aktiv"]
+    },
+    {
+      "id": "tbl_verb_active_b",
+      "path": "tables/tbl_verb_active_b.json",
+      "category": "VERBS",
+      "title": "Verbklasse B (endungsbetont): μιλάω & μπορώ",
+      "tags": ["verben", "klasse b", "μιλάω", "μπορώ", "aorist"]
+    },
+    {
+      "id": "tbl_irregular_verbs",
+      "path": "tables/tbl_irregular_verbs.json",
+      "category": "VERBS",
+      "title": "Top 12 Unregelmäßige Verben (Aorist-Stämme)",
+      "tags": ["verben", "unregelmäßig", "είδα", "είπα", "πήγα", "έφαγα"]
     },
     {
       "id": "tbl_verb_passive_a",
@@ -69,6 +130,13 @@
       "tags": ["fälle", "kasus", "genitiv", "akkusativ", "vokativ", "akzent"]
     },
     {
+      "id": "tbl_nouns_adjectives_ext",
+      "path": "tables/tbl_nouns_adjectives_ext.json",
+      "category": "NOUNS",
+      "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
+      "tags": ["nomen", "πατέρας", "πρόβλημα", "adjektive", "fälle"]
+    },
+    {
       "id": "tbl_clitic_pronouns",
       "path": "tables/tbl_clitic_pronouns.json",
       "category": "PRONOUNS",
@@ -76,11 +144,11 @@
       "tags": ["pronomen", "klitika", "wortstellung", "μου", "το"]
     },
     {
-      "id": "tbl_alphabet_pronunciation",
-      "path": "tables/tbl_alphabet_pronunciation.json",
-      "category": "ALPHABET",
-      "title": "Griechisches Alphabet & Aussprache",
-      "tags": ["alphabet", "buchstaben", "aussprache", "laute", "tonos"]
+      "id": "tbl_negation_syntax",
+      "path": "tables/tbl_negation_syntax.json",
+      "category": "OTHER",
+      "title": "Verneinung (δεν vs. μην) & wichtige Satzbausteine",
+      "tags": ["verneinung", "δεν", "μην", "που", "αν", "όταν", "satzbau"]
     }
   ],
   "vocabSets": []

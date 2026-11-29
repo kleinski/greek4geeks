@@ -7,6 +7,7 @@ import de.kleinski.greek4geeks.core.audio.SfxPlayer
 import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
 import de.kleinski.greek4geeks.data.local.db.GreekDatabase
 import de.kleinski.greek4geeks.data.local.settings.SettingsDataStore
+import de.kleinski.greek4geeks.data.remote.ContentSyncManager
 import de.kleinski.greek4geeks.data.repository.ContentRepositoryImpl
 import de.kleinski.greek4geeks.data.repository.ProgressRepositoryImpl
 import de.kleinski.greek4geeks.data.repository.SrsRepositoryImpl
@@ -22,8 +23,9 @@ import de.kleinski.greek4geeks.domain.usecase.RecordExerciseOutcomeUseCase
 class AppContainer(context: Context) {
     private val database: GreekDatabase = GreekDatabase.create(context)
     private val assetDataSource = AssetContentDataSource(context.assets)
+    private val contentSyncManager = ContentSyncManager(context, assetDataSource)
 
-    val contentRepository: ContentRepository = ContentRepositoryImpl(assetDataSource)
+    val contentRepository: ContentRepository = ContentRepositoryImpl(contentSyncManager)
     val srsRepository: SrsRepository = SrsRepositoryImpl(database.srsDao())
     val progressRepository: ProgressRepository = ProgressRepositoryImpl(database.progressDao())
     val settingsRepository: SettingsRepository = SettingsDataStore(context)

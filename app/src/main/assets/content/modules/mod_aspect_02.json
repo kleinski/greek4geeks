@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_aspect_02",
+  "category": "ASPECT",
+  "title": "Verbklasse B & unregelmäßige Verben",
+  "summary": "Endungsbetonte Verben wie μιλάω und μπορώ sicher beugen – plus die wichtigsten unregelmäßigen Vergangenheitsformen wie είδα, είπα und πήγα.",
+  "concepts": [
+    {
+      "id": "concept_verb_class_b",
+      "title": "Endungsbetonte Verben (Klasse B1 & B2)",
+      "shortRule": "B1-Verben laufen über -άω/-άς/-άει (μιλάω), B2-Verben über betontes -ώ/-είς/-εί (μπορώ); Vergangenheit meist auf -ησα."
+    },
+    {
+      "id": "concept_irregular_aorist",
+      "title": "Unregelmäßige Vergangenheitsstämme",
+      "shortRule": "Häufige Alltagsverben wechseln im Aorist den Stamm (βλέπω → είδα, λέω → είπα, πάω → πήγα), nutzen aber die normalen Endungen (-α, -ες, -ε)."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_verb_class_b",
+      "title": "1. Endungsbetonte Verben: μιλάω (B1) vs. μπορώ (B2)",
+      "conceptIds": ["concept_verb_class_b"],
+      "compact": {
+        "bodyMarkdown": "Wenn der Tonos in der 1. Person Singular auf dem **Ende** liegt, gehört das Verb zur **Klasse B**:\n\n- **Typ B1 (`-άω` / `-ώ`):** Hat ein **-α-** in den Endungen: *μιλάω, μιλάς, μιλάει, μιλάμε, μιλάτε, μιλάνε* (genauso: *αγαπάω*, *ρωτάω*, *περνάω*).\n- **Typ B2 (`-ώ`):** Hat ein **-ει-** in den Endungen: *μπορώ, μπορείς, μπορεί, μπορούμε, μπορείτε, μπορούν* (genauso: *οδηγώ*, *τηλεφωνώ*, *ευχαριστώ*).\n\nIn der abgeschlossenen Vergangenheit (Aorist) bekommen fast alle B-Verben ein klares **-ησα** (*μίλησα*, *αγάπησα*, *τηλεφώνησα*).",
+        "keyTakeaways": [
+          "B1 = a-Klang (μιλάς, μιλάει, μιλάμε), B2 = i-Klang (μπορείς, μπορεί, μπορούμε).",
+          "Vergangenheit bei Klasse B fast immer auf -ησα (μίλησα = ich sprach)."
+        ],
+        "commonPitfalls": [
+          "Nicht B1 und B2 mischen: es heißt 'εσύ μιλάς' (nicht μιλείς) und 'εσύ μπορείς' (nicht μποράς)."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Kontrahierte Verben",
+        "bodyMarkdown": "Klasse B geht auf altgriechische Verben mit Stammauslaut *-αω* (B1) und *-εω* (B2) zurück, deren Stammvokal mit der Endung zusammengezogen wurde. Deshalb liegt der Tonos bis heute immer auf der Endung.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_verb_active_b"],
+      "audioChips": [
+        { "label": "B1: μιλάω → μίλησα", "speakEl": "μιλάω, μίλησα", "caption": "ich spreche → ich sprach" },
+        { "label": "B2: μπορώ → μπόρεσα", "speakEl": "μπορώ, μπόρεσα", "caption": "ich kann → ich konnte" }
+      ],
+      "examples": [
+        {
+          "el": "Μιλάς ελληνικά; Χθες μίλησα με τον φίλο μου.",
+          "de": "Sprichst du Griechisch? Gestern sprach ich mit meinem Freund.",
+          "highlight": "μίλησα",
+          "note": "B1 Gegenwart (-άς) und Vergangenheit (-ησα)."
+        }
+      ]
+    },
+    {
+      "id": "sec_irregular_aorist",
+      "title": "2. Die 12 wichtigsten unregelmäßigen Verben",
+      "conceptIds": ["concept_irregular_aorist"],
+      "compact": {
+        "bodyMarkdown": "Wie im Deutschen (*gehen → ging*, *essen → aß*) wechseln auch die häufigsten griechischen Verben in der abgeschlossenen Vergangenheit den Stamm.\n\nDie gute Nachricht: **Die Personalendungen bleiben 100 % regelmäßig** (`-α, -ες, -ε, -αμε, -ατε, -αν`). Kennst du *είδα* (ich sah), kannst du sofort *είδες, είδε, είδαμε, είδατε, είδαν* bilden!",
+        "keyTakeaways": [
+          "Merke dir die Top-Paare als Klangbild: βλέπω/είδα, λέω/είπα, πάω/πήγα, τρώω/έφαγα, πίνω/ήπια, έρχομαι/ήρθα.",
+          "Nach να werden viele davon ganz kurz: να δω, να πω, να φάω, να πιω, να βρω."
+        ],
+        "commonPitfalls": [
+          "In der 1. Person Plural bleibt das ει-/η- oft erhalten: είδαμε (wir sahen), είπαμε (wir sagten), πήγαμε (wir gingen)."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Suppletive Stämme",
+        "bodyMarkdown": "Verben wie *βλέπω / είδα* oder *τρώω / έφαγα* kombinieren historisch völlig verschiedene Wortwurzeln in einem Paradigma (Suppletion). Genau deshalb sind die kürzesten, ältesten Alltagsverben fast jeder Sprache unregelmäßig.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_irregular_verbs"],
+      "audioChips": [
+        { "label": "βλέπω → είδα → να δω", "speakEl": "βλέπω, είδα, να δω", "caption": "sehen" },
+        { "label": "λέω → είπα → να πω", "speakEl": "λέω, είπα, να πω", "caption": "sagen" },
+        { "label": "τρώω → έφαγα → να φάω", "speakEl": "τρώω, έφαγα, να φάω", "caption": "essen" },
+        { "label": "έρχομαι → ήρθα → να έρθω", "speakEl": "έρχομαι, ήρθα, να έρθω", "caption": "kommen" }
+      ],
+      "examples": [
+        {
+          "el": "Χθες πήγα στην Αθήνα και είδα τη φίλη μου.",
+          "de": "Gestern fuhr ich nach Athen und sah meine Freundin.",
+          "highlight": "πήγα",
+          "note": "πάω → πήγα, βλέπω → είδα."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_aspect2_001",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_verb_class_b",
+      "difficulty": 1,
+      "promptDe": "Wähle die korrekte 2. Person Singular (B1-Verb μιλάω).",
+      "sentenceTemplateEl": "Εσύ ___ πολύ καλά ελληνικά!",
+      "translationDe": "Du sprichst sehr gut Griechisch!",
+      "options": ["μιλείς", "μιλάς", "μίλησες", "μιλάμε"],
+      "correctOptionIndex": 1,
+      "hintDe": "B1-Verben auf -άω behalten den a-Laut in der Gegenwart.",
+      "explanationDe": "μιλάω ist ein B1-Verb: εγώ μιλάω, εσύ μιλάς, αυτός μιλάει."
+    },
+    {
+      "id": "ex_aspect2_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_irregular_aorist",
+      "difficulty": 1,
+      "promptDe": "Ergänze die abgeschlossene Vergangenheit von βλέπω (sehen).",
+      "sentenceTemplateEl": "Χθες εμείς ___ μια ωραία ταινία.",
+      "translationDe": "Gestern haben wir einen schönen Film gesehen.",
+      "options": ["βλέπαμε", "είδαμε", "βλέψαμε", "είπαμε"],
+      "correctOptionIndex": 1,
+      "hintDe": "βλέπω → είδα (ich sah) → wir sahen?",
+      "explanationDe": "Der Aorist von βλέπω lautet είδα (1. Pl.: είδαμε)."
+    },
+    {
+      "id": "ex_aspect2_003",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_irregular_aorist",
+      "difficulty": 1,
+      "promptDe": "Welche Form gehört zu λέω (sagen) in der Vergangenheit?",
+      "contextDe": "Du möchtest sagen: „Er hat mir die Wahrheit gesagt.“",
+      "sentenceEl": "Μου ___ την αλήθεια.",
+      "choices": [
+        {
+          "label": "είπε",
+          "sublabel": "3. Sg. Vergangenheit von λέω",
+          "isCorrect": true,
+          "feedbackDe": "Genau! λέω → είπα, είπες, είπε."
+        },
+        {
+          "label": "είδε",
+          "sublabel": "3. Sg. Vergangenheit von βλέπω",
+          "isCorrect": false,
+          "feedbackDe": "είδε bedeutet 'er sah' (von βλέπω), nicht 'er sagte'."
+        },
+        {
+          "label": "ήπιε",
+          "sublabel": "3. Sg. Vergangenheit von πίνω",
+          "isCorrect": false,
+          "feedbackDe": "ήπιε bedeutet 'er trank' (von πίνω)."
+        }
+      ],
+      "explanationDe": "Achte auf die sehr ähnlichen kurzen Formen: είπε (er sagte), είδε (er sah), ήπιε (er trank)."
+    },
+    {
+      "id": "ex_aspect2_004",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_verb_class_b",
+      "difficulty": 2,
+      "promptDe": "Fülle die fehlenden B1/B2-Verbformen aus.",
+      "tableRef": "tbl_verb_active_b",
+      "blankCells": [
+        { "rowId": "1pl", "colId": "b1_pres" },
+        { "rowId": "3sg", "colId": "b1_aor" },
+        { "rowId": "2sg", "colId": "b2_pres" }
+      ],
+      "extraDistractors": ["μποράς", "μιλείτε"],
+      "explanationDe": "B1 Gegenwart 1. Pl. = μιλάμε, Vergangenheit 3. Sg. = μίλησε; B2 2. Sg. = μπορείς."
+    },
+    {
+      "id": "ex_aspect2_005",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_irregular_aorist",
+      "difficulty": 2,
+      "promptDe": "Ergänze die unregelmäßigen Vergangenheits- und να-Formen.",
+      "tableRef": "tbl_irregular_verbs",
+      "blankCells": [
+        { "rowId": "vlepo", "colId": "aor" },
+        { "rowId": "troo", "colId": "aor" },
+        { "rowId": "leo", "colId": "subj" }
+      ],
+      "extraDistractors": ["είπα", "να βλέπω"],
+      "explanationDe": "βλέπω → είδα (ich sah), τρώω → έφαγα (ich aß), λέω → να πω (dass ich sage)."
+    },
+    {
+      "id": "ex_aspect2_006",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_irregular_aorist",
+      "difficulty": 2,
+      "promptDe": "Bilde den Satz in der abgeschlossenen Vergangenheit.",
+      "translationDe": "Gestern sind wir ins Restaurant gegangen.",
+      "correctTokens": ["Χθες", "πήγαμε", "στο", "εστιατόριο."],
+      "distractorTokens": ["πάμε", "ήρθαμε"],
+      "explanationDe": "πάω bildet in der Vergangenheit πήγα → 1. Pl. πήγαμε."
+    }
+  ]
+}

@@ -3,6 +3,23 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.1] - 2026-11-29 — GitHub Content-Sync & Welle 1 (7 Module, 50 Übungen)
+
+### Neu: Over-the-Air Content-Updates von GitHub
+- **Lerninhalte ohne APK-Neuinstallation aktualisieren:** Die App prüft im Hintergrund (und manuell unter *Einstellungen → Lerninhalte*) das `manifest.json` direkt auf GitHub (`raw.githubusercontent.com/kleinski/greek4geeks/main/...`).
+- **Atomarer lokaler Cache & Schema-Schutz:** Neue Inhalte werden erst vollständig heruntergeladen und per JSON-Parser validiert, bevor sie in `filesDir/content_cache` aktiviert werden. Inkompatible Schema-Versionen (`!= 0.1.x`) werden sicher abgefangen.
+- **Start-Banner & Live-Reload:** Bei neuer `contentVersion` erscheint ein dezentes Update-Banner auf dem Startbildschirm – ein Tap lädt neue Module & Tabellen live ohne App-Neustart.
+
+### Content-Welle 1 (`contentVersion: 0.1.1`)
+- **3 neue Grammatik-Module:**
+  - *Verbklasse B & unregelmäßige Verben* (`μιλάω` / `μπορώ` + Top-12 unregelmäßige Vergangenheitsstämme wie `είδα`, `είπα`, `πήγα`, `έφαγα`)
+  - *Vergangenheit: Verlauf vs. Einmalig* (Imperfekt `έγραφα` vs. Aorist `έγραψα`)
+  - *Weitere Substantive (`-ας`, `-ης`, `-μα`) & Adjektive* (`ο πατέρας`, `το πρόβλημα → του προβλήματος`, `καλός / καλή / καλό`)
+- **3 neue Referenz-Tabellen** (alle mit „Deutsch einblenden“-Toggle & DE-Overlay): `tbl_irregular_verbs`, `tbl_verb_active_b`, `tbl_nouns_adjectives_ext`.
+- **Übungs-Pool verdoppelt:** Bestehende 4 Module auf je 8 Übungen erweitert → insgesamt **7 Module, 8 Tabellen und 50 Übungen** für abwechslungsreicheres FSRS-Training.
+
+---
+
 ## [0.1.0] - 2026-11-29 — Erstes MVP-Release
 
 ### Highlights

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_negation_syntax",
+  "category": "OTHER",
+  "title": "Verneinung (δεν vs. μην) & wichtige Satzbausteine",
+  "subtitle": "Übersicht über δεν, μην, που und αν mit typischen Beispielen",
+  "lemma": {
+    "el": "δεν (Fakt) · μην (Wunsch/Verbot) · που (der/die/das) · αν (wenn)",
+    "de": "Vier kleine Wörter für 80 % aller Nebensätze",
+    "grammarClass": "Partikeln & Konjunktionen"
+  },
+  "columns": [
+    { "id": "form", "label": "Wort / Baustein", "shortLabel": "Baustein" },
+    { "id": "usage", "label": "Einsatz", "shortLabel": "Wann nutzen?" },
+    { "id": "example", "label": "Beispiel", "shortLabel": "Beispiel" }
+  ],
+  "rows": [
+    {
+      "id": "den",
+      "label": "Fakten verneinen",
+      "shortLabel": "δεν",
+      "cells": {
+        "form": { "text": "δεν / δε", "de": "nicht (Fakt)", "speakText": "δεν", "ending": "δεν" },
+        "usage": { "text": "Aussagen & Fragen", "de": "Präsens, Vergangenheit, θα", "speakable": false },
+        "example": { "text": "Δεν ξέρω.", "de": "Ich weiß es nicht." }
+      }
+    },
+    {
+      "id": "min",
+      "label": "Nach να / Verbot",
+      "shortLabel": "μην",
+      "cells": {
+        "form": { "text": "μην / μη", "de": "nicht (Wunsch/Verbot)", "speakText": "μην", "ending": "μην" },
+        "usage": { "text": "Nach να & Verbote", "de": "θέλω να μην…, Μην…!", "speakable": false },
+        "example": { "text": "Μη φύγεις!", "de": "Geh nicht weg!" }
+      }
+    },
+    {
+      "id": "pou",
+      "label": "Relativsatz",
+      "shortLabel": "που",
+      "cells": {
+        "form": { "text": "που", "de": "der / die / das / die", "speakText": "που", "ending": "που", "note": "Unveränderlich für alle Geschlechter und Fälle!" },
+        "usage": { "text": "Relativsätze", "de": "ersetzt der/die/das", "speakable": false },
+        "example": { "text": "Ο φίλος που ήρθε.", "de": "Der Freund, der kam." }
+      }
+    },
+    {
+      "id": "an",
+      "label": "Bedingung",
+      "shortLabel": "αν",
+      "cells": {
+        "form": { "text": "αν", "de": "wenn / falls / ob", "speakText": "αν", "ending": "αν" },
+        "usage": { "text": "Bedingungssätze", "de": "oft mit Perfektivstamm", "speakable": false },
+        "example": { "text": "Αν έρθεις, θα χαρώ.", "de": "Wenn du kommst, freue ich mich." }
+      }
+    },
+    {
+      "id": "otan",
+      "label": "Zeitpunkt",
+      "shortLabel": "όταν",
+      "cells": {
+        "form": { "text": "όταν", "de": "wenn / als (zeitlich)", "speakText": "όταν", "ending": "όταν" },
+        "usage": { "text": "Zeitsätze", "de": "Zeitpunkt statt Bedingung", "speakable": false },
+        "example": { "text": "Όταν έρθεις, πες μου.", "de": "Wenn du ankommst, sag mir Bescheid." }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Goldene Faustregel: Normale Aussage oder θα → δεν. Nach να oder bei Verboten → μην!",
+    "που (ohne Tonos!) ist unveränderlich und ersetzt im Deutschen der, die, das, den, dem."
+  ],
+  "deepDiveNotes": [
+    "Unterscheide genau: πού (mit Tonos) = 'wo?', που (ohne Tonos) = 'der/die/das' (Relativpronomen).",
+    "Das Schluss-ν bei δεν und μην folgt derselben Regel wie beim Artikel τον/την: Es bleibt vor Vokalen sowie κ, π, τ, ξ, ψ, γκ, μπ, ντ, τσ, τζ."
+  ],
+  "relatedConceptIds": ["concept_negation_den_min", "concept_clauses_pou_an"]
+}

@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -38,12 +41,16 @@ fun SettingsDialog(
     ttsAvailability: TtsAvailability,
     contentVersion: String,
     schemaVersion: String,
+    isUsingCachedContent: Boolean,
+    isSyncingContent: Boolean,
+    syncStatusMessage: String?,
     onSetThemeSource: (ThemeSource) -> Unit,
     onSetDarkMode: (DarkModePreference) -> Unit,
     onSetDeepDiveDefault: (Boolean) -> Unit,
     onSetTtsRate: (Float) -> Unit,
     onSetSfxEnabled: (Boolean) -> Unit,
     onTestTts: () -> Unit,
+    onSyncContent: () -> Unit,
     onReplayOnboarding: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -159,6 +166,41 @@ fun SettingsDialog(
                     Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
                     Spacer(Modifier.padding(horizontal = 4.dp))
                     Text("Test: Καλημέρα!")
+                }
+
+                HorizontalDivider()
+                Text(
+                    text = "Lerninhalte (GitHub-Update)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "Aktiver Stand: Content v$contentVersion (${if (isUsingCachedContent) "Online-Update" else "App-Paket"})",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedButton(
+                    onClick = onSyncContent,
+                    enabled = !isSyncingContent,
+                    shape = RoundedCornerShape(999.dp)
+                ) {
+                    if (isSyncingContent) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(Icons.Rounded.CloudDownload, contentDescription = null)
+                    }
+                    Spacer(Modifier.padding(horizontal = 4.dp))
+                    Text(if (isSyncingContent) "Prüfe GitHub…" else "Nach neuen Inhalten suchen")
+                }
+                if (!syncStatusMessage.isNullOrBlank()) {
+                    Text(
+                        text = syncStatusMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
 
                 HorizontalDivider()

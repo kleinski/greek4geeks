@@ -159,6 +159,44 @@
       "correctTokens": ["Τα", "βιβλία", "των", "φίλων", "είναι", "καινούρια."],
       "distractorTokens": ["τους", "φίλους"],
       "explanationDe": "Genitiv Plural Maskulinum lautet των φίλων (Artikel των + Endung -ων)."
+    },
+    {
+      "id": "ex_cases_006",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_cases_core",
+      "difficulty": 1,
+      "promptDe": "Wähle die direkte Anredeform (Vokativ) von ο φίλος.",
+      "sentenceTemplateEl": "Καλημέρα, ___ μου!",
+      "translationDe": "Guten Morgen, mein Freund!",
+      "options": ["φίλος", "φίλο", "φίλε", "φίλου"],
+      "correctOptionIndex": 2,
+      "hintDe": "Maskulina auf -ος enden in der Anrede oft auf -ε.",
+      "explanationDe": "Im Vokativ (Anrede) wechselt -ος bei zweisilbigen/allgemeinen Wörtern zu -ε: φίλε!"
+    },
+    {
+      "id": "ex_cases_007",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_genitive_accent_shift",
+      "difficulty": 2,
+      "promptDe": "Setze το βιβλίο in den Genitiv Singular.",
+      "sentenceTemplateEl": "Ο τίτλος ___ είναι στα ελληνικά.",
+      "translationDe": "Der Titel des Buches ist auf Griechisch.",
+      "options": ["το βιβλίο", "του βιβλίου", "των βιβλίων", "του βιβλίο"],
+      "correctOptionIndex": 1,
+      "hintDe": "Neutrum Genitiv Singular nutzt Artikel του und Endung -ου.",
+      "explanationDe": "το βιβλίο → του βιβλίου (Genitiv Singular)."
+    },
+    {
+      "id": "ex_cases_008",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_cases_core",
+      "difficulty": 2,
+      "promptDe": "Bilde den Satz mit Genitiv Singular Femininum.",
+      "translationDe": "Das Fenster des Zimmers ist offen.",
+      "correctTokens": ["Το", "παράθυρο", "της", "κουζίνας", "είναι", "ανοιχτό."],
+      "distractorTokens": ["την", "κουζίνα"],
+      "hintDe": "η κουζίνα → Genitiv Singular: της κουζίνας (mit -ς).",
+      "explanationDe": "Feminina auf -α erhalten im Genitiv Singular Artikel της und Schluss-ς: της κουζίνας."
     }
   ]
 }

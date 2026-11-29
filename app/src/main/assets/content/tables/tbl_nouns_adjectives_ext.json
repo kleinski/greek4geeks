@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "tbl_nouns_adjectives_ext",
+  "category": "NOUNS",
+  "title": "Weitere Substantive (-ας, -ης, -μα) & Adjektive",
+  "subtitle": "Häufige Muster jenseits von -ος/-α/-ο (inkl. Silbenzuwachs bei -μα)",
+  "lemma": {
+    "el": "ο πατέρας / ο μαθητής / το πρόβλημα",
+    "de": "der Vater / der Schüler / das Problem",
+    "grammarClass": "Erweiterte Deklinationen"
+  },
+  "columns": [
+    { "id": "masc_as", "label": "Mask. (-ας)", "shortLabel": "Mask. (-ας)" },
+    { "id": "masc_is", "label": "Mask. (-ης)", "shortLabel": "Mask. (-ης)" },
+    { "id": "neut_ma", "label": "Neutr. (-μα)", "shortLabel": "Neutr. (-μα)" }
+  ],
+  "rows": [
+    {
+      "id": "nom_sg",
+      "label": "Nominativ Sg. (Wer?)",
+      "shortLabel": "Nom. Sg.",
+      "cells": {
+        "masc_as": { "text": "ο πατέρας", "de": "der Vater", "stem": "ο πατέρ", "ending": "ας" },
+        "masc_is": { "text": "ο μαθητής", "de": "der Schüler", "stem": "ο μαθητ", "ending": "ής" },
+        "neut_ma": { "text": "το πρόβλημα", "de": "das Problem", "stem": "το πρόβλη", "ending": "μα" }
+      }
+    },
+    {
+      "id": "gen_sg",
+      "label": "Genitiv Sg. (Wessen?)",
+      "shortLabel": "Gen. Sg.",
+      "cells": {
+        "masc_as": { "text": "του πατέρα", "de": "des Vaters", "stem": "του πατέρ", "ending": "α", "note": "Mask. auf -ας/-ης verlieren das -ς auch im Genitiv!" },
+        "masc_is": { "text": "του μαθητή", "de": "des Schülers", "stem": "του μαθητ", "ending": "ή" },
+        "neut_ma": { "text": "του προβλήματος", "de": "des Problems", "stem": "του προβλή", "ending": "ματος", "note": "Neutra auf -μα hängen im Genitiv -τος an -> Tonos wandert!" }
+      }
+    },
+    {
+      "id": "acc_sg",
+      "label": "Akkusativ Sg. (Wen?)",
+      "shortLabel": "Akk. Sg.",
+      "cells": {
+        "masc_as": { "text": "τον πατέρα", "de": "den Vater", "stem": "τον πατέρ", "ending": "α" },
+        "masc_is": { "text": "τον μαθητή", "de": "den Schüler", "stem": "τον μαθητ", "ending": "ή" },
+        "neut_ma": { "text": "το πρόβλημα", "de": "das Problem", "stem": "το πρόβλη", "ending": "μα" }
+      }
+    },
+    {
+      "id": "nom_pl",
+      "label": "Nominativ Pl. (Wer?)",
+      "shortLabel": "Nom. Pl.",
+      "cells": {
+        "masc_as": { "text": "οι πατέρες", "de": "die Väter", "stem": "οι πατέρ", "ending": "ες" },
+        "masc_is": { "text": "οι μαθητές", "de": "die Schüler", "stem": "οι μαθητ", "ending": "ές" },
+        "neut_ma": { "text": "τα προβλήματα", "de": "die Probleme", "stem": "τα προβλή", "ending": "ματα" }
+      }
+    },
+    {
+      "id": "gen_pl",
+      "label": "Genitiv Pl. (Wessen?)",
+      "shortLabel": "Gen. Pl.",
+      "cells": {
+        "masc_as": { "text": "των πατέρων", "de": "der Väter", "stem": "των πατέρ", "ending": "ων" },
+        "masc_is": { "text": "των μαθητών", "de": "der Schüler", "stem": "των μαθητ", "ending": "ών" },
+        "neut_ma": { "text": "των προβλημάτων", "de": "der Probleme", "stem": "των προβλη", "ending": "μάτων", "note": "Immer -ων am Ende, Tonos auf -μά-." }
+      }
+    },
+    {
+      "id": "acc_pl",
+      "label": "Akkusativ Pl. (Wen?)",
+      "shortLabel": "Akk. Pl.",
+      "cells": {
+        "masc_as": { "text": "τους πατέρες", "de": "die Väter", "stem": "τους πατέρ", "ending": "ες" },
+        "masc_is": { "text": "τους μαθητές", "de": "die Schüler", "stem": "τους μαθητ", "ending": "ές" },
+        "neut_ma": { "text": "τα προβλήματα", "de": "die Probleme", "stem": "τα προβλή", "ending": "ματα" }
+      }
+    }
+  ],
+  "compactNotes": [
+    "Super einfach bei Maskulina auf -ας und -ης: Genitiv, Akkusativ und Vokativ Singular sind ALLE gleich (einfach -ς streichen: πατέρα, μαθητή).",
+    "Neutra auf -μα (πρόβλημα, όνομα, μάθημα, γράμμα) bekommen im Genitiv und Plural ein -τ- (του ονόματος, τα ονόματα)."
+  ],
+  "deepDiveNotes": [
+    "Adjektive auf -ος / -η / -ο (wie καλός, καλή, καλό) folgen exakt den Kern-Deklinationen von φίλος, ώρα und βιβλίο und passen sich in Fall, Zahl und Geschlecht an das Substantiv an."
+  ],
+  "relatedConceptIds": ["concept_nouns_ext", "concept_adjectives_agreement"]
+}

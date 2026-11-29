@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_aspect_03",
+  "category": "ASPECT",
+  "title": "Vergangenheit: Verlauf vs. Einmalig",
+  "summary": "Der Unterschied zwischen Imperfekt (έγραφα = ich war am Schreiben / schrieb immer) und Aorist (έγραψα = ich schrieb einmalig).",
+  "concepts": [
+    {
+      "id": "concept_imperfect_vs_aorist",
+      "title": "Imperfekt (Verlauf) vs. Aorist (Einmalig)",
+      "shortRule": "Imperfekt nutzt den Präsensstamm + Vergangenheitsendungen (έγραφα = Gewohnheit/Hintergrund); Aorist nutzt den Aoriststamm (έγραψα = abgeschlossenes Ereignis)."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_imperfect_basics",
+      "title": "1. Zwei Vergangenheiten – dieselben Endungen!",
+      "conceptIds": ["concept_imperfect_vs_aorist"],
+      "compact": {
+        "bodyMarkdown": "Im Deutschen sagen wir oft einfach *„ich schrieb“* – egal ob es einmalig war oder jeden Tag passierte. Im Griechischen hörst du den Unterschied sofort am **Stamm**:\n\n- **Verlaufs-Vergangenheit (Imperfekt / Paratatikos):** Präsensstamm + `-α, -ες, -ε, -αμε, -ατε, -αν` → **έγραφα** *(ich war gerade am Schreiben / ich schrieb früher immer)*.\n- **Abgeschlossene Vergangenheit (Aorist):** Aoriststamm + dieselben Endungen → **έγραψα** *(ich schrieb einmalig und war fertig)*.\n\n**Typische Szene:** Hintergrund (Imperfekt) + plötzliches Ereignis (Aorist): *Όταν **έγραφα**, **χτύπησε** το τηλέφωνο.* (Als ich gerade schrieb, klingelte das Telefon.)",
+        "keyTakeaways": [
+          "Beide Vergangenheiten nutzen exakt dieselben Endungen (-α, -ες, -ε, -αμε, -ατε, -αν) – nur der Stamm wechselt!",
+          "Früher / immer / gerade dabei = Imperfekt (Präsensstamm); plötzlich / gestern einmalig = Aorist."
+        ],
+        "commonPitfalls": [
+          "Auch bei der Verlaufs-Vergangenheit gilt die Vorsilbe έ- (Augment) bei kurzen Formen: έγραφα (1. Sg.), aber γράφαμε (1. Pl.)."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Paratatikos (παρατατικός)",
+        "bodyMarkdown": "Der griechische Name *παρατατικός* bedeutet wörtlich „ausgedehnt“. Bei endungsbetonten B-Verben trägt der Paratatikos die charakteristische Endung **-ούσα** (z. B. *μιλούσα* = ich sprach gerade/immer, *μπορούσα* = ich konnte).",
+        "terminology": [
+          {
+            "term": "Imperfekt (Paratatikos)",
+            "greekTerm": "παρατατικός",
+            "explanation": "Vergangenheit für Dauer, Hintergrundhandlungen oder frühere Gewohnheiten."
+          }
+        ]
+      },
+      "tableRefs": ["tbl_verb_active_a"],
+      "audioChips": [
+        { "label": "έγραφα vs. έγραψα", "speakEl": "έγραφα, έγραψα", "caption": "war am Schreiben vs. schrieb (1×)" },
+        { "label": "διάβαζα vs. διάβασα", "speakEl": "διάβαζα, διάβασα", "caption": "las immer vs. las (1×)" },
+        { "label": "μιλούσα vs. μίλησα", "speakEl": "μιλούσα, μίλησα", "caption": "sprach gerade vs. sprach (1×)" }
+      ],
+      "examples": [
+        {
+          "el": "Όταν ήμουν παιδί, διάβαζα πολλά βιβλία.",
+          "de": "Als ich ein Kind war, las ich viele Bücher (Gewohnheit).",
+          "highlight": "διάβαζα",
+          "note": "Frühere Gewohnheit -> Präsensstamm διαβαζ- + -α."
+        },
+        {
+          "el": "Χθες διάβασα όλο το βιβλίο.",
+          "de": "Gestern habe ich das ganze Buch gelesen (einmalig fertig).",
+          "highlight": "διάβασα",
+          "note": "Abgeschlossene Einzelhandlung -> Aoriststamm διαβασ- + -α."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_aspect3_001",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 1,
+      "promptDe": "Welche Vergangenheitsform passt zu einer früheren Gewohnheit?",
+      "contextDe": "„Früher trank ich jeden Morgen Kaffee.“",
+      "sentenceEl": "Παλιά ___ καφέ κάθε πρωί.",
+      "choices": [
+        {
+          "label": "έπινα (Imperfekt / Verlauf)",
+          "sublabel": "Wiederholte Gewohnheit in der Vergangenheit",
+          "isCorrect": true,
+          "feedbackDe": "Genau! 'Παλιά' (früher) + 'κάθε πρωί' (jeden Morgen) verlangen die Verlaufs-Vergangenheit έπινα."
+        },
+        {
+          "label": "ήπια (Aorist / Einmalig)",
+          "sublabel": "Einmalige abgeschlossene Handlung",
+          "isCorrect": false,
+          "feedbackDe": "ήπια wäre für einen einzelnen Kaffee (z. B. heute Morgen einmalig)."
+        }
+      ],
+      "explanationDe": "Für frühere Gewohnheiten ('jeden Morgen') steht immer das Imperfekt (Präsensstamm: πιν- → έπινα)."
+    },
+    {
+      "id": "ex_aspect3_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 2,
+      "promptDe": "Hintergrundhandlung (gerade dabei): Wähle das Imperfekt.",
+      "sentenceTemplateEl": "Όταν ___, χτύπησε το τηλέφωνο.",
+      "translationDe": "Als ich gerade schrieb, klingelte das Telefon.",
+      "options": ["έγραψα", "έγραφα", "γράφω", "να γράψω"],
+      "correctOptionIndex": 1,
+      "hintDe": "Laufende Handlung im Hintergrund = Präsensstamm (γραφ-) + Vergangenheitsendung.",
+      "explanationDe": "Die unterbrochene Hintergrundhandlung steht im Imperfekt (έγραφα), das plötzliche Klingeln im Aorist (χτύπησε)."
+    },
+    {
+      "id": "ex_aspect3_003",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 2,
+      "promptDe": "Einmalige abgeschlossene Handlung gestern: Wähle den Aorist.",
+      "sentenceTemplateEl": "Χθες το βράδυ ___ το email και το έστειλα.",
+      "translationDe": "Gestern Abend habe ich die E-Mail geschrieben und abgeschickt.",
+      "options": ["έγραφα", "έγραψα", "γράφω", "γράφαμε"],
+      "correctOptionIndex": 1,
+      "hintDe": "Abgeschlossene Kette von Ereignissen gestern = Aorist.",
+      "explanationDe": "Eine fertig abgeschlossene Handlung gestern steht im Aorist: έγραψα."
+    },
+    {
+      "id": "ex_aspect3_004",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 2,
+      "promptDe": "Was bedeutet dieser Satz genau?",
+      "contextDe": "Achte auf den Stamm des Verbs:",
+      "sentenceEl": "Χθες διάβαζα ελληνικά όλο το απόγευμα.",
+      "choices": [
+        {
+          "label": "Verlauf / Dauer ('Ich habe den ganzen Nachmittag gelesen')",
+          "sublabel": "Fokus auf der Dauer der Beschäftigung (Imperfekt)",
+          "isCorrect": true,
+          "feedbackDe": "Richtig! διάβαζα (mit ζ) betont den langanhaltenden Verlauf über den ganzen Nachmittag."
+        },
+        {
+          "label": "Plötzliches Einzelereignis (Aorist)",
+          "sublabel": "Fokus auf dem Abschluss",
+          "isCorrect": false,
+          "feedbackDe": "Der Aorist wäre διάβασα (mit σ)."
+        }
+      ],
+      "explanationDe": "διάβαζα (Präsensstamm) betont die Dauer, διάβασα (Aoriststamm) den abgeschlossenen Fakt."
+    },
+    {
+      "id": "ex_aspect3_005",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 2,
+      "promptDe": "Bilde den Satz über eine frühere Gewohnheit.",
+      "translationDe": "Früher wohnten wir in Athen.",
+      "correctTokens": ["Παλιά", "μέναμε", "στην", "Αθήνα."],
+      "distractorTokens": ["μείναμε", "μένουμε"],
+      "hintDe": "μένω (wohnen) im Imperfekt 1. Plural = μέναμε.",
+      "explanationDe": "Für einen längeren früheren Zustand steht das Imperfekt: Παλιά μέναμε στην Αθήνα."
+    },
+    {
+      "id": "ex_aspect3_006",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_imperfect_vs_aorist",
+      "difficulty": 2,
+      "promptDe": "Vergleiche Gegenwart und Aorist von γράφω in der Tabelle.",
+      "tableRef": "tbl_verb_active_a",
+      "blankCells": [
+        { "rowId": "2sg", "colId": "aor" },
+        { "rowId": "3pl", "colId": "aor" }
+      ],
+      "extraDistractors": ["έγραφες", "γράφουν"],
+      "explanationDe": "Aorist 2. Sg. = έγραψες, 3. Pl. = έγραψαν (beide mit kurzem Stamm und Vorsilbe έ-)."
+    }
+  ]
+}

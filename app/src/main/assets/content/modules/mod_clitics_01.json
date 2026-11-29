@@ -178,6 +178,55 @@
       ],
       "extraDistractors": ["του", "της"],
       "explanationDe": "1. Sg. Genitiv = μου (mir), 2. Sg. Akkusativ = σε (dich), 3. Sg. Neutrum Akkusativ = το (es)."
+    },
+    {
+      "id": "ex_clitic_006",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_clitic_order",
+      "difficulty": 2,
+      "promptDe": "Setze die verneinte Pronomen-Stellung korrekt ein.",
+      "sentenceTemplateEl": "Δεν ___ είπε τίποτα.",
+      "translationDe": "Er hat mir nichts gesagt.",
+      "options": ["με", "μου", "εγώ", "του"],
+      "correctOptionIndex": 1,
+      "hintDe": "„mir“ (Empfänger) = Genitiv 1. Singular.",
+      "explanationDe": "Nach δεν steht das Klitikum direkt vor dem Verb: Δεν μου είπε τίποτα."
+    },
+    {
+      "id": "ex_clitic_007",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_clitic_imperative",
+      "difficulty": 2,
+      "promptDe": "Bilde den positiven Imperativ mit Klitikum.",
+      "translationDe": "Sag es mir!",
+      "correctTokens": ["Πες", "μου", "το!"],
+      "distractorTokens": ["Μου", "με"],
+      "hintDe": "Positiver Imperativ → Pronomen stehen HINTER dem Verb (Genitiv vor Akkusativ).",
+      "explanationDe": "Πες (sag!) + μου (mir) + το (es) → Πες μου το!"
+    },
+    {
+      "id": "ex_clitic_008",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_clitic_order",
+      "difficulty": 1,
+      "promptDe": "Welches kurze Pronomen bedeutet «ihn» (Akkusativ Maskulinum)?",
+      "contextDe": "„Ich sehe ihn jeden Tag.“",
+      "sentenceEl": "___ βλέπω κάθε μέρα.",
+      "choices": [
+        {
+          "label": "Τον (Akkusativ Maskulinum)",
+          "sublabel": "direktes Objekt: 'ihn'",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Τον βλέπω = Ich sehe ihn."
+        },
+        {
+          "label": "Του (Genitiv Maskulinum)",
+          "sublabel": "indirektes Objekt: 'ihm'",
+          "isCorrect": false,
+          "feedbackDe": "Του bedeutet 'ihm' (z. B. Του μιλάω = ich spreche mit ihm)."
+        }
+      ],
+      "explanationDe": "βλέπω verlangt den Akkusativ (Wen sehe ich?): Τον βλέπω."
     }
   ]
 }

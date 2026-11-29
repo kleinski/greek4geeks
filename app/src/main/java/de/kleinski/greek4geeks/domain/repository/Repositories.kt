@@ -2,6 +2,8 @@ package de.kleinski.greek4geeks.domain.repository
 
 import de.kleinski.greek4geeks.domain.model.AppSettings
 import de.kleinski.greek4geeks.domain.model.ContentManifest
+import de.kleinski.greek4geeks.domain.model.ContentSyncResult
+import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.DarkModePreference
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
@@ -18,6 +20,9 @@ interface ContentRepository {
     suspend fun getAllTables(): List<GrammarTable>
     suspend fun getTable(tableId: String): GrammarTable?
     suspend fun getGlossary(): List<GlossaryEntry>
+    suspend fun isUsingCachedContent(): Boolean
+    suspend fun checkForContentUpdate(): ContentUpdateInfo?
+    suspend fun syncContent(force: Boolean = false): ContentSyncResult
 }
 
 interface SrsRepository {

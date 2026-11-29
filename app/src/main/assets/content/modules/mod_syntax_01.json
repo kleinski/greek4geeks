@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "mod_syntax_01",
+  "category": "SYNTAX",
+  "title": "Verneinung (δεν vs. μην) & Satzbau",
+  "summary": "Warum das Griechische zwei verschiedene Wörter für «nicht» kennt – und wie du mit που und αν sofort elegante Nebensätze baust.",
+  "concepts": [
+    {
+      "id": "concept_negation_den_min",
+      "title": "Verneinung: δεν vs. μην",
+      "shortRule": "δεν verneint Fakten, Aussagen und θα-Sätze; μην steht nach να und bei Verboten (Μη φύγεις!)."
+    },
+    {
+      "id": "concept_clauses_pou_an",
+      "title": "Relativsätze (που) & Bedingungen (αν)",
+      "shortRule": "που ersetzt unveränderlich der/die/das; αν (wenn/falls) steht für Bedingungen und verlangt oft den Einmal-Stamm."
+    }
+  ],
+  "theorySections": [
+    {
+      "id": "sec_negation_den_min",
+      "title": "1. Zwei Wörter für «nicht»: δεν vs. μην",
+      "conceptIds": ["concept_negation_den_min"],
+      "compact": {
+        "bodyMarkdown": "Im Deutschen reicht überall *nicht*. Im Griechischen unterscheidest du streng zwischen **Fakt** und **Wunsch/Verbot**:\n\n- **`δεν` (Fakten & Aussagen):** Steht in normalen Sätzen in Gegenwart, Vergangenheit und Futur (*θα*): **Δεν** καταλαβαίνω. / **Δεν** θα πάω.\n- **`μην` (nach `να` & Verbote):** Steht immer direkt nach **να** (*Θέλω να **μην** αργήσω*) und bei verneinten Aufforderungen (**Μην** ανησυχείς! = Mach dir keine Sorgen!).",
+        "keyTakeaways": [
+          "Aussage / Frage / θα → immer δεν (Δεν έχω χρόνο).",
+          "Nach να oder als Verbot ('Tu das nicht!') → immer μην (Μη μου το λες!)."
+        ],
+        "commonPitfalls": [
+          "Typischer Fehler: 'Θέλω να δεν πάω' – nach να steht ausnahmslos μην: 'Θέλω να μην πάω'."
+        ]
+      },
+      "deepDive": {
+        "title": "Linguistische Vertiefung: Indikativ vs. Konjunktiv-Negation",
+        "bodyMarkdown": "Die Trennung *δεν* (Indikativ-Negation) vs. *μην* (Modale/Konjunktiv-Negation) zieht sich durch die gesamte griechische Sprachgeschichte. Auch nach **αν** (wenn) steht fast immer *δεν* (*Αν δεν έρθεις…*), solange es eine reale Bedingung ist.",
+        "terminology": []
+      },
+      "tableRefs": ["tbl_negation_syntax"],
+      "audioChips": [
+        { "label": "Fakt: Δεν ξέρω", "speakEl": "Δεν ξέρω.", "caption": "Ich weiß es nicht." },
+        { "label": "Verbot: Μην ανησυχείς!", "speakEl": "Μην ανησυχείς!", "caption": "Mach dir keine Sorgen!" },
+        { "label": "Nach να: Πρέπει να μην αργήσω", "speakEl": "Πρέπει να μην αργήσω.", "caption": "Ich darf nicht zu spät kommen." }
+      ],
+      "examples": [
+        {
+          "el": "Δεν θέλω να μην έρθεις αύριο.",
+          "de": "Ich will nicht, dass du morgen nicht kommst.",
+          "highlight": "Δεν θέλω να μην",
+          "note": "Beide in einem Satz: δεν vor θέλω (Aussage), μην nach να!"
+        }
+      ]
+    },
+    {
+      "id": "sec_clauses_pou_an",
+      "title": "2. Elegante Nebensätze mit που und αν",
+      "conceptIds": ["concept_clauses_pou_an"],
+      "compact": {
+        "bodyMarkdown": "Mit zwei winzigen Wörtern verbindest du Sätze wie Muttersprachler:\n\n- **`που` (ohne Tonos!) = der / die / das:** Es wird **nie dekliniert**! Egal ob Maskulinum, Femininum, Neutrum oder Plural: *Το βιβλίο **που** διαβάζω* (Das Buch, das ich lese), *Οι φίλοι **που** ήρθαν* (Die Freunde, die kamen).\n- **`αν` = wenn / falls (Bedingung):** Für echte Bedingungen (*Αν έχεις χρόνο, πάμε για καφέ*). Für rein zeitliches *wenn/als* nutzt du **`όταν`** (*Όταν έρθεις, πάρε με τηλέφωνο*).",
+        "keyTakeaways": [
+          "που (ohne Tonos) = der/die/das; πού (mit Tonos) = wo?.",
+          "Bedingung ('falls') = αν; Zeitpunkt ('sobald/als') = όταν."
+        ],
+        "commonPitfalls": [
+          "Im Deutschen sagen wir für beides 'wenn'. Im Griechischen trennst du: 'Wenn es regnet' (Bedingung) = Αν βρέξει, 'Wenn ich nach Hause komme' (Zeit) = Όταν γυρίσω σπίτι."
+        ]
+      },
+      "deepDive": null,
+      "tableRefs": ["tbl_negation_syntax"],
+      "examples": [
+        {
+          "el": "Το βιβλίο που αγόρασα χθες είναι πολύ καλό.",
+          "de": "Das Buch, das ich gestern gekauft habe, ist sehr gut.",
+          "highlight": "που",
+          "note": "Unveränderliches Relativwort που."
+        },
+        {
+          "el": "Αν έχεις χρόνο, θα πάμε για καφέ.",
+          "de": "Wenn du Zeit hast, gehen wir Kaffee trinken.",
+          "highlight": "Αν",
+          "note": "Reale Bedingung mit αν."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex_syntax_001",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_negation_den_min",
+      "difficulty": 1,
+      "promptDe": "Wähle die richtige Verneinung nach να.",
+      "sentenceTemplateEl": "Πρέπει να ___ ξεχάσω το κλειδί.",
+      "translationDe": "Ich darf den Schlüssel nicht vergessen.",
+      "options": ["δεν", "μην", "όχι", "να"],
+      "correctOptionIndex": 1,
+      "hintDe": "Nach να steht immer die modale Verneinung.",
+      "explanationDe": "Nach να steht ausnahmslos μην (bzw. μη): Πρέπει να μην ξεχάσω."
+    },
+    {
+      "id": "ex_syntax_002",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_negation_den_min",
+      "difficulty": 1,
+      "promptDe": "Verneine diese normale Aussage in der Zukunft.",
+      "sentenceTemplateEl": "Αύριο ___ θα δουλέψω.",
+      "translationDe": "Morgen werde ich nicht arbeiten.",
+      "options": ["μην", "δεν", "όχι", "μη"],
+      "correctOptionIndex": 1,
+      "hintDe": "Vor θα steht immer die normale Aussage-Verneinung.",
+      "explanationDe": "Normale Aussagen und Futur (θα) werden mit δεν verneint: δεν θα δουλέψω."
+    },
+    {
+      "id": "ex_syntax_003",
+      "type": "CONTRAST_CHOICE",
+      "conceptId": "concept_clauses_pou_an",
+      "difficulty": 1,
+      "promptDe": "«αν» oder «όταν» – was passt hier?",
+      "contextDe": "Es geht um eine reine Bedingung: „Falls es morgen regnet, bleiben wir zu Hause.“",
+      "sentenceEl": "___ βρέξει αύριο, θα μείνουμε σπίτι.",
+      "choices": [
+        {
+          "label": "Αν (Bedingung: falls/wenn)",
+          "sublabel": "Es ist unsicher, ob es regnet",
+          "isCorrect": true,
+          "feedbackDe": "Genau! Für Bedingungen ('falls') nutzt das Griechische αν."
+        },
+        {
+          "label": "Όταν (Zeitpunkt: sobald/als)",
+          "sublabel": "Zeitliche Einordnung",
+          "isCorrect": false,
+          "feedbackDe": "όταν wird für Zeitpunkte genutzt, nicht für offene Bedingungen."
+        }
+      ],
+      "explanationDe": "Offene Bedingungen ('falls') stehen immer mit αν."
+    },
+    {
+      "id": "ex_syntax_004",
+      "type": "CLOZE_MC",
+      "conceptId": "concept_clauses_pou_an",
+      "difficulty": 1,
+      "promptDe": "Verbinde den Relativsatz korrekt.",
+      "sentenceTemplateEl": "Ο φίλος ___ μένει στην Αθήνα έρχεται αύριο.",
+      "translationDe": "Der Freund, der in Athen wohnt, kommt morgen.",
+      "options": ["πού", "που", "αν", "όταν"],
+      "correctOptionIndex": 1,
+      "hintDe": "Achte auf den Tonos: mit Tonos heißt es 'wo?'.",
+      "explanationDe": "που (ohne Tonos) ist das unveränderliche Relativwort für der/die/das."
+    },
+    {
+      "id": "ex_syntax_005",
+      "type": "SENTENCE_ORDER",
+      "conceptId": "concept_negation_den_min",
+      "difficulty": 2,
+      "promptDe": "Bilde die verneinte Aufforderung.",
+      "translationDe": "Mach dir keine Sorgen!",
+      "correctTokens": ["Μην", "ανησυχείς!"],
+      "distractorTokens": ["Δεν", "όχι"],
+      "explanationDe": "Verbote und beruhigende Aufforderungen nutzen immer μην: Μην ανησυχείς!"
+    },
+    {
+      "id": "ex_syntax_006",
+      "type": "TABLE_DRILL",
+      "conceptId": "concept_clauses_pou_an",
+      "difficulty": 1,
+      "promptDe": "Ordne die Satzbausteine in der Übersichtstabelle zu.",
+      "tableRef": "tbl_negation_syntax",
+      "blankCells": [
+        { "rowId": "min", "colId": "form" },
+        { "rowId": "pou", "colId": "form" },
+        { "rowId": "an", "colId": "form" }
+      ],
+      "extraDistractors": ["όχι", "πού"],
+      "explanationDe": "μην (nach να/Verbot), που (Relativsatz), αν (Bedingung)."
+    }
+  ]
+}
