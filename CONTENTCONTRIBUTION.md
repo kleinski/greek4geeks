@@ -6,6 +6,33 @@ Reine Inhalts-Erweiterungen benötigen **keinen Kotlin-Code** und werden nach ei
 
 ---
 
+## 0. Empfohlener Weg für lokale KI-Agenten (`scripts/add_content.py`)
+
+Statt Dateien manuell zu editieren oder `manifest.json` selbst anzupassen, sollten lokale KI-Agenten (Pi, Agy, Codex, Hermes) das Hilfsskript [scripts/add_content.py](scripts/add_content.py) nutzen. Es extrahiert JSON auch aus Markdown-Blöcken, vergibt fehlende eindeutige IDs, prüft alle Referenzen/Konzepte, aktualisiert `manifest.json` atomar und erhöht `contentVersion`.
+
+```bash
+# 1. Bestehende Module, Concept-IDs, Tabellen & Sets abfragen (maschinenlesbar mit --json)
+uv run scripts/add_content.py inspect --json
+
+# 2. Gültige JSON-Vorlage für den gewünschten Typ ausgeben
+uv run scripts/add_content.py template vocab
+uv run scripts/add_content.py template exercises --module mod_syntax_01
+
+# 3. Neuen Inhalt sicher importieren (--dry-run zum Vorab-Prüfen, --test für Gradle-Unit-Tests)
+cat draft.json | uv run scripts/add_content.py import vocab --stdin --json
+uv run scripts/add_content.py import exercises --module mod_syntax_01 --file draft.json --test
+
+# 4. Optional: Direkt über eine lokale KI-API generieren (Standard: oMLX auf Port 8000)
+uv run scripts/add_content.py generate vocab "Gesundheit & Apotheke" --provider omlx --count 25 --test
+# Auch kompatibel mit Ollama (:11434/v1) und LM Studio (:1234/v1):
+uv run scripts/add_content.py generate glossary "Imperativ & Partizip" --provider ollama
+```
+
+Unterstützte Inhaltstypen: `vocab`, `exercises`, `module`, `table`, `glossary`.
+Optionales `--push` veröffentlicht anschließend direkt über `scripts/push_content.sh` (nur nach ausdrücklicher Freigabe nutzen).
+
+---
+
 ## 1. Goldene Regeln (Unverhandelbare Invarianten)
 
 1. **`schemaVersion` unverändert lassen (`"0.1.0"`):**

@@ -85,6 +85,10 @@ adb install -r greek4geeks-0.1.5-android-release.apk
 # Debug-APK bauen
 ./scripts/build_android.sh
 
+# Neue Inhalte über das Content-Skript erfassen (für lokale KI-Agenten & oMLX/Ollama/LM Studio)
+uv run scripts/add_content.py inspect
+uv run scripts/add_content.py generate vocab "Gesundheit & Apotheke" --provider omlx
+
 # Reine Content-Updates prüfen & auf GitHub main pushen (OTA-Update für installierte Apps)
 ./scripts/push_content.sh "content: neue Lektionen"
 
