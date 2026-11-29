@@ -20,7 +20,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 
 ![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark.jpg)
 
-## Funktionsumfang (v0.1.3 · Content v0.1.3)
+## Funktionsumfang (v0.1.4 · Content v0.1.3)
 
 - **8 Grammatik-Module & 56 Übungen:**
   1. **Verb-Aspekt & Stammbildung** (Verlauf vs. Einmalig, Aorist-Stamm & `να`-Formen)
@@ -32,13 +32,13 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
   7. **Klitische Pronomen** (Reihenfolge Genitiv + Akkusativ vor dem Verb & nach dem Imperativ)
   8. **Verneinung (`δεν` vs. `μην`) & Satzbau** (`που`-Relativsätze, `αν`/`όταν`-Bedingungen)
 - **Zwei Erklär-Ebenen (Deutsch):** Alltagsnahe Faustregeln als Standard, linguistische Vertiefung optional per Toggle einblendbar.
-- **Hybrid-Lernpfad & Einführungs-Wizard:** Empfohlene Reihenfolge als Orientierung, aber keine gesperrten Kapitel; 4-stufiger Einstiegs-Wizard beim ersten Start (jederzeit in den Einstellungen wiederholbar).
+- **Hybrid-Lernpfad mit Kapitel-Substories & Einführungs-Wizard:** Empfohlene Reihenfolge ohne Sperren; Kapitel sind per `HorizontalPager` in kompakte Substories (Theorie-Abschnitte + Dialog) aufgeteilt – jederzeit per Swipe oder antippbaren Story-Balken navigierbar, mit „Zurück / Weiter“ am Seitenende. 4-stufiger Einstiegs-Wizard beim ersten Start.
 - **Vier aktive Übungsformate (komplett per Tap bedienbar):**
   - Lückentext mit Auswahl (`CLOZE_MC`)
   - Satzbau / Wort-Chips (`SENTENCE_ORDER`)
   - Interaktiver Tabellen-Drill direkt auf den Referenz-Tabellen mit fixierter Personen-/Kasus-Spalte (`TABLE_DRILL`)
   - Kontrast-Entscheidung (`CONTRAST_CHOICE`)
-- **Spaced Repetition (FSRS):** Lokaler FSRS-Scheduler in Room (SQLite) für Konzepte **und** Einzelaufgaben, mit automatischer Bewertung und optionalem „War unsicher“-Button.
+- **Spaced Repetition (FSRS) & visuelles Lernprofil:** Lokaler FSRS-Scheduler in Room (SQLite) für Konzepte **und** Einzelaufgaben, mit automatischer Bewertung und optionalem „War unsicher“-Button. Ein eigenes **Statistik- & Lernprofil** (über das Balken-Icon oben) visualisiert Stärken & Schwächen über ein 5-Achsen-Radar-Diagramm, listet die Top-3-Schwachstellen mit direktem „Üben“-Button und zeigt die letzten 14 Tage.
 - **Nachschlage-Bereich, Alphabet & Glossar:**
   - **9 Referenz-Tabellen** inkl. kompletter **Griechisch-Alphabet- & Aussprache-Tabelle** (alle 24 Buchstaben + 8 wichtige Buchstabenpaare, einzeln und im Wort anklickbar).
   - Zuschaltbare deutsche Formen direkt in den Tabellen (**„Deutsch einblenden“**) sowie komplettes **„DE-Übersicht“**-Overlay.
@@ -53,7 +53,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 Fertige Android-APKs (Android 8.0+ / API 26+) gibt es direkt unter **[GitHub Releases](https://github.com/kleinski/greek4geeks/releases/latest)**:
 
 ```bash
-adb install -r greek4geeks-0.1.3-android-release.apk
+adb install -r greek4geeks-0.1.4-android-release.apk
 ```
 *(Optional steht im Release auch eine parallel installierbare `*-android-debug.apk` bereit.)*
 

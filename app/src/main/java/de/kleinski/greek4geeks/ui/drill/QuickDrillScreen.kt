@@ -174,7 +174,11 @@ fun QuickDrillScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Beenden")
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = "Beenden",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
                 }
                 LinearProgressIndicator(
                     progress = { (currentIndex.toFloat() / cards.size.coerceAtLeast(1)).coerceIn(0f, 1f) },

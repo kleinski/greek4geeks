@@ -1,4 +1,4 @@
-# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.3)
+# greek4geeks – Basis-Design-System & Screen-Konzept (v0.1.4)
 
 Dieses Dokument definiert das visuelle Fundament für `greek4geeks` (Jetpack Compose + Material 3). Es dient als Ausgangspunkt für das Basis-Design, das anschließend Screen für Screen verfeinert wird.
 
@@ -101,7 +101,7 @@ Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Ein
   - **Beispiel-Karten:** Griechischer Satz (mit farbigem Highlight), **TTS-Play-Button** und **Mikrofon-Button** (Nachsprechen) rechts, wörtliche Glosse, deutsche Übersetzung.
   - **Mini-Dialoge (`DialogueCard`):** 2-Stimmen-Sprechblasen (Sprecher A links in Ägäis-Tönung, Sprecher B rechts in warmem Surface), Button **„Dialog abspielen“**, **„Deutsch“**-Toggle sowie Play- & Mic-Button pro Zeile.
   - **Eingebettete Tabellen:** Mit fixierter linker Spalte, Endungs-Highlighting, **„Deutsch einblenden“**-Toggle und **„DE-Übersicht“**-Overlay.
-  - Fester unterer CTA: **„Modul trainieren“**.
+  - **Substory-Navigation:** Antippbare Story-Balken oben (`Abschnitt 1/N`), horizontaler Swipe jederzeit aktiv, und **„Zurück“ / „Weiter“** (auf der letzten Seite **„Trainieren“**) am Ende jeder Seite für maximalen Leseraum.
 
 ### 5.3 Screen 3: Übungs-Runner (Fokus-Modus)
 - **Kopfzeile:** Schließen-Icon (`X`), schlanke Fortschrittsleiste, optionales Glühbirnen-Icon für **Hinweis** (mit dezenter Info, falls verfügbar).
@@ -122,6 +122,7 @@ Die Top-Level-Navigation bleibt bewusst schlank mit **3 Hauptbereichen** + **Ein
 - **Begriffs-Glossar:** Zusätzlich jederzeit aus jedem Screen über das **`?`-Icon** in der TopAppBar erreichbar.
 - **Tabellen-Detailansicht:** Fixierte linke Zeilen-Spalte, farbig hervorgehobene Endungen, **„Deutsch einblenden“**-Toggle + **„DE-Übersicht“**-Overlay, Tap auf jede Zelle = Vorlesen (TTS) + Fußnoten-Hinweis, Button **„Tabelle jetzt drillen“** (bei Grammatik-Tabellen).
 
-### 5.5 Einstellungen & Einführungs-Wizard
-- **Einstellungen:** Theme (`Ägäis` / `Material You`), Helligkeit (`System` / `Hell` / `Dunkel`), Standard-Ebene (`Kompakt` / `Vertiefung`), Audio (TTS-Geschwindigkeit, Test-Button, Feedback-Töne), **Lerninhalte (GitHub-Update)** mit aktuellem Stand (*App-Paket* vs. *Online-Update*) & **„Nach neuen Inhalten suchen“**, **„Einführung erneut anzeigen“**, Versions-Info (`0.1.3`).
+### 5.5 Statistik, Einstellungen & Einführungs-Wizard
+- **Lernprofil & Statistik (`StatsScreen`):** Erreichbar über das Balken-Icon in der TopAppBar sowie über *„Statistik →“* auf *Start*. Zeigt 3 Kennzahlen (*Antworten*, *Trefferquote*, *Konzepte*), ein 5-Achsen-Radar-Diagramm (Compose Canvas), *Fokus-Bereiche (Top-3-Schwachstellen)* mit direktem **„Üben“**-Button, *Deine Stärken* sowie eine 14-Tage-Balkengrafik (*Sicher / Unsicher / Fehler*).
+- **Einstellungen:** Theme (`Ägäis` / `Material You`), Helligkeit (`System` / `Hell` / `Dunkel`), Standard-Ebene (`Kompakt` / `Vertiefung`), Audio (TTS-Geschwindigkeit, Test-Button, Feedback-Töne), **Lerninhalte (GitHub-Update)** mit aktuellem Stand (*App-Paket* vs. *Online-Update*) & **„Nach neuen Inhalten suchen“**, **„Einführung erneut anzeigen“**, Versions-Info (`0.1.4`).
 - **Einführungs-Wizard (`OnboardingWizardDialog`):** 4-stufiger Einstiegs-Dialog beim Erststart mit Fortschrittspunkten, *Überspringen*, *Zurück* und *Weiter / Los geht’s*.

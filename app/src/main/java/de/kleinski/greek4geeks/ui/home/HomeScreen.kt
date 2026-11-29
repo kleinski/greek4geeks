@@ -31,6 +31,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +57,7 @@ fun HomeScreen(
     onSyncContent: () -> Unit,
     onStartDueReview: () -> Unit,
     onStartQuickDrill: (QuickDrillFocus) -> Unit,
+    onOpenStats: () -> Unit,
     onOpenModule: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -269,21 +271,32 @@ fun HomeScreen(
                     modifier = Modifier.padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Text(
-                        text = "Grammatik-Schwerpunkte",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Grammatik-Schwerpunkte",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        TextButton(onClick = onOpenStats) {
+                            Text("Statistik →")
+                        }
+                    }
 
                     val coreCategories = listOf(
                         GrammarCategory.ASPECT,
                         GrammarCategory.PASSIVE,
                         GrammarCategory.CASES,
-                        GrammarCategory.CLITICS
+                        GrammarCategory.CLITICS,
+                        GrammarCategory.SYNTAX
                     )
                     coreCategories.forEach { category ->
-                        val mod = modules.firstOrNull { it.category == category }
-                        val conceptIds = mod?.concepts?.map { it.id }?.toSet().orEmpty()
+                        val catModules = modules.filter { it.category == category }
+                        val mod = catModules.firstOrNull()
+                        val conceptIds = catModules.flatMap { it.concepts }.map { it.id }.toSet()
                         val cards = allCards.filter {
                             it.itemType == SrsItemType.CONCEPT && it.itemId in conceptIds
                         }

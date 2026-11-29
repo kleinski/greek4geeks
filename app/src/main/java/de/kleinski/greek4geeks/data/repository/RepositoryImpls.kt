@@ -14,6 +14,7 @@ import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsRating
 import de.kleinski.greek4geeks.domain.repository.ContentRepository
@@ -99,6 +100,9 @@ class SrsRepositoryImpl(
 
     override fun observeDueCards(nowMillis: Long): Flow<List<SrsCard>> =
         srsDao.observeDue(nowMillis).map { list -> list.map { it.toDomain() } }
+
+    override fun observeAllLogs(): Flow<List<ReviewLog>> =
+        srsDao.observeAllLogs().map { list -> list.map { it.toDomain() } }
 
     override suspend fun getCard(cardKey: String): SrsCard? =
         srsDao.getByKey(cardKey)?.toDomain()

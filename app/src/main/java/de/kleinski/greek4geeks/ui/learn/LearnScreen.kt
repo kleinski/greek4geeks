@@ -19,9 +19,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ExpandLess
@@ -34,6 +37,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,14 +45,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.MiniDialogue
 import de.kleinski.greek4geeks.domain.model.TheorySection
 import de.kleinski.greek4geeks.ui.components.AudioChipsCard
 import de.kleinski.greek4geeks.ui.components.DialogueCard
@@ -56,6 +63,7 @@ import de.kleinski.greek4geeks.ui.components.ExampleSentenceCard
 import de.kleinski.greek4geeks.ui.components.FormattedMarkdownText
 import de.kleinski.greek4geeks.ui.components.GrammarTableCard
 import de.kleinski.greek4geeks.ui.theme.LocalExtendedColors
+import kotlinx.coroutines.launch
 
 @Composable
 fun LearnScreen(
@@ -231,6 +239,23 @@ private fun ModuleListPane(
     }
 }
 
+private sealed interface ModuleStoryPage {
+    val label: String
+
+    data class Theory(
+        val section: TheorySection,
+        val isFirstPage: Boolean
+    ) : ModuleStoryPage {
+        override val label: String get() = section.title
+    }
+
+    data class Dialogue(
+        val dialogue: MiniDialogue
+    ) : ModuleStoryPage {
+        override val label: String get() = dialogue.title
+    }
+}
+
 @Composable
 private fun ModuleTheoryPane(
     module: GrammarModule,
@@ -246,18 +271,39 @@ private fun ModuleTheoryPane(
     onPracticeSpeak: (String, String?) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scope = rememberCoroutineScope()
     var showDeepDive by remember(module.id, deepDiveDefault) { mutableStateOf(deepDiveDefault) }
 
+    val pages = remember(module.id, module.theorySections, module.dialogues) {
+        buildList {
+            module.theorySections.forEachIndexed { idx, sec ->
+                add(ModuleStoryPage.Theory(section = sec, isFirstPage = idx == 0))
+            }
+            module.dialogues.forEach { dlg ->
+                add(ModuleStoryPage.Dialogue(dialogue = dlg))
+            }
+        }
+    }
+
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { pages.size.coerceAtLeast(1) })
+
     LaunchedEffect(module.id) {
-        onMarkTheoryRead()
+        pagerState.scrollToPage(0)
+    }
+
+    // Mark module as read once the user reaches the final substory page
+    LaunchedEffect(module.id, pagerState.currentPage, pages.size) {
+        if (pages.isNotEmpty() && pagerState.currentPage >= pages.lastIndex) {
+            onMarkTheoryRead()
+        }
     }
 
     Column(modifier = modifier) {
-        // Header Bar with Deep-Dive Toggle
+        // Header Bar with Quick-Train Icon & Deep-Dive Toggle
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (showBackButton) {
@@ -269,8 +315,17 @@ private fun ModuleTheoryPane(
                 text = module.title,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(horizontal = 4.dp)
             )
+            IconButton(onClick = onStartPractice) {
+                Icon(
+                    imageVector = Icons.Rounded.FitnessCenter,
+                    contentDescription = "Direkt trainieren",
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
             FilterChip(
                 selected = showDeepDive,
                 onClick = { showDeepDive = !showDeepDive },
@@ -284,64 +339,152 @@ private fun ModuleTheoryPane(
                 }
             )
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            item {
+        // Tappable Story Progress Segments
+        if (pages.isNotEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    pages.indices.forEach { idx ->
+                        val active = idx <= pagerState.currentPage
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(999.dp))
+                                .clickable {
+                                    scope.launch { pagerState.animateScrollToPage(idx) }
+                                }
+                                .padding(vertical = 6.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(
+                                        if (active) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.surfaceContainerHigh
+                                    )
+                            )
+                        }
+                    }
+                }
+                val currentLabel = pages.getOrNull(pagerState.currentPage)?.label.orEmpty()
                 Text(
-                    text = module.summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "Abschnitt ${pagerState.currentPage + 1}/${pages.size} · $currentLabel",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-            }
-
-            module.theorySections.forEach { section ->
-                item(key = section.id) {
-                    TheorySectionBlock(
-                        section = section,
-                        showDeepDive = showDeepDive,
-                        tablesById = tablesById,
-                        onSpeak = onSpeak,
-                        onPracticeSpeak = onPracticeSpeak
-                    )
-                }
-            }
-
-            module.dialogues.forEach { dialogue ->
-                item(key = dialogue.id) {
-                    DialogueCard(
-                        dialogue = dialogue,
-                        onPlayDialogue = onPlayDialogue,
-                        onSpeakLine = onSpeakSpeaker,
-                        onPracticeSpeak = onPracticeSpeak
-                    )
-                }
-            }
-
-            item {
-                Spacer(Modifier.height(8.dp))
             }
         }
 
-        // Bottom Sticky CTA
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            tonalElevation = 2.dp
-        ) {
-            Button(
-                onClick = onStartPractice,
-                shape = RoundedCornerShape(999.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        // Substory HorizontalPager (Swipe always active; Zurück/Weiter at end of each page)
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.weight(1f).fillMaxWidth()
+        ) { pageIndex ->
+            val page = pages.getOrNull(pageIndex)
+            val isFirstPage = pageIndex == 0
+            val isLastPage = pages.isEmpty() || pageIndex >= pages.lastIndex
+
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Icon(Icons.Rounded.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Modul trainieren (${module.exercises.size} Aufgaben)")
+                when (page) {
+                    is ModuleStoryPage.Theory -> {
+                        if (page.isFirstPage) {
+                            item(key = "summary_${module.id}") {
+                                Text(
+                                    text = module.summary,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        item(key = page.section.id) {
+                            TheorySectionBlock(
+                                section = page.section,
+                                showDeepDive = showDeepDive,
+                                tablesById = tablesById,
+                                onSpeak = onSpeak,
+                                onPracticeSpeak = onPracticeSpeak
+                            )
+                        }
+                    }
+
+                    is ModuleStoryPage.Dialogue -> {
+                        item(key = page.dialogue.id) {
+                            DialogueCard(
+                                dialogue = page.dialogue,
+                                onPlayDialogue = onPlayDialogue,
+                                onSpeakLine = onSpeakSpeaker,
+                                onPracticeSpeak = onPracticeSpeak
+                            )
+                        }
+                    }
+
+                    null -> Unit
+                }
+
+                // Navigation buttons appear naturally at the end of the page
+                item(key = "nav_footer_$pageIndex") {
+                    Spacer(Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                if (!isFirstPage) {
+                                    scope.launch { pagerState.animateScrollToPage(pageIndex - 1) }
+                                }
+                            },
+                            enabled = !isFirstPage,
+                            shape = RoundedCornerShape(999.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Zurück", maxLines = 1, softWrap = false)
+                        }
+
+                        Button(
+                            onClick = {
+                                if (isLastPage) {
+                                    onStartPractice()
+                                } else {
+                                    scope.launch { pagerState.animateScrollToPage(pageIndex + 1) }
+                                }
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            modifier = Modifier.weight(1.4f)
+                        ) {
+                            if (isLastPage) {
+                                Icon(Icons.Rounded.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Trainieren (${module.exercises.size})", maxLines = 1, softWrap = false)
+                            } else {
+                                Text("Weiter", maxLines = 1, softWrap = false)
+                                Spacer(Modifier.width(6.dp))
+                                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                }
             }
         }
     }

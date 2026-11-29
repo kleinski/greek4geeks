@@ -46,6 +46,16 @@ data class SrsScheduleOutcome(
     val intervalDays: Double
 )
 
+data class ReviewLog(
+    val id: Long,
+    val cardKey: String,
+    val rating: SrsRating,
+    val wasAutoRated: Boolean,
+    val markedUnsure: Boolean,
+    val responseTimeMs: Long,
+    val reviewedAt: Long
+)
+
 enum class ThemeSource {
     AEGEAN,
     DYNAMIC

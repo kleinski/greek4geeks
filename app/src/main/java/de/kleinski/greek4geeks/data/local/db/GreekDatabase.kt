@@ -10,8 +10,10 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsItemType
+import de.kleinski.greek4geeks.domain.model.SrsRating
 import de.kleinski.greek4geeks.domain.model.SrsState
 import kotlinx.coroutines.flow.Flow
 
@@ -69,6 +71,9 @@ interface SrsDao {
 
     @Insert
     suspend fun insertLog(log: ReviewLogEntity)
+
+    @Query("SELECT * FROM review_logs ORDER BY reviewedAt DESC")
+    fun observeAllLogs(): Flow<List<ReviewLogEntity>>
 }
 
 @Dao
@@ -132,4 +137,14 @@ fun SrsCard.toEntity() = SrsCardEntity(
     lapses = lapses,
     lastReviewAt = lastReviewAt,
     dueAt = dueAt
+)
+
+fun ReviewLogEntity.toDomain() = ReviewLog(
+    id = id,
+    cardKey = cardKey,
+    rating = runCatching { SrsRating.valueOf(rating) }.getOrDefault(SrsRating.GOOD),
+    wasAutoRated = wasAutoRated,
+    markedUnsure = markedUnsure,
+    responseTimeMs = responseTimeMs,
+    reviewedAt = reviewedAt
 )

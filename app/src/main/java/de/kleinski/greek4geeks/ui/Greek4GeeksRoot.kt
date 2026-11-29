@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
@@ -41,6 +42,7 @@ import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.usecase.LearningStatsCalculator
 import de.kleinski.greek4geeks.domain.usecase.PracticeItem
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillCard
 import de.kleinski.greek4geeks.domain.usecase.QuickDrillFocus
@@ -54,6 +56,7 @@ import de.kleinski.greek4geeks.ui.practice.PracticeScreen
 import de.kleinski.greek4geeks.ui.reference.GlossaryDialog
 import de.kleinski.greek4geeks.ui.reference.ReferenceScreen
 import de.kleinski.greek4geeks.ui.settings.SettingsDialog
+import de.kleinski.greek4geeks.ui.stats.StatsScreen
 import kotlinx.coroutines.launch
 
 enum class TopTab(val label: String, val icon: ImageVector) {
@@ -71,6 +74,7 @@ fun Greek4GeeksRoot(
     val scope = rememberCoroutineScope()
     val settings by container.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val allCards by container.srsRepository.observeAllCards().collectAsStateWithLifecycle(initialValue = emptyList())
+    val allLogs by container.srsRepository.observeAllLogs().collectAsStateWithLifecycle(initialValue = emptyList())
     val readModuleIds by container.progressRepository.observeReadModuleIds().collectAsStateWithLifecycle(initialValue = emptySet())
     val ttsAvailability by container.speechPlayer.availability.collectAsStateWithLifecycle()
 
@@ -87,6 +91,7 @@ fun Greek4GeeksRoot(
     var activeQuickDrill by remember { mutableStateOf<Pair<QuickDrillFocus, List<QuickDrillCard>>?>(null) }
     var speakPracticeRequest by remember { mutableStateOf<SpeakPracticeRequest?>(null) }
     var showSettings by remember { mutableStateOf(false) }
+    var showStatsScreen by remember { mutableStateOf(false) }
     var showGlossaryDialog by remember { mutableStateOf(false) }
     var forceShowOnboarding by remember { mutableStateOf(false) }
     var isUsingCachedContent by remember { mutableStateOf(false) }
@@ -226,6 +231,30 @@ fun Greek4GeeksRoot(
         return
     }
 
+    // Fullscreen Stats / Learning Profile
+    if (showStatsScreen && manifest != null) {
+        val statsCalculator = remember(container.srsScheduler) { LearningStatsCalculator(container.srsScheduler) }
+        val statsSnapshot = remember(modules, allCards, allLogs) {
+            statsCalculator.compute(
+                modules = modules,
+                cards = allCards,
+                logs = allLogs,
+                nowMillis = System.currentTimeMillis()
+            )
+        }
+        StatsScreen(
+            stats = statsSnapshot,
+            onTrainModule = { modId ->
+                showStatsScreen = false
+                scope.launch {
+                    activePracticeItems = container.buildPracticeSessionUseCase.buildModuleSession(modId)
+                }
+            },
+            onClose = { showStatsScreen = false }
+        )
+        return
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -239,6 +268,9 @@ fun Greek4GeeksRoot(
                     )
                 },
                 actions = {
+                    IconButton(onClick = { showStatsScreen = true }) {
+                        Icon(Icons.Rounded.BarChart, contentDescription = "Lernprofil & Statistik")
+                    }
                     IconButton(onClick = { showGlossaryDialog = true }) {
                         Icon(Icons.AutoMirrored.Rounded.HelpOutline, contentDescription = "Glossar")
                     }
@@ -318,6 +350,7 @@ fun Greek4GeeksRoot(
                                     )
                                     activeQuickDrill = focus to cards
                                 },
+                                onOpenStats = { showStatsScreen = true },
                                 onOpenModule = { modId ->
                                     selectedModuleId = modId
                                     currentTab = TopTab.LEARN

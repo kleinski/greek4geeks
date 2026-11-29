@@ -8,6 +8,7 @@ import de.kleinski.greek4geeks.domain.model.DarkModePreference
 import de.kleinski.greek4geeks.domain.model.GlossaryEntry
 import de.kleinski.greek4geeks.domain.model.GrammarModule
 import de.kleinski.greek4geeks.domain.model.GrammarTable
+import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsRating
 import de.kleinski.greek4geeks.domain.model.ThemeSource
@@ -28,6 +29,7 @@ interface ContentRepository {
 interface SrsRepository {
     fun observeAllCards(): Flow<List<SrsCard>>
     fun observeDueCards(nowMillis: Long): Flow<List<SrsCard>>
+    fun observeAllLogs(): Flow<List<ReviewLog>>
     suspend fun getCard(cardKey: String): SrsCard?
     suspend fun getDueCards(nowMillis: Long): List<SrsCard>
     suspend fun upsertCard(card: SrsCard)

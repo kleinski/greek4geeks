@@ -3,6 +3,20 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.4] - 2026-11-29 — Kapitel-Substories & visuelles Lernprofil (Statistik)
+
+### Neu: Visuelles Lernprofil & Stärken-Schwächen-Statistik
+- **5-Achsen-Radar-Diagramm (Compose Canvas):** Zeigt auf einen Blick dein aktuelles Profil über *Aspekt*, *Passiv*, *Fälle*, *Pronomen* und *Satzbau* (kombiniert aus Trefferquote und FSRS-Abrufwahrscheinlichkeit).
+- **Top-3-Schwachstellen & Top-3-Stärken:** Konkrete Grammatik-Konzepte mit Fehlern / „War unsicher“-Anteil – inklusive direktem **„Üben“**-Button zum sofortigen Training der jeweiligen Schwachstelle.
+- **14-Tage-Rückblick & Kennzahlen:** Ruhige gestapelte Balkengrafik (*Sicher / Unsicher / Fehler*) + Antworten, Trefferquote und geübte Konzepte. Erreichbar über das neue **Statistik-Icon** in der TopAppBar sowie direkt aus der Schwerpunkt-Karte auf *Start*.
+
+### Verbesserter Lesefluss & UI-Fixes
+- **Substories statt langem Scrollen:** Jedes Grammatik-Kapitel wird automatisch in kompakte Seiten aufgeteilt (pro Theorie-Abschnitt eine Seite + Mini-Dialog als eigene Abschluss-Seite).
+- **Swipe & Navigation am Seitenende:** Blättern per horizontalem Swipe (`HorizontalPager`) jederzeit möglich, antippbare Story-Balken oben (`Abschnitt 1/N`) sowie **„Zurück“ / „Weiter“** (auf der letzten Seite **„Trainieren“**) sauber am Ende jeder Seite.
+- **Satzbau-Box & Dark-Mode-Kontrast:** Die Antwort-Box bei `SENTENCE_ORDER` wächst jetzt dynamisch mit (`heightIn(min = 96.dp)`), sodass mehrzeilige Sätze nicht mehr abgeschnitten werden; das `X`-Icon im Fokus-Modus hat im Dark Mode klaren Kontrast.
+
+---
+
 ## [0.1.3] - 2026-11-29 — Schnell-Drill, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen
 
 ### Neu: Aktive Repetition & Sprech-Training

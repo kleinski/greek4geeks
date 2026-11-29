@@ -1,6 +1,6 @@
-# greek4geeks – Spezifikation (v0.1.3)
+# greek4geeks – Spezifikation (v0.1.4)
 
-> **Aktueller Stand:** App **`0.1.3`** · Content **`0.1.3`** · JSON-Schema **`0.1.0`**
+> **Aktueller Stand:** App **`0.1.4`** · Content **`0.1.3`** · JSON-Schema **`0.1.0`**
 
 ## 1. Ziel & Leitbild
 
@@ -24,11 +24,10 @@ Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipie
   1. **Kompakt (Standard):** Pragmatische Faustregeln, Merksätze, aufklappbare Stolperfallen, anklickbare Hör-Chips und kurze Beispielsätze.
   2. **Vertiefung (optional einblendbar):** Linguistische Systematik (Verbklassen A / B1 / B2, Dreisilben-Betonungsgesetz, Terminologie, morphologische Hintergründe). Umschaltbar pro Modul oder als globale Voreinstellung.
 
-### 2.2 Lernfluss (Hybrid) & Onboarding
+### 2.2 Lernfluss (Hybrid, Substories) & Onboarding
 - **4-stufiger Einführungs-Wizard** beim ersten App-Start (Zustand in DataStore gespeichert, jederzeit über die Einstellungen erneut aufrufbar).
-- **Empfohlener Lernpfad** als strukturierte Orientierung (Kapitel 01–08 → Theorie → Training).
-- **Keine harten Sperren:** Alle Module, Tabellen und Übungen sind ab dem ersten Start frei zugänglich.
-- Direkter Einstieg aus jedem Modul in das zugehörige Training („Modul trainieren“) sowie aus jeder Grammatik-Tabelle in passende Tabellen-Drills.
+- **Empfohlener Lernpfad** als strukturierte Orientierung (Kapitel 01–08 → Theorie → Training), ohne harte Sperren.
+- **Kapitel-Substories (`HorizontalPager`):** Jedes Modul wird automatisch in kompakte Seiten (je 1 Theorie-Abschnitt + ggf. 1 Mini-Dialog) unterteilt. Swipen nach links/rechts ist jederzeit möglich; oben zeigen antippbare Story-Balken (`Abschnitt 1/N`) den Fortschritt, am Seitenende stehen **„Zurück“ / „Weiter“** (auf der letzten Seite **„Trainieren“**). Der „Gelesen“-Haken wird erst auf der letzten Seite gesetzt; oben rechts gibt es ein Schnellstart-Trainieren-Icon.
 
 ### 2.3 Grammatik-Module (Stand Content `0.1.3` – 8 Module, 56 Übungen, 5 Dialoge)
 
@@ -109,7 +108,7 @@ app/src/main/java/de/kleinski/greek4geeks/
 │   ├── model/                 # GrammarModels, SrsModels, ContentSyncModels
 │   ├── repository/            # ContentRepository, SrsRepository, ProgressRepository, SettingsRepository
 │   ├── srs/                   # SrsScheduler + FsrsScheduler (FSRS v4.5)
-│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase, QuickDrillGenerator, SpeechMatchEvaluator
+│   └── usecase/               # BuildPracticeSessionUseCase, RecordExerciseOutcomeUseCase, QuickDrillGenerator, SpeechMatchEvaluator, LearningStatsCalculator
 ├── data/
 │   ├── dto/                   # kotlinx.serialization DTOs & Domain-Mapper
 │   ├── local/
@@ -130,7 +129,8 @@ app/src/main/java/de/kleinski/greek4geeks/
     ├── practice/              # Fokus-Übungs-Runner (4 Formate, Feedback-Banner + Mic, Session-Auswertung)
     ├── reference/             # Nachschlage-Tab (Tabellen, Alphabet, Glossar-Tab & Glossar-Dialog)
     ├── onboarding/            # 4-stufiger Einführungs-Wizard
-    └── settings/              # Einstellungen (Theme, Helligkeit, Vertiefung, Audio, GitHub-Sync)
+    ├── settings/              # Einstellungen (Theme, Helligkeit, Vertiefung, Audio, GitHub-Sync)
+    └── stats/                 # Visuelles Lernprofil (5-Achsen-Radar, Top-3-Schwachstellen/Stärken, 14-Tage-Chart)
 ```
 
 ### 5.3 Room-Datenmodell (Schema v1)
@@ -175,11 +175,12 @@ Die formalen JSON-Schemas (Draft 2020-12) liegen im Projekt unter:
 
 ## 6. Release-Stand & Roadmap
 
-### Umgesetzt (`0.1.0` – `0.1.3`)
+### Umgesetzt (`0.1.0` – `0.1.4`)
 - Adaptives Material-3-UI (Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
-- Hybrid-Lernpfad (8 Module, 56 Übungen, 5 Mini-Dialoge mit 2 Stimmen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
+- Hybrid-Lernpfad mit **Kapitel-Substories** (`HorizontalPager`, antippbare Story-Balken, „Zurück/Weiter“ am Seitenende, 8 Module, 56 Übungen, 5 Mini-Dialoge mit 2 Stimmen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
 - Nachschlage-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
 - Alle 4 Tap-Übungsformate + **dynamischer Schnell-Drill** (10 Karten, 6 Fokus-Modi inkl. FSRS-Schwachstellen & Auto-Vorlesen) + FSRS in Room (Konzept- & Item-basiert, automatisch + „War unsicher“).
+- **Visuelles Lernprofil & Statistik (`StatsScreen`):** 5-Achsen-Radar-Diagramm (Compose Canvas), Top-3-Schwachstellen mit direktem „Üben“-Button, Top-3-Stärken sowie 14-Tage-Rückblick aus `review_logs` & FSRS.
 - Android TTS (`el-GR`) mit 2-Stimmen-Dialogen & Tempo-Auswahl + optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR` mit Wort-für-Wort-Trefferanzeige) + optionale Feedback-Töne.
 - GitHub Over-the-Air Content-Sync (atomarer Cache, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
 - Automatisierte Release- & Content-Push-Pipeline (optimierte R8-Release-APK ~1,6 MB + optionale Debug-APK).

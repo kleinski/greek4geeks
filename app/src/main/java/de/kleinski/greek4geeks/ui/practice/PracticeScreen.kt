@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -202,7 +203,11 @@ fun PracticeScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Übung beenden")
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = "Übung beenden",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
                 }
                 LinearProgressIndicator(
                     progress = { (currentIndex.toFloat() / queue.size.coerceAtLeast(1)).coerceIn(0f, 1f) },
@@ -604,17 +609,23 @@ private fun SentenceOrderBody(
         color = MaterialTheme.colorScheme.onSurface
     )
 
-    // Target answer slot area
+    // Target answer slot area (grows dynamically when chips wrap to multiple lines)
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
         modifier = Modifier
             .fillMaxWidth()
-            .height(92.dp)
+            .heightIn(min = 96.dp)
     ) {
         if (orderedTokens.isEmpty()) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 96.dp)
+                    .padding(12.dp)
+            ) {
                 Text(
                     text = "Tippe unten auf die Wörter, um den Satz zu bauen",
                     style = MaterialTheme.typography.bodySmall,
