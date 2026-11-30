@@ -13,17 +13,17 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 ### Smartphone (Ägäis Light Mode)
 *Start-Dashboard (FSRS & Schnell-Drill), Vokabeltrainer (11 Themen-Sets / 550 Vokabeln) sowie Fokus-Übung mit Regel-Feedback, TTS & Mikrofon*
 
-![greek4geeks Smartphone – Ägäis Light Mode](docs/screenshots/smartphone_light.jpg)
+![greek4geeks Smartphone – Ägäis Light Mode](docs/screenshots/smartphone_light_v016.jpg)
 
 ### Smartphone – Praxis, Karteikarten & Lernprofil
-*10 Spezial-Trainer im Praxis-Tab, Anki-Karteikarten mit FSRS-Bewertung sowie 5-Achsen-Lernprofil & 14-Tage-Statistik*
+*Alle 10 Spezial-Trainer im Praxis-Tab, Anki-Karteikarten mit FSRS-Bewertung sowie 5-Achsen-Lernprofil & 14-Tage-Statistik*
 
-![greek4geeks Smartphone – Praxis, Karteikarten & Statistik](docs/screenshots/smartphone_praxis_stats.jpg)
+![greek4geeks Smartphone – Praxis, Karteikarten & Statistik](docs/screenshots/smartphone_praxis_stats_v016.jpg)
 
 ### Tablet (Ägäis Dark Mode)
 *Adaptives Two-Pane-Nachschlagewerk mit 5-Tab-NavigationRail & Endungs-Highlighting sowie zentrierter Satzbau-Fokusmodus*
 
-![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark.jpg)
+![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark_v016.jpg)
 
 ## Funktionsumfang (v0.1.6 · Content v0.1.16)
 
