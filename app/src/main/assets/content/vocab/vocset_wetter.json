@@ -253,6 +253,256 @@
       "extraForm": "Gen.: του ουρανού",
       "exampleEl": "Ο ουρανός είναι καθαρός.",
       "exampleDe": "Der Himmel ist klar."
+    },
+    {
+      "id": "voc_wetter_026",
+      "el": "κλίμα",
+      "article": "το",
+      "de": "Klima",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κλίματος",
+      "exampleEl": "Η Ελλάδα έχει μεσογειακό κλίμα.",
+      "exampleDe": "Griechenland hat ein mediterranes Klima."
+    },
+    {
+      "id": "voc_wetter_027",
+      "el": "εποχή",
+      "article": "η",
+      "de": "Jahreszeit",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της εποχής · Pl.: οι εποχές",
+      "exampleEl": "Η αγαπημένη μου εποχή είναι η άνοιξη.",
+      "exampleDe": "Meine Lieblingsjahreszeit ist der Frühling."
+    },
+    {
+      "id": "voc_wetter_028",
+      "el": "αέρας",
+      "article": "ο",
+      "de": "Wind / Luft",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αέρα",
+      "exampleEl": "Σήμερα έχει πολύ δυνατό αέρα στο νησί.",
+      "exampleDe": "Heute weht auf der Insel ein sehr starker Wind."
+    },
+    {
+      "id": "voc_wetter_029",
+      "el": "αεράκι",
+      "article": "το",
+      "de": "Brise / Lüftchen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αερακιού",
+      "exampleEl": "Το βράδυ φυσάει ένα ευχάριστο αεράκι.",
+      "exampleDe": "Abends weht eine angenehme Brise."
+    },
+    {
+      "id": "voc_wetter_030",
+      "el": "καύσωνας",
+      "article": "ο",
+      "de": "Hitzewelle",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καύσωνα · Pl.: οι καύσωνες",
+      "exampleEl": "Τον Ιούλιο περιμένουμε καύσωνα με σαράντα βαθμούς.",
+      "exampleDe": "Im Juli erwarten wir eine Hitzewelle mit vierzig Grad."
+    },
+    {
+      "id": "voc_wetter_031",
+      "el": "παγετός",
+      "article": "ο",
+      "de": "Frost",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του παγετού",
+      "exampleEl": "Το πρωί είχε παγετό στους δρόμους.",
+      "exampleDe": "Am Morgen gab es Frost auf den Straßen."
+    },
+    {
+      "id": "voc_wetter_032",
+      "el": "πάγος",
+      "article": "ο",
+      "de": "Eis",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πάγου",
+      "exampleEl": "Ο πάγος λιώνει όταν ανεβαίνει η θερμοκρασία.",
+      "exampleDe": "Das Eis schmilzt, wenn die Temperatur steigt."
+    },
+    {
+      "id": "voc_wetter_033",
+      "el": "δροσιά",
+      "article": "η",
+      "de": "Kühle / Frische",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της δροσιάς",
+      "exampleEl": "Κάτω από τα δέντρα έχει ωραία δροσιά.",
+      "exampleDe": "Unter den Bäumen ist es angenehm kühl."
+    },
+    {
+      "id": "voc_wetter_034",
+      "el": "συννεφιά",
+      "article": "η",
+      "de": "Bewölkung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της συννεφιάς",
+      "exampleEl": "Σήμερα όλη μέρα έχει συννεφιά.",
+      "exampleDe": "Heute ist es den ganzen Tag bewölkt."
+    },
+    {
+      "id": "voc_wetter_035",
+      "el": "ψιλόβροχο",
+      "article": "το",
+      "de": "Nieselregen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ψιλόβροχου",
+      "exampleEl": "Πέφτει ένα ελαφρύ ψιλόβροχο από το πρωί.",
+      "exampleDe": "Seit dem Morgen fällt ein leichter Nieselregen."
+    },
+    {
+      "id": "voc_wetter_036",
+      "el": "μπόρα",
+      "article": "η",
+      "de": "Regenschauer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μπόρας · Pl.: οι μπόρες",
+      "exampleEl": "Ξαφνικά έπιασε μια δυνατή μπόρα.",
+      "exampleDe": "Plötzlich setzte ein starker Regenschauer ein."
+    },
+    {
+      "id": "voc_wetter_037",
+      "el": "ουράνιο τόξο",
+      "article": "το",
+      "de": "Regenbogen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ουράνιου τόξου · Pl.: τα ουράνια τόξα",
+      "exampleEl": "Μετά τη βροχή εμφανίστηκε ένα όμορφο ουράνιο τόξο.",
+      "exampleDe": "Nach dem Regen erschien ein schöner Regenbogen."
+    },
+    {
+      "id": "voc_wetter_038",
+      "el": "πλημμύρα",
+      "article": "η",
+      "de": "Überschwemmung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πλημμύρας · Pl.: οι πλημμύρες",
+      "exampleEl": "Η έντονη βροχή προκάλεσε πλημμύρες στην πόλη.",
+      "exampleDe": "Der starke Regen verursachte Überschwemmungen in der Stadt."
+    },
+    {
+      "id": "voc_wetter_039",
+      "el": "σκιά",
+      "article": "η",
+      "de": "Schatten",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σκιάς · Pl.: οι σκιές",
+      "exampleEl": "Το μεσημέρι προτιμάμε να καθόμαστε στη σκιά.",
+      "exampleDe": "Mittags sitzen wir lieber im Schatten."
+    },
+    {
+      "id": "voc_wetter_040",
+      "el": "ομπρέλα",
+      "article": "η",
+      "de": "Regenschirm / Sonnenschirm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ομπρέλας · Pl.: οι ομπρέλες",
+      "exampleEl": "Πάρε την ομπρέλα σου, γιατί θα βρέξει.",
+      "exampleDe": "Nimm deinen Regenschirm mit, denn es wird regnen."
+    },
+    {
+      "id": "voc_wetter_041",
+      "el": "βρέχει",
+      "article": null,
+      "de": "es regnet",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: έβρεξε · Konj.: να βρέξει",
+      "exampleEl": "Έξω βρέχει δυνατά από τις πέντε.",
+      "exampleDe": "Draußen regnet es seit fünf Uhr stark."
+    },
+    {
+      "id": "voc_wetter_042",
+      "el": "χιονίζει",
+      "article": null,
+      "de": "es schneit",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: χιόνισε · Konj.: να χιονίσει",
+      "exampleEl": "Τον Ιανουάριο χιονίζει συχνά στα βουνά.",
+      "exampleDe": "Im Januar schneit es oft in den Bergen."
+    },
+    {
+      "id": "voc_wetter_043",
+      "el": "φυσάει",
+      "article": null,
+      "de": "es weht",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: φύσηξε · Konj.: να φυσήξει",
+      "exampleEl": "Φυσάει πολύ σήμερα στην παραλία.",
+      "exampleDe": "Heute weht es stark am Strand."
+    },
+    {
+      "id": "voc_wetter_044",
+      "el": "παγώνω",
+      "article": null,
+      "de": "frieren / gefrieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: πάγωσα · Konj.: να παγώσω",
+      "exampleEl": "Το νερό παγώνει στους μηδέν βαθμούς.",
+      "exampleDe": "Das Wasser gefriert bei null Grad."
+    },
+    {
+      "id": "voc_wetter_045",
+      "el": "ηλιόλουστος",
+      "article": null,
+      "de": "sonnig",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: ηλιόλουστος / ηλιόλουστη / ηλιόλουστο",
+      "exampleEl": "Σήμερα είναι μια ηλιόλουστη μέρα.",
+      "exampleDe": "Heute ist ein sonniger Tag."
+    },
+    {
+      "id": "voc_wetter_046",
+      "el": "συννεφιασμένος",
+      "article": null,
+      "de": "bewölkt",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: συννεφιασμένος / συννεφιασμένη / συννεφιασμένο",
+      "exampleEl": "Ο ουρανός είναι συννεφιασμένος από το πρωί.",
+      "exampleDe": "Der Himmel ist seit dem Morgen bewölkt."
+    },
+    {
+      "id": "voc_wetter_047",
+      "el": "βροχερός",
+      "article": null,
+      "de": "regnerisch",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: βροχερός / βροχερή / βροχερό",
+      "exampleEl": "Ο Νοέμβριος είναι συνήθως βροχερός μήνας.",
+      "exampleDe": "Der November ist normalerweise ein regnerischer Monat."
+    },
+    {
+      "id": "voc_wetter_048",
+      "el": "ζεστός",
+      "article": null,
+      "de": "warm / heiß",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: ζεστός / ζεστή / ζεστό",
+      "exampleEl": "Ο Αύγουστος είναι ο πιο ζεστός μήνας του χρόνου.",
+      "exampleDe": "Der August ist der heißeste Monat des Jahres."
+    },
+    {
+      "id": "voc_wetter_049",
+      "el": "κρύος",
+      "article": null,
+      "de": "kalt",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: κρύος / κρύα / κρύο",
+      "exampleEl": "Ο αέρας είναι πολύ κρύος απόψε.",
+      "exampleDe": "Die Luft ist heute Abend sehr kalt."
+    },
+    {
+      "id": "voc_wetter_050",
+      "el": "δροσερός",
+      "article": null,
+      "de": "kühl / frisch",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "m/f/n: δροσερός / δροσερή / δροσερό",
+      "exampleEl": "Η βραδιά είναι δροσερή μετά τη βροχή.",
+      "exampleDe": "Der Abend ist kühl nach dem Regen."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "id": "vocset_pc_computer",
   "title": "PC & Computer",
-  "subtitle": "25 wichtige neugriechische Begriffe rund um Computer, Internet und Software",
+  "subtitle": "50 wichtige neugriechische Begriffe rund um Computer, Internet und Software",
   "entries": [
     {
       "id": "voc_pc_compu_001",
@@ -253,6 +253,256 @@
       "extraForm": "Gen.: της ενημέρωσης · Pl.: οι ενημερώσεις",
       "exampleEl": "Εγκατέστησα τη νέα ενημέρωση του συστήματος.",
       "exampleDe": "Ich habe das neue System-Update installiert."
+    },
+    {
+      "id": "voc_pc_compu_026",
+      "el": "φορητός υπολογιστής",
+      "article": "ο",
+      "de": "Laptop / Notebook",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φορητού υπολογιστή · Pl.: οι φορητοί υπολογιστές",
+      "exampleEl": "Παίρνω τον φορητό υπολογιστή μου στη δουλειά.",
+      "exampleDe": "Ich nehme meinen Laptop mit zur Arbeit."
+    },
+    {
+      "id": "voc_pc_compu_027",
+      "el": "ακουστικά",
+      "article": "τα",
+      "de": "Kopfhörer (Pl.)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: των ακουστικών · Sg.: το ακουστικό",
+      "exampleEl": "Φοράω τα ακουστικά μου όταν ακούω μουσική.",
+      "exampleDe": "Ich trage meine Kopfhörer, wenn ich Musik höre."
+    },
+    {
+      "id": "voc_pc_compu_028",
+      "el": "ηχείο",
+      "article": "το",
+      "de": "Lautsprecher",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ηχείου · Pl.: τα ηχεία",
+      "exampleEl": "Τα ηχεία του υπολογιστή έχουν καλό ήχο.",
+      "exampleDe": "Die Lautsprecher des Computers haben einen guten Klang."
+    },
+    {
+      "id": "voc_pc_compu_029",
+      "el": "καλώδιο",
+      "article": "το",
+      "de": "Kabel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καλωδίου · Pl.: τα καλώδια",
+      "exampleEl": "Πού είναι το καλώδιο του φορτιστή;",
+      "exampleDe": "Wo ist das Ladekabel?"
+    },
+    {
+      "id": "voc_pc_compu_030",
+      "el": "φορτιστής",
+      "article": "ο",
+      "de": "Ladegerät",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φορτιστή · Pl.: οι φορτιστές",
+      "exampleEl": "Ξέχασα τον φορτιστή μου στο σπίτι.",
+      "exampleDe": "Ich habe mein Ladegerät zu Hause vergessen."
+    },
+    {
+      "id": "voc_pc_compu_031",
+      "el": "μπαταρία",
+      "article": "η",
+      "de": "Akku / Batterie",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μπαταρίας · Pl.: οι μπαταρίες",
+      "exampleEl": "Η μπαταρία του λάπτοπ τελειώνει γρήγορα.",
+      "exampleDe": "Der Akku des Laptops geht schnell leer."
+    },
+    {
+      "id": "voc_pc_compu_032",
+      "el": "πλήκτρο",
+      "article": "το",
+      "de": "Taste",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πλήκτρου · Pl.: τα πλήκτρα",
+      "exampleEl": "Πάτησε το πλήκτρο Enter για να συνεχίσεις.",
+      "exampleDe": "Drücke die Enter-Taste, um fortzufahren."
+    },
+    {
+      "id": "voc_pc_compu_033",
+      "el": "ιστοσελίδα",
+      "article": "η",
+      "de": "Webseite / Website",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ιστοσελίδας · Pl.: οι ιστοσελίδες",
+      "exampleEl": "Αυτή η ιστοσελίδα φορτώνει πολύ γρήγορα.",
+      "exampleDe": "Diese Webseite lädt sehr schnell."
+    },
+    {
+      "id": "voc_pc_compu_034",
+      "el": "πρόγραμμα περιήγησης",
+      "article": "το",
+      "de": "Browser / Webbrowser",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προγράμματος περιήγησης · Pl.: τα προγράμματα περιήγησης",
+      "exampleEl": "Άνοιξε το πρόγραμμα περιήγησης και γράψε τη διεύθυνση.",
+      "exampleDe": "Öffne den Browser und gib die Adresse ein."
+    },
+    {
+      "id": "voc_pc_compu_035",
+      "el": "εφαρμογή",
+      "article": "η",
+      "de": "App / Anwendung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της εφαρμογής · Pl.: οι εφαρμογές",
+      "exampleEl": "Κατέβασα μια νέα εφαρμογή για ελληνικά.",
+      "exampleDe": "Ich habe eine neue App für Griechisch heruntergeladen."
+    },
+    {
+      "id": "voc_pc_compu_036",
+      "el": "δίκτυο",
+      "article": "το",
+      "de": "Netzwerk",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δικτύου · Pl.: τα δίκτυα",
+      "exampleEl": "Το δίκτυό μας στο γραφείο δεν λειτουργεί σήμερα.",
+      "exampleDe": "Unser Netzwerk im Büro funktioniert heute nicht."
+    },
+    {
+      "id": "voc_pc_compu_037",
+      "el": "διακομιστής",
+      "article": "ο",
+      "de": "Server",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διακομιστή · Pl.: οι διακομιστές",
+      "exampleEl": "Ο διακομιστής είναι εκτός λειτουργίας για συντήρηση.",
+      "exampleDe": "Der Server ist wegen Wartung außer Betrieb."
+    },
+    {
+      "id": "voc_pc_compu_038",
+      "el": "δεδομένα",
+      "article": "τα",
+      "de": "Daten (Pl.)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: των δεδομένων · Sg.: το δεδομένο",
+      "exampleEl": "Κάνω συχνά αντίγραφο ασφαλείας των δεδομένων μου.",
+      "exampleDe": "Ich mache regelmäßig eine Sicherungskopie meiner Daten."
+    },
+    {
+      "id": "voc_pc_compu_039",
+      "el": "ιός",
+      "article": "ο",
+      "de": "Virus (Computervirus)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ιού · Pl.: οι ιοί",
+      "exampleEl": "Το πρόγραμμα προστασίας βρήκε έναν ιό.",
+      "exampleDe": "Das Schutzprogramm hat einen Virus gefunden."
+    },
+    {
+      "id": "voc_pc_compu_040",
+      "el": "σύνδεσμος",
+      "article": "ο",
+      "de": "Link / Verknüpfung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συνδέσμου · Pl.: οι σύνδεσμοι",
+      "exampleEl": "Κάνε κλικ στον σύνδεσμο για να ανοίξεις τη σελίδα.",
+      "exampleDe": "Klicke auf den Link, um die Seite zu öffnen."
+    },
+    {
+      "id": "voc_pc_compu_041",
+      "el": "έγγραφο",
+      "article": "το",
+      "de": "Dokument",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του εγγράφου · Pl.: τα έγγραφα",
+      "exampleEl": "Εκτύπωσα το έγγραφο σε δύο αντίγραφα.",
+      "exampleDe": "Ich habe das Dokument in zwei Exemplaren ausgedruckt."
+    },
+    {
+      "id": "voc_pc_compu_042",
+      "el": "λογαριασμός",
+      "article": "ο",
+      "de": "Konto / Benutzerkonto",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λογαριασμού · Pl.: οι λογαριασμοί",
+      "exampleEl": "Δημιούργησα έναν νέο λογαριασμό στην πλατφόρμα.",
+      "exampleDe": "Ich habe ein neues Konto auf der Plattform erstellt."
+    },
+    {
+      "id": "voc_pc_compu_043",
+      "el": "λειτουργικό σύστημα",
+      "article": "το",
+      "de": "Betriebssystem",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του λειτουργικού συστήματος · Pl.: τα λειτουργικά συστήματα",
+      "exampleEl": "Ποιο λειτουργικό σύστημα χρησιμοποιείς στον υπολογιστή σου;",
+      "exampleDe": "Welches Betriebssystem benutzt du auf deinem Computer?"
+    },
+    {
+      "id": "voc_pc_compu_044",
+      "el": "κώδικας",
+      "article": "ο",
+      "de": "Code / Quellcode",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κώδικα · Pl.: οι κώδικες",
+      "exampleEl": "Ο προγραμματιστής έγραψε καθαρό κώδικα.",
+      "exampleDe": "Der Programmierer hat sauberen Code geschrieben."
+    },
+    {
+      "id": "voc_pc_compu_045",
+      "el": "μήνυμα",
+      "article": "το",
+      "de": "Nachricht",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μηνύματος · Pl.: τα μηνύματα",
+      "exampleEl": "Έλαβα το μήνυμά σου πριν από λίγο.",
+      "exampleDe": "Ich habe deine Nachricht vor Kurzem erhalten."
+    },
+    {
+      "id": "voc_pc_compu_046",
+      "el": "κατεβάζω",
+      "article": null,
+      "de": "herunterladen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: κατέβασα · Konj.: να κατεβάσω",
+      "exampleEl": "Θα κατεβάσω το αρχείο από το διαδίκτυο.",
+      "exampleDe": "Ich werde die Datei aus dem Internet herunterladen."
+    },
+    {
+      "id": "voc_pc_compu_047",
+      "el": "ανεβάζω",
+      "article": null,
+      "de": "hochladen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: ανέβασα · Konj.: να ανεβάσω",
+      "exampleEl": "Ανέβασα τις φωτογραφίες στο σύννεφο.",
+      "exampleDe": "Ich habe die Fotos in die Cloud hochgeladen."
+    },
+    {
+      "id": "voc_pc_compu_048",
+      "el": "αποθηκεύω",
+      "article": null,
+      "de": "speichern",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: αποθήκευσα · Konj.: να αποθηκεύσω",
+      "exampleEl": "Αποθήκευσε τη δουλειά σου πριν κλείσεις το πρόγραμμα.",
+      "exampleDe": "Speichere deine Arbeit, bevor du das Programm schließt."
+    },
+    {
+      "id": "voc_pc_compu_049",
+      "el": "διαγράφω",
+      "article": null,
+      "de": "löschen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: διέγραψα · Konj.: να διαγράψω",
+      "exampleEl": "Διέγραψα τα παλιά αρχεία για να ελευθερώσω χώρο.",
+      "exampleDe": "Ich habe die alten Dateien gelöscht, um Platz freizumachen."
+    },
+    {
+      "id": "voc_pc_compu_050",
+      "el": "εγκαθιστώ",
+      "article": null,
+      "de": "installieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: εγκατέστησα · Konj.: να εγκαταστήσω",
+      "exampleEl": "Πρέπει να εγκαταστήσω το νέο πρόγραμμα.",
+      "exampleDe": "Ich muss das neue Programm installieren."
     }
   ]
 }

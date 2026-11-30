@@ -253,6 +253,256 @@
       "extraForm": "Gen.: της κότας",
       "exampleEl": "Η κότα γεννάει αυγά.",
       "exampleDe": "Das Huhn legt Eier."
+    },
+    {
+      "id": "voc_tiere_026",
+      "el": "ζώο",
+      "article": "το",
+      "de": "Tier",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ζώου · Pl.: τα ζώα",
+      "exampleEl": "Αγαπώ πολύ τα ζώα.",
+      "exampleDe": "Ich liebe Tiere sehr."
+    },
+    {
+      "id": "voc_tiere_027",
+      "el": "κατοικίδιο",
+      "article": "το",
+      "de": "Haustier",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κατοικίδιου · Pl.: τα κατοικίδια",
+      "exampleEl": "Έχουμε δύο κατοικίδια στο σπίτι.",
+      "exampleDe": "Wir haben zwei Haustiere zu Hause."
+    },
+    {
+      "id": "voc_tiere_028",
+      "el": "γάιδαρος",
+      "article": "ο",
+      "de": "Esel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γάιδαρου · Pl.: οι γάιδαροι",
+      "exampleEl": "Ο γάιδαρος κουβαλάει το φορτίο στο χωριό.",
+      "exampleDe": "Der Esel trägt die Last im Dorf."
+    },
+    {
+      "id": "voc_tiere_029",
+      "el": "κόκορας",
+      "article": "ο",
+      "de": "Hahn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κόκορα · Pl.: οι κόκορες",
+      "exampleEl": "Ο κόκορας φωνάζει νωρίς το πρωί.",
+      "exampleDe": "Der Hahn kräht früh am Morgen."
+    },
+    {
+      "id": "voc_tiere_030",
+      "el": "πάπια",
+      "article": "η",
+      "de": "Ente",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πάπιας · Pl.: οι πάπιες",
+      "exampleEl": "Η πάπια κολυμπάει στη λίμνη.",
+      "exampleDe": "Die Ente schwimmt im See."
+    },
+    {
+      "id": "voc_tiere_031",
+      "el": "περιστέρι",
+      "article": "το",
+      "de": "Taube",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του περιστεριού · Pl.: τα περιστέρια",
+      "exampleEl": "Πολλά περιστέρια κάθονται στην πλατεία.",
+      "exampleDe": "Viele Tauben sitzen auf dem Platz."
+    },
+    {
+      "id": "voc_tiere_032",
+      "el": "αετός",
+      "article": "ο",
+      "de": "Adler",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αετού · Pl.: οι αετοί",
+      "exampleEl": "Ο αετός πετάει ψηλά πάνω από τα βουνά.",
+      "exampleDe": "Der Adler fliegt hoch über den Bergen."
+    },
+    {
+      "id": "voc_tiere_033",
+      "el": "κουκουβάγια",
+      "article": "η",
+      "de": "Eule",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κουκουβάγιας · Pl.: οι κουκουβάγιες",
+      "exampleEl": "Η κουκουβάγια κυνηγάει τη νύχτα.",
+      "exampleDe": "Die Eule jagt in der Nacht."
+    },
+    {
+      "id": "voc_tiere_034",
+      "el": "γλάρος",
+      "article": "ο",
+      "de": "Möwe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γλάρου · Pl.: οι γλάροι",
+      "exampleEl": "Οι γλάροι πετούν κοντά στο πλοίο.",
+      "exampleDe": "Die Möwen fliegen nahe am Schiff."
+    },
+    {
+      "id": "voc_tiere_035",
+      "el": "καρχαρίας",
+      "article": "ο",
+      "de": "Hai",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καρχαρία · Pl.: οι καρχαρίες",
+      "exampleEl": "Ο καρχαρίας ζει στον ωκεανό.",
+      "exampleDe": "Der Hai lebt im Ozean."
+    },
+    {
+      "id": "voc_tiere_036",
+      "el": "φάλαινα",
+      "article": "η",
+      "de": "Wal",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φάλαινας · Pl.: οι φάλαινες",
+      "exampleEl": "Η φάλαινα είναι το μεγαλύτερο ζώο στον κόσμο.",
+      "exampleDe": "Der Wal ist das größte Tier der Welt."
+    },
+    {
+      "id": "voc_tiere_037",
+      "el": "χταπόδι",
+      "article": "το",
+      "de": "Oktopus / Krake",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χταποδιού · Pl.: τα χταπόδια",
+      "exampleEl": "Το χταπόδι κρύβεται ανάμεσα στα βράχια.",
+      "exampleDe": "Der Oktopus versteckt sich zwischen den Felsen."
+    },
+    {
+      "id": "voc_tiere_038",
+      "el": "καβούρι",
+      "article": "το",
+      "de": "Krabbe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καβουριού · Pl.: τα καβούρια",
+      "exampleEl": "Είδαμε ένα μικρό καβούρι στην παραλία.",
+      "exampleDe": "Wir haben eine kleine Krabbe am Strand gesehen."
+    },
+    {
+      "id": "voc_tiere_039",
+      "el": "μαϊμού",
+      "article": "η",
+      "de": "Affe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μαϊμούς · Pl.: οι μαϊμούδες",
+      "exampleEl": "Η μαϊμού σκαρφαλώνει γρήγορα στο δέντρο.",
+      "exampleDe": "Der Affe klettert schnell auf den Baum."
+    },
+    {
+      "id": "voc_tiere_040",
+      "el": "καμηλοπάρδαλη",
+      "article": "η",
+      "de": "Giraffe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της καμηλοπάρδαλης · Pl.: οι καμηλοπαρδάλεις",
+      "exampleEl": "Η καμηλοπάρδαλη έχει πολύ μακρύ λαιμό.",
+      "exampleDe": "Die Giraffe hat einen sehr langen Hals."
+    },
+    {
+      "id": "voc_tiere_041",
+      "el": "κροκόδειλος",
+      "article": "ο",
+      "de": "Krokodil",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κροκόδειλου · Pl.: οι κροκόδειλοι",
+      "exampleEl": "Ο κροκόδειλος ξεκουράζεται δίπλα στο ποτάμι.",
+      "exampleDe": "Das Krokodil ruht sich am Fluss aus."
+    },
+    {
+      "id": "voc_tiere_042",
+      "el": "σαύρα",
+      "article": "η",
+      "de": "Eidechse",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σαύρας · Pl.: οι σαύρες",
+      "exampleEl": "Μια πράσινη σαύρα τρέχει πάνω στον τοίχο.",
+      "exampleDe": "Eine grüne Eidechse läuft über die Mauer."
+    },
+    {
+      "id": "voc_tiere_043",
+      "el": "μυρμήγκι",
+      "article": "το",
+      "de": "Ameise",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μυρμηγκιού · Pl.: τα μυρμήγκια",
+      "exampleEl": "Τα μυρμήγκια μαζεύουν τροφή για τον χειμώνα.",
+      "exampleDe": "Die Ameisen sammeln Nahrung für den Winter."
+    },
+    {
+      "id": "voc_tiere_044",
+      "el": "κουνούπι",
+      "article": "το",
+      "de": "Mücke",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κουνουπιού · Pl.: τα κουνούπια",
+      "exampleEl": "Το καλοκαίρι έχει πολλά κουνούπια το βράδυ.",
+      "exampleDe": "Im Sommer gibt es abends viele Mücken."
+    },
+    {
+      "id": "voc_tiere_045",
+      "el": "μύγα",
+      "article": "η",
+      "de": "Fliege",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μύγας · Pl.: οι μύγες",
+      "exampleEl": "Μια μύγα πετάει μέσα στην κουζίνα.",
+      "exampleDe": "Eine Fliege fliegt in der Küche herum."
+    },
+    {
+      "id": "voc_tiere_046",
+      "el": "αράχνη",
+      "article": "η",
+      "de": "Spinne",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αράχνης · Pl.: οι αράχνες",
+      "exampleEl": "Η αράχνη έφτιαξε έναν ιστό στη γωνία.",
+      "exampleDe": "Die Spinne hat in der Ecke ein Netz gebaut."
+    },
+    {
+      "id": "voc_tiere_047",
+      "el": "σαλιγκάρι",
+      "article": "το",
+      "de": "Schnecke",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σαλιγκαριού · Pl.: τα σαλιγκάρια",
+      "exampleEl": "Μετά τη βροχή βγαίνουν πολλά σαλιγκάρια.",
+      "exampleDe": "Nach dem Regen kommen viele Schnecken heraus."
+    },
+    {
+      "id": "voc_tiere_048",
+      "el": "σκαντζόχοιρος",
+      "article": "ο",
+      "de": "Igel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σκαντζόχοιρου · Pl.: οι σκαντζόχοιροι",
+      "exampleEl": "Ο σκαντζόχοιρος περπάτησε αργά στον κήπο.",
+      "exampleDe": "Der Igel lief langsam durch den Garten."
+    },
+    {
+      "id": "voc_tiere_049",
+      "el": "γαβγίζω",
+      "article": null,
+      "de": "bellen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: γάβγισα · Konj.: να γαβγίσω",
+      "exampleEl": "Ο σκύλος γαβγίζει όταν χτυπάει το κουδούνι.",
+      "exampleDe": "Der Hund bellt, wenn die Klingel läutet."
+    },
+    {
+      "id": "voc_tiere_050",
+      "el": "ταΐζω",
+      "article": null,
+      "de": "füttern",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: τάισα · Konj.: να ταΐσω",
+      "exampleEl": "Ταΐζω τη γάτα κάθε πρωί και βράδυ.",
+      "exampleDe": "Ich füttere die Katze jeden Morgen und Abend."
     }
   ]
 }

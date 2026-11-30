@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "id": "vocset_musik",
   "title": "Musik",
-  "subtitle": "25 wichtige Begriffe rund um Musik, Instrumente und Konzerte",
+  "subtitle": "50 wichtige Begriffe rund um Musik, Instrumente und Konzerte",
   "entries": [
     {
       "id": "voc_mus_001",
@@ -253,6 +253,256 @@
       "extraForm": "Gen.: του τραγουδιστή · Pl.: οι τραγουδιστές",
       "exampleEl": "Ο τραγουδιστής έχει πολύ δυνατή φωνή.",
       "exampleDe": "Der Sänger hat eine sehr kräftige Stimme."
+    },
+    {
+      "id": "voc_mus_026",
+      "el": "τραγουδίστρια",
+      "article": "η",
+      "de": "Sängerin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της τραγουδίστριας · Pl.: οι τραγουδίστριες",
+      "exampleEl": "Η τραγουδίστρια ανέβηκε στη σκηνή με μεγάλο χαμόγελο.",
+      "exampleDe": "Die Sängerin betrat mit einem großen Lächeln die Bühne."
+    },
+    {
+      "id": "voc_mus_027",
+      "el": "μουσικός",
+      "article": "ο",
+      "de": "Musiker",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μουσικού · Pl.: οι μουσικοί",
+      "exampleEl": "Ο μουσικός παίζει μπουζούκι από μικρός.",
+      "exampleDe": "Der Musiker spielt seit seiner Kindheit Bouzouki."
+    },
+    {
+      "id": "voc_mus_028",
+      "el": "συγκρότημα",
+      "article": "το",
+      "de": "Band / Musikgruppe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συγκροτήματος · Pl.: τα συγκροτήματα",
+      "exampleEl": "Το αγαπημένο μου συγκρότημα δίνει συναυλία το καλοκαίρι.",
+      "exampleDe": "Meine Lieblingsband gibt im Sommer ein Konzert."
+    },
+    {
+      "id": "voc_mus_029",
+      "el": "μπουζούκι",
+      "article": "το",
+      "de": "Bouzouki",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μπουζουκιού · Pl.: τα μπουζούκια",
+      "exampleEl": "Το μπουζούκι είναι το πιο γνωστό ελληνικό όργανο.",
+      "exampleDe": "Die Bouzouki ist das bekannteste griechische Instrument."
+    },
+    {
+      "id": "voc_mus_030",
+      "el": "βιολί",
+      "article": "το",
+      "de": "Geige / Violine",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βιολιού · Pl.: τα βιολιά",
+      "exampleEl": "Η αδελφή μου μαθαίνει βιολί στο ωδείο.",
+      "exampleDe": "Meine Schwester lernt Geige an der Musikschule."
+    },
+    {
+      "id": "voc_mus_031",
+      "el": "τύμπανο",
+      "article": "το",
+      "de": "Trommel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τυμπάνου · Pl.: τα τύμπανα",
+      "exampleEl": "Ο ήχος από τα τύμπανα ακούγεται σε όλη την πλατεία.",
+      "exampleDe": "Der Klang der Trommeln ist auf dem ganzen Platz zu hören."
+    },
+    {
+      "id": "voc_mus_032",
+      "el": "φλάουτο",
+      "article": "το",
+      "de": "Flöte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φλάουτου · Pl.: τα φλάουτα",
+      "exampleEl": "Το φλάουτο έχει πολύ απαλό και γλυκό ήχο.",
+      "exampleDe": "Die Flöte hat einen sehr sanften und lieblichen Klang."
+    },
+    {
+      "id": "voc_mus_033",
+      "el": "χορδή",
+      "article": "η",
+      "de": "Saite",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της χορδής · Pl.: οι χορδές",
+      "exampleEl": "Έσπασε μία χορδή της κιθάρας μου.",
+      "exampleDe": "Eine Saite meiner Gitarre ist gerissen."
+    },
+    {
+      "id": "voc_mus_034",
+      "el": "στίχος",
+      "article": "ο",
+      "de": "Vers / Liedzeile",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του στίχου · Pl.: οι στίχοι",
+      "exampleEl": "Οι στίχοι αυτού του τραγουδιού είναι πολύ συγκινητικοί.",
+      "exampleDe": "Der Text dieses Liedes ist sehr berührend."
+    },
+    {
+      "id": "voc_mus_035",
+      "el": "ρεφρέν",
+      "article": "το",
+      "de": "Refrain",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ρεφρέν · Pl.: τα ρεφρέν",
+      "exampleEl": "Όλος ο κόσμος τραγουδούσε μαζί το ρεφρέν.",
+      "exampleDe": "Alle Leute sangen den Refrain mit."
+    },
+    {
+      "id": "voc_mus_036",
+      "el": "σκηνή",
+      "article": "η",
+      "de": "Bühne",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σκηνής · Pl.: οι σκηνές",
+      "exampleEl": "Οι μουσικοί ετοιμάζουν τα όργανα πάνω στη σκηνή.",
+      "exampleDe": "Die Musiker bereiten die Instrumente auf der Bühne vor."
+    },
+    {
+      "id": "voc_mus_037",
+      "el": "μικρόφωνο",
+      "article": "το",
+      "de": "Mikrofon",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μικροφώνου · Pl.: τα μικρόφωνα",
+      "exampleEl": "Το μικρόφωνο δεν λειτουργεί σωστά σήμερα.",
+      "exampleDe": "Das Mikrofon funktioniert heute nicht richtig."
+    },
+    {
+      "id": "voc_mus_038",
+      "el": "ηχείο",
+      "article": "το",
+      "de": "Lautsprecher",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ηχείου · Pl.: τα ηχεία",
+      "exampleEl": "Βάλε τη μουσική λίγο πιο χαμηλά από τα ηχεία.",
+      "exampleDe": "Mach die Musik über die Lautsprecher etwas leiser."
+    },
+    {
+      "id": "voc_mus_039",
+      "el": "ακουστικά",
+      "article": "τα",
+      "de": "Kopfhörer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: των ακουστικών",
+      "exampleEl": "Ακούω μουσική με τα ακουστικά μου στο λεωφορείο.",
+      "exampleDe": "Ich höre im Bus Musik mit meinen Kopfhörern."
+    },
+    {
+      "id": "voc_mus_040",
+      "el": "πρόβα",
+      "article": "η",
+      "de": "Probe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πρόβας · Pl.: οι πρόβες",
+      "exampleEl": "Έχουμε πρόβα με τη χορωδία κάθε Τετάρτη.",
+      "exampleDe": "Wir haben jeden Mittwoch Probe mit dem Chor."
+    },
+    {
+      "id": "voc_mus_041",
+      "el": "κοινό",
+      "article": "το",
+      "de": "Publikum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κοινού",
+      "exampleEl": "Το κοινό χειροκρότησε με ενθουσιασμό στο τέλος.",
+      "exampleDe": "Das Publikum applaudierte am Ende begeistert."
+    },
+    {
+      "id": "voc_mus_042",
+      "el": "χειροκρότημα",
+      "article": "το",
+      "de": "Applaus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χειροκροτήματος · Pl.: τα χειροκροτήματα",
+      "exampleEl": "Το θερμό χειροκρότημα κράτησε αρκετά λεπτά.",
+      "exampleDe": "Der herzliche Applaus dauerte mehrere Minuten."
+    },
+    {
+      "id": "voc_mus_043",
+      "el": "ηχογράφηση",
+      "article": "η",
+      "de": "Aufnahme / Tonaufnahme",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ηχογράφησης · Pl.: οι ηχογραφήσεις",
+      "exampleEl": "Η ηχογράφηση του νέου δίσκου έγινε στο στούντιο.",
+      "exampleDe": "Die Aufnahme der neuen Platte fand im Studio statt."
+    },
+    {
+      "id": "voc_mus_044",
+      "el": "δίσκος",
+      "article": "ο",
+      "de": "Schallplatte / Album",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δίσκου · Pl.: οι δίσκοι",
+      "exampleEl": "Ο παππούς μου έχει μια μεγάλη συλλογή από παλιούς δίσκους.",
+      "exampleDe": "Mein Großvater hat eine große Sammlung alter Schallplatten."
+    },
+    {
+      "id": "voc_mus_045",
+      "el": "ωδείο",
+      "article": "το",
+      "de": "Musikschule / Konservatorium",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ωδείου · Pl.: τα ωδεία",
+      "exampleEl": "Πηγαίνει στο ωδείο δύο φορές την εβδομάδα.",
+      "exampleDe": "Sie geht zweimal pro Woche in die Musikschule."
+    },
+    {
+      "id": "voc_mus_046",
+      "el": "τραγουδάω",
+      "article": null,
+      "de": "singen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: τραγούδησα · Konj.: να τραγουδήσω",
+      "exampleEl": "Μου αρέσει να τραγουδάω όταν οδηγώ.",
+      "exampleDe": "Ich singe gern, wenn ich Auto fahre."
+    },
+    {
+      "id": "voc_mus_047",
+      "el": "χορεύω",
+      "article": null,
+      "de": "tanzen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: χόρεψα · Konj.: να χορέψω",
+      "exampleEl": "Χορέψαμε μέχρι αργά το βράδυ στο πανηγύρι.",
+      "exampleDe": "Wir haben auf dem Dorffest bis spät in die Nacht getanzt."
+    },
+    {
+      "id": "voc_mus_048",
+      "el": "ακούω",
+      "article": null,
+      "de": "hören / zuhören",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: άκουσα · Konj.: να ακούσω",
+      "exampleEl": "Κάθε πρωί ακούω μουσική στο ραδιόφωνο.",
+      "exampleDe": "Jeden Morgen höre ich Musik im Radio."
+    },
+    {
+      "id": "voc_mus_049",
+      "el": "χειροκροτώ",
+      "article": null,
+      "de": "klatschen / applaudieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: χειροκρότησα · Konj.: να χειροκροτήσω",
+      "exampleEl": "Όλοι χειροκροτούν δυνατά τους καλλιτέχνες.",
+      "exampleDe": "Alle applaudieren den Künstlern laut."
+    },
+    {
+      "id": "voc_mus_050",
+      "el": "μελωδικός",
+      "article": null,
+      "de": "melodisch",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "μελωδικός, -ή, -ό",
+      "exampleEl": "Αυτό το κομμάτι είναι πολύ μελωδικό και ήρεμο.",
+      "exampleDe": "Dieses Stück ist sehr melodisch und ruhig."
     }
   ]
 }

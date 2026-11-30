@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "id": "vocset_sport",
   "title": "Sport",
-  "subtitle": "25 wichtige Wörter rund um Sport, Training und Bewegung",
+  "subtitle": "50 wichtige Wörter rund um Sport, Training und Bewegung",
   "entries": [
     {
       "id": "voc_sport_001",
@@ -253,6 +253,256 @@
       "extraForm": "Aorist: προπονήθηκα · Konj.: να προπονηθώ",
       "exampleEl": "Προπονούμαι τέσσερις φορές την εβδομάδα.",
       "exampleDe": "Ich trainiere viermal pro Woche."
+    },
+    {
+      "id": "voc_sport_026",
+      "el": "παίκτης",
+      "article": "ο",
+      "de": "Spieler",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του παίκτη · Pl.: οι παίκτες",
+      "exampleEl": "Ο παίκτης έβαλε ένα πολύ ωραίο γκολ.",
+      "exampleDe": "Der Spieler hat ein sehr schönes Tor geschossen."
+    },
+    {
+      "id": "voc_sport_027",
+      "el": "τερματοφύλακας",
+      "article": "ο",
+      "de": "Torwart",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τερματοφύλακα · Pl.: οι τερματοφύλακες",
+      "exampleEl": "Ο τερματοφύλακας έπιασε την μπάλα την τελευταία στιγμή.",
+      "exampleDe": "Der Torwart fing den Ball im letzten Moment."
+    },
+    {
+      "id": "voc_sport_028",
+      "el": "διαιτητής",
+      "article": "ο",
+      "de": "Schiedsrichter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διαιτητή · Pl.: οι διαιτητές",
+      "exampleEl": "Ο διαιτητής σφύριξε τη λήξη του αγώνα.",
+      "exampleDe": "Der Schiedsrichter pfiff das Ende des Spiels ab."
+    },
+    {
+      "id": "voc_sport_029",
+      "el": "γκολ",
+      "article": "το",
+      "de": "Tor (Treffer)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γκολ · Pl.: τα γκολ",
+      "exampleEl": "Η ομάδα μας έβαλε δύο γκολ στο δεύτερο ημίχρονο.",
+      "exampleDe": "Unsere Mannschaft schoss in der zweiten Halbzeit zwei Tore."
+    },
+    {
+      "id": "voc_sport_030",
+      "el": "ισοπαλία",
+      "article": "η",
+      "de": "Unentschieden",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ισοπαλίας · Pl.: οι ισοπαλίες",
+      "exampleEl": "Ο αγώνας έληξε με ισοπαλία ένα-ένα.",
+      "exampleDe": "Das Spiel endete mit einem eins zu eins Unentschieden."
+    },
+    {
+      "id": "voc_sport_031",
+      "el": "ημίχρονο",
+      "article": "το",
+      "de": "Halbzeit",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ημιχρόνου · Pl.: τα ημίχρονα",
+      "exampleEl": "Στο πρώτο ημίχρονο παίξαμε πολύ καλά.",
+      "exampleDe": "In der ersten Halbzeit haben wir sehr gut gespielt."
+    },
+    {
+      "id": "voc_sport_032",
+      "el": "τελικός",
+      "article": "ο",
+      "de": "Finale",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τελικού · Pl.: οι τελικοί",
+      "exampleEl": "Ο τελικός του κυπέλλου γίνεται την Κυριακή.",
+      "exampleDe": "Das Pokalfinale findet am Sonntag statt."
+    },
+    {
+      "id": "voc_sport_033",
+      "el": "πρωτάθλημα",
+      "article": "το",
+      "de": "Meisterschaft",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πρωταθλήματος · Pl.: τα πρωταθλήματα",
+      "exampleEl": "Φέτος το πρωτάθλημα είναι πολύ συναρπαστικό.",
+      "exampleDe": "Dieses Jahr ist die Meisterschaft sehr spannend."
+    },
+    {
+      "id": "voc_sport_034",
+      "el": "μετάλλιο",
+      "article": "το",
+      "de": "Medaille",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μεταλλίου · Pl.: τα μετάλλια",
+      "exampleEl": "Κέρδισε το ασημένιο μετάλλιο στους αγώνες.",
+      "exampleDe": "Er gewann die Silbermedaille bei den Wettkämpfen."
+    },
+    {
+      "id": "voc_sport_035",
+      "el": "κύπελλο",
+      "article": "το",
+      "de": "Pokal",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κυπέλλου · Pl.: τα κύπελλα",
+      "exampleEl": "Ο αρχηγός σήκωσε το κύπελλο ψηλά.",
+      "exampleDe": "Der Kapitän hob den Pokal hoch."
+    },
+    {
+      "id": "voc_sport_036",
+      "el": "βαθμός",
+      "article": "ο",
+      "de": "Punkt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βαθμού · Pl.: οι βαθμοί",
+      "exampleEl": "Η ομάδα μας πήρε τρεις σημαντικούς βαθμούς.",
+      "exampleDe": "Unsere Mannschaft holte drei wichtige Punkte."
+    },
+    {
+      "id": "voc_sport_037",
+      "el": "σκορ",
+      "article": "το",
+      "de": "Spielstand / Ergebnis",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σκορ · Pl.: τα σκορ",
+      "exampleEl": "Ποιο είναι το σκορ τώρα;",
+      "exampleDe": "Wie steht es jetzt?"
+    },
+    {
+      "id": "voc_sport_038",
+      "el": "άσκηση",
+      "article": "η",
+      "de": "Übung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της άσκησης · Pl.: οι ασκήσεις",
+      "exampleEl": "Κάνω ασκήσεις για την πλάτη κάθε πρωί.",
+      "exampleDe": "Ich mache jeden Morgen Übungen für den Rücken."
+    },
+    {
+      "id": "voc_sport_039",
+      "el": "γυμναστική",
+      "article": "η",
+      "de": "Gymnastik / Fitnesstraining",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γυμναστικής",
+      "exampleEl": "Η γυμναστική με βοηθάει να νιώθω γεμάτος ενέργεια.",
+      "exampleDe": "Sport hilft mir, mich voller Energie zu fühlen."
+    },
+    {
+      "id": "voc_sport_040",
+      "el": "ζέσταμα",
+      "article": "το",
+      "de": "Aufwärmen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ζεστάματος",
+      "exampleEl": "Πριν από το τρέξιμο κάνουμε πάντα καλό ζέσταμα.",
+      "exampleDe": "Vor dem Laufen machen wir immer ein gutes Aufwärmen."
+    },
+    {
+      "id": "voc_sport_041",
+      "el": "τραυματισμός",
+      "article": "ο",
+      "de": "Verletzung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τραυματισμού · Pl.: οι τραυματισμοί",
+      "exampleEl": "Ευτυχώς ο τραυματισμός του δεν είναι σοβαρός.",
+      "exampleDe": "Zum Glück ist seine Verletzung nicht schwer."
+    },
+    {
+      "id": "voc_sport_042",
+      "el": "φίλαθλος",
+      "article": "ο",
+      "de": "Sportfan / Anhänger",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φιλάθλου · Pl.: οι φίλαθλοι",
+      "exampleEl": "Χιλιάδες φίλαθλοι ήρθαν στο γήπεδο.",
+      "exampleDe": "Tausende Fans kamen ins Stadion."
+    },
+    {
+      "id": "voc_sport_043",
+      "el": "πισίνα",
+      "article": "η",
+      "de": "Schwimmbad / Pool",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πισίνας · Pl.: οι πισίνες",
+      "exampleEl": "Τον χειμώνα κολυμπάω στην κλειστή πισίνα.",
+      "exampleDe": "Im Winter schwimme ich im Hallenbad."
+    },
+    {
+      "id": "voc_sport_044",
+      "el": "ρακέτα",
+      "article": "η",
+      "de": "Schläger (Tennis)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ρακέτας · Pl.: οι ρακέτες",
+      "exampleEl": "Αγόρασα μια καινούργια ρακέτα για τένις.",
+      "exampleDe": "Ich habe einen neuen Tennisschläger gekauft."
+    },
+    {
+      "id": "voc_sport_045",
+      "el": "αντοχή",
+      "article": "η",
+      "de": "Ausdauer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αντοχής",
+      "exampleEl": "Ο μαραθώνιος χρειάζεται μεγάλη αντοχή.",
+      "exampleDe": "Der Marathon erfordert große Ausdauer."
+    },
+    {
+      "id": "voc_sport_046",
+      "el": "χάνω",
+      "article": null,
+      "de": "verlieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: έχασα · Konj.: να χάσω",
+      "exampleEl": "Χάσαμε τον αγώνα, αλλά παίξαμε με ψυχή.",
+      "exampleDe": "Wir haben das Spiel verloren, aber mit Herz gespielt."
+    },
+    {
+      "id": "voc_sport_047",
+      "el": "γυμνάζομαι",
+      "article": null,
+      "de": "Sport treiben / trainieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: γυμνάστηκα · Konj.: να γυμναστώ",
+      "exampleEl": "Προσπαθώ να γυμνάζομαι τουλάχιστον τρεις φορές την εβδομάδα.",
+      "exampleDe": "Ich versuche, mindestens dreimal pro Woche Sport zu treiben."
+    },
+    {
+      "id": "voc_sport_048",
+      "el": "πηδάω",
+      "article": null,
+      "de": "springen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: πήδηξα · Konj.: να πηδήξω",
+      "exampleEl": "Ο αθλητής πηδάει πολύ ψηλά.",
+      "exampleDe": "Der Sportler springt sehr hoch."
+    },
+    {
+      "id": "voc_sport_049",
+      "el": "αθλητικός",
+      "article": null,
+      "de": "sportlich / Sport-",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "αθλητικός, -ή, -ό",
+      "exampleEl": "Φοράω πάντα άνετα αθλητικά παπούτσια.",
+      "exampleDe": "Ich trage immer bequeme Sportschuhe."
+    },
+    {
+      "id": "voc_sport_050",
+      "el": "γρήγορος",
+      "article": null,
+      "de": "schnell",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "γρήγορος, -η, -ο",
+      "exampleEl": "Είναι ο πιο γρήγορος δρομέας της ομάδας.",
+      "exampleDe": "Er ist der schnellste Läufer der Mannschaft."
     }
   ]
 }

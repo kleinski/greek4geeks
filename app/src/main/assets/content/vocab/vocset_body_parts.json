@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "id": "vocset_body_parts",
   "title": "Körperteile",
-  "subtitle": "25 wichtige Körperteile auf Neugriechisch mit Artikeln, Formen und Beispielsätzen",
+  "subtitle": "50 wichtige Körperteile auf Neugriechisch mit Artikeln, Formen und Beispielsätzen",
   "entries": [
     {
       "id": "voc_body_001",
@@ -253,6 +253,256 @@
       "extraForm": "Gen.: του αγκώνα · Pl.: οι αγκώνες",
       "exampleEl": "Μην ακουμπάς τους αγκώνες σου στο τραπέζι.",
       "exampleDe": "Stütz deine Ellbogen nicht auf dem Tisch ab."
+    },
+    {
+      "id": "voc_body_026",
+      "el": "μέτωπο",
+      "article": "το",
+      "de": "Stirn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μετώπου · Pl.: τα μέτωπα",
+      "exampleEl": "Το μέτωπό του είναι ζεστό, μάλλον έχει πυρετό.",
+      "exampleDe": "Seine Stirn ist warm, er hat wahrscheinlich Fieber."
+    },
+    {
+      "id": "voc_body_027",
+      "el": "φρύδι",
+      "article": "το",
+      "de": "Augenbraue",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φρυδιού · Pl.: τα φρύδια",
+      "exampleEl": "Σήκωσε το φρύδι του με απορία.",
+      "exampleDe": "Er hob verwundert die Augenbraue."
+    },
+    {
+      "id": "voc_body_028",
+      "el": "βλεφαρίδα",
+      "article": "η",
+      "de": "Wimper",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βλεφαρίδας · Pl.: οι βλεφαρίδες",
+      "exampleEl": "Έχει πολύ μακριές βλεφαρίδες.",
+      "exampleDe": "Sie hat sehr lange Wimpern."
+    },
+    {
+      "id": "voc_body_029",
+      "el": "χείλος",
+      "article": "το",
+      "de": "Lippe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χείλους · Pl.: τα χείλη",
+      "exampleEl": "Τα χείλη μου σκάσανε από το κρύο.",
+      "exampleDe": "Meine Lippen sind von der Kälte spröde geworden."
+    },
+    {
+      "id": "voc_body_030",
+      "el": "δόντι",
+      "article": "το",
+      "de": "Zahn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δοντιού · Pl.: τα δόντια",
+      "exampleEl": "Πλένω τα δόντια μου δύο φορές τη μέρα.",
+      "exampleDe": "Ich putze mir zweimal am Tag die Zähne."
+    },
+    {
+      "id": "voc_body_031",
+      "el": "γλώσσα",
+      "article": "η",
+      "de": "Zunge",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γλώσσας · Pl.: οι γλώσσες",
+      "exampleEl": "Έκαψα τη γλώσσα μου με τη ζεστή σούπα.",
+      "exampleDe": "Ich habe mir die Zunge an der heißen Suppe verbrannt."
+    },
+    {
+      "id": "voc_body_032",
+      "el": "πηγούνι",
+      "article": "το",
+      "de": "Kinn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πηγουνιού · Pl.: τα πηγούνια",
+      "exampleEl": "Ακούμπησε το πηγούνι του στο χέρι του.",
+      "exampleDe": "Er stützte sein Kinn auf seine Hand."
+    },
+    {
+      "id": "voc_body_033",
+      "el": "σαγόνι",
+      "article": "το",
+      "de": "Kiefer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σαγονιού · Pl.: τα σαγόνια",
+      "exampleEl": "Με πονάει το σαγόνι μου από χθες.",
+      "exampleDe": "Mein Kiefer tut mir seit gestern weh."
+    },
+    {
+      "id": "voc_body_034",
+      "el": "παλάμη",
+      "article": "η",
+      "de": "Handfläche",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της παλάμης · Pl.: οι παλάμες",
+      "exampleEl": "Άνοιξε την παλάμη σου για να σου δώσω τα νομίσματα.",
+      "exampleDe": "Öffne deine Handfläche, damit ich dir die Münzen geben kann."
+    },
+    {
+      "id": "voc_body_035",
+      "el": "αντίχειρας",
+      "article": "ο",
+      "de": "Daumen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αντίχειρα · Pl.: οι αντίχειρες",
+      "exampleEl": "Χτύπησα τον αντίχειρά μου με το σφυρί.",
+      "exampleDe": "Ich habe mir mit dem Hammer auf den Daumen geschlagen."
+    },
+    {
+      "id": "voc_body_036",
+      "el": "γάμπα",
+      "article": "η",
+      "de": "Wade",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γάμπας · Pl.: οι γάμπες",
+      "exampleEl": "Έπαθα κράμπα στη γάμπα μου ενώ κολυμπούσα.",
+      "exampleDe": "Ich habe beim Schwimmen einen Krampf in der Wade bekommen."
+    },
+    {
+      "id": "voc_body_037",
+      "el": "φτέρνα",
+      "article": "η",
+      "de": "Ferse",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φτέρνας · Pl.: οι φτέρνες",
+      "exampleEl": "Τα καινούρια παπούτσια με χτυπάνε στη φτέρνα.",
+      "exampleDe": "Die neuen Schuhe drücken mich an der Ferse."
+    },
+    {
+      "id": "voc_body_038",
+      "el": "πέλμα",
+      "article": "το",
+      "de": "Fußsohle",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πέλματος · Pl.: τα πέλματα",
+      "exampleEl": "Περπάτησα ξυπόλυτος στην άμμο και έκαψα τα πέλματά μου.",
+      "exampleDe": "Ich bin barfuß im Sand gelaufen und habe mir die Fußsohlen verbrannt."
+    },
+    {
+      "id": "voc_body_039",
+      "el": "δέρμα",
+      "article": "το",
+      "de": "Haut",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δέρματος · Pl.: τα δέρματα",
+      "exampleEl": "Πρέπει να προστατεύεις το δέρμα σου από τον ήλιο.",
+      "exampleDe": "Du musst deine Haut vor der Sonne schützen."
+    },
+    {
+      "id": "voc_body_040",
+      "el": "κόκαλο",
+      "article": "το",
+      "de": "Knochen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κόκαλου · Pl.: τα κόκαλα",
+      "exampleEl": "Έσπασε ένα κόκαλο στο χέρι του.",
+      "exampleDe": "Er hat sich einen Knochen im Arm gebrochen."
+    },
+    {
+      "id": "voc_body_041",
+      "el": "μυς",
+      "article": "ο",
+      "de": "Muskel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μυός · Pl.: οι μύες",
+      "exampleEl": "Μετά τη γυμναστική πονάνε όλοι οι μύες μου.",
+      "exampleDe": "Nach dem Sport tun mir alle Muskeln weh."
+    },
+    {
+      "id": "voc_body_042",
+      "el": "αίμα",
+      "article": "το",
+      "de": "Blut",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αίματος",
+      "exampleEl": "Έκανα εξετάσεις αίματος το πρωί.",
+      "exampleDe": "Ich habe heute Morgen eine Blutuntersuchung gemacht."
+    },
+    {
+      "id": "voc_body_043",
+      "el": "στομάχι",
+      "article": "το",
+      "de": "Magen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του στομαχιού · Pl.: τα στομάχια",
+      "exampleEl": "Έχω βαρύ στομάχι μετά το δείπνο.",
+      "exampleDe": "Ich habe nach dem Abendessen ein schweres Gefühl im Magen."
+    },
+    {
+      "id": "voc_body_044",
+      "el": "πνεύμονας",
+      "article": "ο",
+      "de": "Lunge",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πνεύμονα · Pl.: οι πνεύμονες",
+      "exampleEl": "Ο καθαρός αέρας κάνει καλό στους πνεύμονες.",
+      "exampleDe": "Die frische Luft tut den Lungen gut."
+    },
+    {
+      "id": "voc_body_045",
+      "el": "συκώτι",
+      "article": "το",
+      "de": "Leber",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συκωτιού · Pl.: τα συκώτια",
+      "exampleEl": "Το συκώτι είναι ένα πολύ σημαντικό όργανο του σώματος.",
+      "exampleDe": "Die Leber ist ein sehr wichtiges Organ des Körpers."
+    },
+    {
+      "id": "voc_body_046",
+      "el": "νεφρό",
+      "article": "το",
+      "de": "Niere",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του νεφρού · Pl.: τα νεφρά",
+      "exampleEl": "Πρέπει να πίνουμε πολύ νερό για την υγεία των νεφρών.",
+      "exampleDe": "Wir müssen viel Wasser für die Gesundheit der Nieren trinken."
+    },
+    {
+      "id": "voc_body_047",
+      "el": "εγκέφαλος",
+      "article": "ο",
+      "de": "Gehirn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του εγκεφάλου · Pl.: οι εγκέφαλοι",
+      "exampleEl": "Ο ύπνος βοηθάει τον εγκέφαλο να ξεκουραστεί.",
+      "exampleDe": "Der Schlaf hilft dem Gehirn, sich auszuruhen."
+    },
+    {
+      "id": "voc_body_048",
+      "el": "σπονδυλική στήλη",
+      "article": "η",
+      "de": "Wirbelsäule",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σπονδυλικής στήλης · Pl.: οι σπονδυλικές στήλες",
+      "exampleEl": "Η σωστή στάση προστατεύει τη σπονδυλική στήλη.",
+      "exampleDe": "Eine gute Haltung schützt die Wirbelsäule."
+    },
+    {
+      "id": "voc_body_049",
+      "el": "σώμα",
+      "article": "το",
+      "de": "Körper",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σώματος · Pl.: τα σώματα",
+      "exampleEl": "Η άσκηση κρατάει το σώμα υγιές.",
+      "exampleDe": "Bewegung hält den Körper gesund."
+    },
+    {
+      "id": "voc_body_050",
+      "el": "θώρακας",
+      "article": "ο",
+      "de": "Brustkorb",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θώρακα · Pl.: οι θώρακες",
+      "exampleEl": "Ένιωσε έναν ελαφρύ πόνο στον θώρακα.",
+      "exampleDe": "Er spürte einen leichten Schmerz im Brustkorb."
     }
   ]
 }

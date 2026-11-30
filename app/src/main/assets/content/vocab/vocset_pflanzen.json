@@ -253,6 +253,256 @@
       "extraForm": "Gen.: της τουλίπας",
       "exampleEl": "Η τουλίπα ανθίζει την άνοιξη.",
       "exampleDe": "Die Tulpe blüht im Frühling."
+    },
+    {
+      "id": "voc_pflanzen_026",
+      "el": "θάμνος",
+      "article": "ο",
+      "de": "Strauch / Busch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θάμνου · Pl.: οι θάμνοι",
+      "exampleEl": "Ένα μικρό πουλί κρύφτηκε μέσα στον θάμνο.",
+      "exampleDe": "Ein kleiner Vogel versteckte sich im Strauch."
+    },
+    {
+      "id": "voc_pflanzen_027",
+      "el": "δάσος",
+      "article": "το",
+      "de": "Wald",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δάσους · Pl.: τα δάση",
+      "exampleEl": "Περπατάμε συχνά στο δάσος το Σαββατοκύριακο.",
+      "exampleDe": "Wir gehen am Wochenende oft im Wald spazieren."
+    },
+    {
+      "id": "voc_pflanzen_028",
+      "el": "γλάστρα",
+      "article": "η",
+      "de": "Blumentopf",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γλάστρας · Pl.: οι γλάστρες",
+      "exampleEl": "Έχουμε πολλές γλάστρες στο μπαλκόνι.",
+      "exampleDe": "Wir haben viele Blumentöpfe auf dem Balkon."
+    },
+    {
+      "id": "voc_pflanzen_029",
+      "el": "χώμα",
+      "article": "το",
+      "de": "Erde / Boden",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χώματος",
+      "exampleEl": "Το χώμα στον κήπο είναι πολύ γόνιμο.",
+      "exampleDe": "Die Erde im Garten ist sehr fruchtbar."
+    },
+    {
+      "id": "voc_pflanzen_030",
+      "el": "άνθος",
+      "article": "το",
+      "de": "Blüte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του άνθους · Pl.: τα άνθη",
+      "exampleEl": "Τα λευκά άνθη της λεμονιάς μυρίζουν υπέροχα.",
+      "exampleDe": "Die weißen Blüten des Zitronenbaums duften wunderbar."
+    },
+    {
+      "id": "voc_pflanzen_031",
+      "el": "μπουμπούκι",
+      "article": "το",
+      "de": "Knospe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μπουμπουκιού · Pl.: τα μπουμπούκια",
+      "exampleEl": "Τα μπουμπούκια ανοίγουν με τον ζεστό ήλιο.",
+      "exampleDe": "Die Knospen öffnen sich in der warmen Sonne."
+    },
+    {
+      "id": "voc_pflanzen_032",
+      "el": "αγκάθι",
+      "article": "το",
+      "de": "Dorn / Stachel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αγκαθιού · Pl.: τα αγκάθια",
+      "exampleEl": "Πρόσεχε, αυτό το τριαντάφυλλο έχει αγκάθια.",
+      "exampleDe": "Pass auf, diese Rose hat Dornen."
+    },
+    {
+      "id": "voc_pflanzen_033",
+      "el": "καρπός",
+      "article": "ο",
+      "de": "Frucht",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καρπού · Pl.: οι καρποί",
+      "exampleEl": "Το δέντρο έδωσε πολλούς καρπούς φέτος.",
+      "exampleDe": "Der Baum hat dieses Jahr viele Früchte getragen."
+    },
+    {
+      "id": "voc_pflanzen_034",
+      "el": "βασιλικός",
+      "article": "ο",
+      "de": "Basilikum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βασιλικού",
+      "exampleEl": "Ο φρέσκος βασιλικός δίνει ωραίο άρωμα στη σάλτσα.",
+      "exampleDe": "Frisches Basilikum gibt der Soße ein schönes Aroma."
+    },
+    {
+      "id": "voc_pflanzen_035",
+      "el": "ρίγανη",
+      "article": "η",
+      "de": "Oregano",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ρίγανης",
+      "exampleEl": "Βάζουμε πάντα λίγη ρίγανη στη χωριάτικη σαλάτα.",
+      "exampleDe": "Wir geben immer etwas Oregano auf den griechischen Salat."
+    },
+    {
+      "id": "voc_pflanzen_036",
+      "el": "δυόσμος",
+      "article": "ο",
+      "de": "Minze",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δυόσμου",
+      "exampleEl": "Ο δυόσμος μεγαλώνει εύκολα σε μια γλάστρα.",
+      "exampleDe": "Die Minze wächst leicht in einem Blumentopf."
+    },
+    {
+      "id": "voc_pflanzen_037",
+      "el": "θυμάρι",
+      "article": "το",
+      "de": "Thymian",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θυμαριού",
+      "exampleEl": "Στα βουνά της Ελλάδας φυτρώνει άγριο θυμάρι.",
+      "exampleDe": "In den Bergen Griechenlands wächst wilder Thymian."
+    },
+    {
+      "id": "voc_pflanzen_038",
+      "el": "λεβάντα",
+      "article": "η",
+      "de": "Lavendel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της λεβάντας",
+      "exampleEl": "Η λεβάντα έχει μοβ χρώμα και ευχάριστο άρωμα.",
+      "exampleDe": "Der Lavendel hat eine violette Farbe und einen angenehmen Duft."
+    },
+    {
+      "id": "voc_pflanzen_039",
+      "el": "γιασεμί",
+      "article": "το",
+      "de": "Jasmin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γιασεμιού",
+      "exampleEl": "Το βράδυ μυρίζει έντονα το γιασεμί στην αυλή.",
+      "exampleDe": "Abends duftet der Jasmin im Hof sehr intensiv."
+    },
+    {
+      "id": "voc_pflanzen_040",
+      "el": "παπαρούνα",
+      "article": "η",
+      "de": "Mohnblume",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της παπαρούνας · Pl.: οι παπαρούνες",
+      "exampleEl": "Την άνοιξη τα χωράφια γεμίζουν κόκκινες παπαρούνες.",
+      "exampleDe": "Im Frühling füllen sich die Felder mit roten Mohnblumen."
+    },
+    {
+      "id": "voc_pflanzen_041",
+      "el": "λεμονιά",
+      "article": "η",
+      "de": "Zitronenbaum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της λεμονιάς · Pl.: οι λεμονιές",
+      "exampleEl": "Στην αυλή μας έχουμε μια μεγάλη λεμονιά.",
+      "exampleDe": "In unserem Hof haben wir einen großen Zitronenbaum."
+    },
+    {
+      "id": "voc_pflanzen_042",
+      "el": "πορτοκαλιά",
+      "article": "η",
+      "de": "Orangenbaum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πορτοκαλιάς · Pl.: οι πορτοκαλιές",
+      "exampleEl": "Η πορτοκαλιά είναι γεμάτη ώριμα πορτοκάλια.",
+      "exampleDe": "Der Orangenbaum ist voller reifer Orangen."
+    },
+    {
+      "id": "voc_pflanzen_043",
+      "el": "συκιά",
+      "article": "η",
+      "de": "Feigenbaum",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της συκιάς · Pl.: οι συκιές",
+      "exampleEl": "Καθόμαστε το καλοκαίρι κάτω από τη σκιά της συκιάς.",
+      "exampleDe": "Im Sommer sitzen wir unter dem Schatten des Feigenbaums."
+    },
+    {
+      "id": "voc_pflanzen_044",
+      "el": "κυπαρίσσι",
+      "article": "το",
+      "de": "Zypresse",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κυπαρισσιού · Pl.: τα κυπαρίσσια",
+      "exampleEl": "Ψηλά κυπαρίσσια στέκονται δίπλα στον δρόμο.",
+      "exampleDe": "Hohe Zypressen stehen neben der Straße."
+    },
+    {
+      "id": "voc_pflanzen_045",
+      "el": "πλάτανος",
+      "article": "ο",
+      "de": "Platane",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πλάτανου · Pl.: οι πλάτανοι",
+      "exampleEl": "Στην πλατεία του χωριού υπάρχει ένας παλιός πλάτανος.",
+      "exampleDe": "Auf dem Dorfplatz steht eine alte Platane."
+    },
+    {
+      "id": "voc_pflanzen_046",
+      "el": "έλατο",
+      "article": "το",
+      "de": "Tanne",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του έλατου · Pl.: τα έλατα",
+      "exampleEl": "Τα έλατα καλύπτουν τις πλαγιές του βουνού.",
+      "exampleDe": "Die Tannen bedecken die Hänge des Berges."
+    },
+    {
+      "id": "voc_pflanzen_047",
+      "el": "ποτίζω",
+      "article": null,
+      "de": "gießen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: πότισα · Konj.: να ποτίσω",
+      "exampleEl": "Ποτίζω τα λουλούδια κάθε απόγευμα το καλοκαίρι.",
+      "exampleDe": "Ich gieße die Blumen im Sommer jeden Nachmittag."
+    },
+    {
+      "id": "voc_pflanzen_048",
+      "el": "φυτεύω",
+      "article": null,
+      "de": "pflanzen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: φύτεψα · Konj.: να φυτέψω",
+      "exampleEl": "Φυτεύουμε ντομάτες και πιπεριές στον κήπο.",
+      "exampleDe": "Wir pflanzen Tomaten und Paprika im Garten."
+    },
+    {
+      "id": "voc_pflanzen_049",
+      "el": "ανθίζω",
+      "article": null,
+      "de": "blühen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: άνθισα · Konj.: να ανθίσω",
+      "exampleEl": "Οι αμυγδαλιές ανθίζουν πολύ νωρίς κάθε χρόνο.",
+      "exampleDe": "Die Mandelbäume blühen jedes Jahr sehr früh."
+    },
+    {
+      "id": "voc_pflanzen_050",
+      "el": "μαραίνομαι",
+      "article": null,
+      "de": "verwelken",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: μαράθηκα · Konj.: να μαραθώ",
+      "exampleEl": "Χωρίς νερό τα φυτά μαραίνονται γρήγορα.",
+      "exampleDe": "Ohne Wasser verwelken die Pflanzen schnell."
     }
   ]
 }
