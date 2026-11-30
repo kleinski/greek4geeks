@@ -215,3 +215,10 @@ Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Age
 - Hardware-Tastatur-Shortcuts (`1–4`, `Enter`, Navigation per Tastatur) für Tablets.
 - Export/Import des lokalen Lernstands (JSON-Backup).
 - *Bewusst dauerhaft draußen:* Gamification (Streaks, XP, Herzen, Badges).
+
+### Offene To-Dos
+- [ ] **Buchstabentabelle:** Dedizierte, übersichtliche Buchstabentabelle (griechisches Alphabet & Aussprache) noch prominenter/kompakter nutzbar machen.
+- [ ] **Phonetik & Genus bei griechischen Wörtern:** Griechische Wörter mit phonetischer Darstellung (Lautschrift/Aussprachehilfe) und expliziter Angabe des Geschlechts (Maskulinum / Femininum / Neutrum) anzeigen.
+- [ ] **Deutsche Artikel (optional):** Prüfen/ergänzen, bei den deutschen Begriffen ebenfalls die Artikel (`der`/`die`/`das`) mit anzugeben.
+- [ ] **OTA-Update-Details:** Wenn neue Inhalte verfügbar sind, konkret anzeigen, **welche** neuen/aktualisierten Inhalte (z. B. welche Vokabel-Sets, Module oder Tabellen) hinzugekommen sind.
+- [ ] **Vokabel-Index (Nachschlagewerk):** Durchsuchbarer Gesamt-Index über alle Vokabeln zum direkten Nachschlagen (DE ↔ EL).
