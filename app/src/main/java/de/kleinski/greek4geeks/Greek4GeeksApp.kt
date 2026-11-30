@@ -5,6 +5,7 @@ import android.content.Context
 import de.kleinski.greek4geeks.core.audio.GreekSpeechPlayer
 import de.kleinski.greek4geeks.core.audio.SfxPlayer
 import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
+import de.kleinski.greek4geeks.data.local.backup.LearningBackupManager
 import de.kleinski.greek4geeks.data.local.db.GreekDatabase
 import de.kleinski.greek4geeks.data.local.settings.SettingsDataStore
 import de.kleinski.greek4geeks.data.remote.ContentSyncManager
@@ -31,6 +32,7 @@ class AppContainer(context: Context) {
     val srsRepository: SrsRepository = SrsRepositoryImpl(database.srsDao())
     val progressRepository: ProgressRepository = ProgressRepositoryImpl(database.progressDao())
     val settingsRepository: SettingsRepository = SettingsDataStore(context)
+    val learningBackupManager = LearningBackupManager(database, settingsRepository)
 
     val srsScheduler: SrsScheduler = FsrsScheduler()
     val buildPracticeSessionUseCase = BuildPracticeSessionUseCase(contentRepository, srsRepository)

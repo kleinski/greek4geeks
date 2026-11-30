@@ -3,6 +3,17 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.6] - 2026-11-30 — Lernstand-Backup (Export/Import) & 550 Vokabeln
+
+### Neu: Lernstand sichern (JSON-Backup)
+- **Export & Import über Android Storage Access Framework:** Vollständiges JSON-Backup für SRS-Karten, Lernverlauf (`review_logs`), gelesene Module und App-Einstellungen direkt in den *Einstellungen* – ohne zusätzliche Speicher-Berechtigungen.
+- **Sichere Wiederherstellung:** Strikte JSON-/Enum-Validierung, Vorschau-Bestätigungsdialog vor dem Überschreiben und atomare Room-Transaktion.
+
+### Erweiterte Lerninhalte (`contentVersion: 0.1.16`)
+- **550 Vokabeln in 11 Themen-Sets:** Alle bestehenden und neuen Vokabel-Sets (*Alltag & Café*, *Reisen*, *Einkaufen*, *Kernverben*, *PC & Computer*, *Tiere*, *Pflanzen*, *Wetter*, *Körperteile*, *Musik*, *Sport*) auf jeweils 50 Einträge mit Artikeln, Formen und Beispielsätzen erweitert.
+
+---
+
 ## [0.1.5] - 2026-11-29 — Vokabeltrainer (FSRS) & Praxis (10 Spezial-Trainer)
 
 ### Neu: Vokabeltrainer (`Vokabeln`-Tab)

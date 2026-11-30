@@ -31,6 +31,12 @@ OUT_DBG="$ROOT_DIR/greek4geeks-${VERSION}-android-debug.apk"
 cp "$ROOT_DIR/app/build/outputs/apk/release/app-release.apk" "$OUT_REL"
 cp "$ROOT_DIR/app/build/outputs/apk/debug/app-debug.apk" "$OUT_DBG"
 
+GDRIVE_DIR="${GREEK4GEEKS_APK_COPY_DIR:-$HOME/Google Drive/Meine Ablage/greek4geeks}"
+if [ -d "$GDRIVE_DIR" ]; then
+    cp "$OUT_REL" "$GDRIVE_DIR/"
+    echo "☁️  Copied Release APK to: $GDRIVE_DIR/$(basename "$OUT_REL")"
+fi
+
 echo ""
 echo "✅ Build successful!"
 echo "📦 Release APK: $OUT_REL"

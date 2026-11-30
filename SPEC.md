@@ -208,12 +208,12 @@ Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Age
 - **Visuelles Lernprofil & Statistik (`StatsScreen`):** 5-Achsen-Radar-Diagramm (Compose Canvas), Top-3-Schwachstellen mit direktem „Üben“-Button, Top-3-Stärken sowie 14-Tage-Rückblick aus `review_logs` & FSRS.
 - Android TTS (`el-GR`) mit 2-Stimmen-Dialogen & Tempo-Auswahl + optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR` mit Wort-für-Wort-Trefferanzeige) + optionale Feedback-Töne.
 - GitHub Over-the-Air Content-Sync (atomarer Cache für Module, Tabellen & Vokabel-Sets, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
+- Export/Import des lokalen Lernstands als JSON-Backup über Android Storage Access Framework (`CreateDocument` / `OpenDocument`) für SRS-Karten, Lernverlauf, Modul-Fortschritt und App-Einstellungen inkl. Vorschau-Bestätigung und atomarer Room-Wiederherstellung.
 - Automatisierte Release- & Content-Push-Pipeline (optimierte R8-Release-APK ~1,6 MB + optionale Debug-APK).
 
 ### Geplant für `0.2.0+`
 - Freies griechisches Tippen (`FREE_TEXT`) inkl. konfigurierbarer Tonos-Strenge.
 - Hardware-Tastatur-Shortcuts (`1–4`, `Enter`, Navigation per Tastatur) für Tablets.
-- Export/Import des lokalen Lernstands (JSON-Backup).
 - *Bewusst dauerhaft draußen:* Gamification (Streaks, XP, Herzen, Badges).
 
 ### Offene To-Dos

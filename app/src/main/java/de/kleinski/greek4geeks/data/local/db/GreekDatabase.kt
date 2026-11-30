@@ -66,14 +66,32 @@ interface SrsDao {
     @Query("SELECT * FROM srs_cards WHERE cardKey = :cardKey LIMIT 1")
     suspend fun getByKey(cardKey: String): SrsCardEntity?
 
+    @Query("SELECT * FROM srs_cards ORDER BY cardKey ASC")
+    suspend fun getAll(): List<SrsCardEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: SrsCardEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(entities: List<SrsCardEntity>)
 
     @Insert
     suspend fun insertLog(log: ReviewLogEntity)
 
+    @Insert
+    suspend fun insertAllLogs(logs: List<ReviewLogEntity>)
+
     @Query("SELECT * FROM review_logs ORDER BY reviewedAt DESC")
     fun observeAllLogs(): Flow<List<ReviewLogEntity>>
+
+    @Query("SELECT * FROM review_logs ORDER BY reviewedAt ASC")
+    suspend fun getAllLogs(): List<ReviewLogEntity>
+
+    @Query("DELETE FROM srs_cards")
+    suspend fun deleteAllCards()
+
+    @Query("DELETE FROM review_logs")
+    suspend fun deleteAllLogs()
 }
 
 @Dao
@@ -81,8 +99,17 @@ interface ProgressDao {
     @Query("SELECT * FROM module_progress")
     fun observeAll(): Flow<List<ModuleProgressEntity>>
 
+    @Query("SELECT * FROM module_progress ORDER BY moduleId ASC")
+    suspend fun getAll(): List<ModuleProgressEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: ModuleProgressEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(entities: List<ModuleProgressEntity>)
+
+    @Query("DELETE FROM module_progress")
+    suspend fun deleteAll()
 }
 
 @Database(

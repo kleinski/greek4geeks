@@ -1,5 +1,7 @@
 package de.kleinski.greek4geeks.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +15,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -23,6 +26,7 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
@@ -35,8 +39,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.kleinski.greek4geeks.AppContainer
+import de.kleinski.greek4geeks.data.local.backup.LearningBackupImportResult
+import de.kleinski.greek4geeks.data.local.backup.LearningBackupPreview
 import de.kleinski.greek4geeks.domain.model.AppSettings
 import de.kleinski.greek4geeks.domain.model.ContentManifest
 import de.kleinski.greek4geeks.domain.model.ContentSyncResult
@@ -68,7 +75,10 @@ import de.kleinski.greek4geeks.ui.stats.StatsScreen
 import de.kleinski.greek4geeks.ui.vocab.VocabPracticeMode
 import de.kleinski.greek4geeks.ui.vocab.VocabScreen
 import de.kleinski.greek4geeks.ui.vocab.VocabSessionScreen
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 enum class TopTab(val label: String, val icon: ImageVector) {
     HOME("Start", Icons.Rounded.Home),
@@ -98,6 +108,7 @@ fun Greek4GeeksRoot(
     windowWidthSizeClass: WindowWidthSizeClass
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val settings by container.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val allCards by container.srsRepository.observeAllCards().collectAsStateWithLifecycle(initialValue = emptyList())
     val allLogs by container.srsRepository.observeAllLogs().collectAsStateWithLifecycle(initialValue = emptyList())
@@ -126,6 +137,66 @@ fun Greek4GeeksRoot(
     var availableUpdate by remember { mutableStateOf<ContentUpdateInfo?>(null) }
     var isSyncingContent by remember { mutableStateOf(false) }
     var syncStatusMessage by remember { mutableStateOf<String?>(null) }
+    var isProcessingBackup by remember { mutableStateOf(false) }
+    var backupStatusMessage by remember { mutableStateOf<String?>(null) }
+    var pendingImportPreview by remember { mutableStateOf<LearningBackupPreview?>(null) }
+
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isProcessingBackup = true
+            backupStatusMessage = null
+            runCatching {
+                val exported = container.learningBackupManager.exportBackup()
+                withContext(Dispatchers.IO) {
+                    val out = context.contentResolver.openOutputStream(uri)
+                        ?: error("Ausgabedatei konnte nicht geöffnet werden.")
+                    out.bufferedWriter(Charsets.UTF_8).use { writer ->
+                        writer.write(exported.json)
+                    }
+                }
+                exported
+            }.onSuccess { exported ->
+                backupStatusMessage =
+                    "Exportiert: ${exported.cardCount} Karten, ${exported.reviewLogCount} Verlaufseinträge, ${exported.readModuleCount} gelesene Module."
+            }.onFailure { err ->
+                backupStatusMessage = "Export fehlgeschlagen: ${err.message ?: "Unbekannter Fehler"}"
+            }
+            isProcessingBackup = false
+        }
+    }
+
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isProcessingBackup = true
+            backupStatusMessage = null
+            runCatching {
+                val rawJson = withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri)
+                        ?: error("Backup-Datei konnte nicht geöffnet werden.")
+                    val maxBytes = 20 * 1024 * 1024
+                    input.use { stream ->
+                        val bytes = stream.readNBytes(maxBytes + 1)
+                        if (bytes.size > maxBytes) {
+                            error("Backup-Datei ist größer als 20 MB.")
+                        }
+                        bytes.toString(Charsets.UTF_8)
+                    }
+                }
+                container.learningBackupManager.parseAndPreview(rawJson).getOrThrow()
+            }.onSuccess { preview ->
+                pendingImportPreview = preview
+            }.onFailure { err ->
+                backupStatusMessage = "Import fehlgeschlagen: ${err.message ?: "Ungültige Backup-Datei"}"
+            }
+            isProcessingBackup = false
+        }
+    }
 
     suspend fun reloadContentFromRepo() {
         val m = container.contentRepository.getManifest()
@@ -522,6 +593,8 @@ fun Greek4GeeksRoot(
             isUsingCachedContent = isUsingCachedContent,
             isSyncingContent = isSyncingContent,
             syncStatusMessage = syncStatusMessage,
+            isProcessingBackup = isProcessingBackup,
+            backupStatusMessage = backupStatusMessage,
             onSetThemeSource = { src -> scope.launch { container.settingsRepository.setThemeSource(src) } },
             onSetDarkMode = { pref -> scope.launch { container.settingsRepository.setDarkMode(pref) } },
             onSetDeepDiveDefault = { en -> scope.launch { container.settingsRepository.setDeepDiveByDefault(en) } },
@@ -529,11 +602,72 @@ fun Greek4GeeksRoot(
             onSetSfxEnabled = { en -> scope.launch { container.settingsRepository.setSfxEnabled(en) } },
             onTestTts = { container.speechPlayer.speak("Καλημέρα! Καλώς ήρθες στο greek4geeks.") },
             onSyncContent = { triggerContentSync() },
+            onExportBackup = {
+                if (!isProcessingBackup) {
+                    exportBackupLauncher.launch("greek4geeks-backup-${LocalDate.now()}.json")
+                }
+            },
+            onImportBackup = {
+                if (!isProcessingBackup) {
+                    importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                }
+            },
             onReplayOnboarding = {
                 showSettings = false
                 forceShowOnboarding = true
             },
             onDismiss = { showSettings = false }
+        )
+    }
+
+    pendingImportPreview?.let { preview ->
+        val dateLabel = preview.backup.exportedAt.take(10).ifBlank { "unbekannt" }
+        val settingsInfo = if (preview.hasSettings) "inkl. App-Einstellungen" else "ohne App-Einstellungen"
+        AlertDialog(
+            onDismissRequest = {
+                if (!isProcessingBackup) pendingImportPreview = null
+            },
+            title = { Text("Lernstand wiederherstellen?") },
+            text = {
+                Text(
+                    "Backup vom $dateLabel ($settingsInfo):\n" +
+                        "• ${preview.cardCount} SRS-Karten\n" +
+                        "• ${preview.reviewLogCount} Verlaufseinträge\n" +
+                        "• ${preview.readModuleCount} gelesene Module\n\n" +
+                        "Der aktuelle lokale Lernstand wird dabei vollständig ersetzt."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = !isProcessingBackup,
+                    onClick = {
+                        scope.launch {
+                            isProcessingBackup = true
+                            when (val res = container.learningBackupManager.importBackup(preview.backup)) {
+                                is LearningBackupImportResult.Success -> {
+                                    backupStatusMessage =
+                                        "Importiert: ${res.cardCount} Karten, ${res.reviewLogCount} Verlaufseinträge, ${res.readModuleCount} gelesene Module."
+                                }
+                                is LearningBackupImportResult.Error -> {
+                                    backupStatusMessage = "Import fehlgeschlagen: ${res.message}"
+                                }
+                            }
+                            pendingImportPreview = null
+                            isProcessingBackup = false
+                        }
+                    }
+                ) {
+                    Text("Wiederherstellen")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    enabled = !isProcessingBackup,
+                    onClick = { pendingImportPreview = null }
+                ) {
+                    Text("Abbrechen")
+                }
+            }
         )
     }
 

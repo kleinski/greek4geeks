@@ -15,6 +15,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -44,6 +46,8 @@ fun SettingsDialog(
     isUsingCachedContent: Boolean,
     isSyncingContent: Boolean,
     syncStatusMessage: String?,
+    isProcessingBackup: Boolean,
+    backupStatusMessage: String?,
     onSetThemeSource: (ThemeSource) -> Unit,
     onSetDarkMode: (DarkModePreference) -> Unit,
     onSetDeepDiveDefault: (Boolean) -> Unit,
@@ -51,6 +55,8 @@ fun SettingsDialog(
     onSetSfxEnabled: (Boolean) -> Unit,
     onTestTts: () -> Unit,
     onSyncContent: () -> Unit,
+    onExportBackup: () -> Unit,
+    onImportBackup: () -> Unit,
     onReplayOnboarding: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -198,6 +204,57 @@ fun SettingsDialog(
                 if (!syncStatusMessage.isNullOrBlank()) {
                     Text(
                         text = syncStatusMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+
+                HorizontalDivider()
+                Text(
+                    text = "Lernstand sichern (JSON-Backup)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "Sichert SRS-Karten, Lernverlauf, gelesene Module und Einstellungen als JSON-Datei.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onExportBackup,
+                        enabled = !isProcessingBackup,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(999.dp)
+                    ) {
+                        if (isProcessingBackup) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Icon(Icons.Rounded.FileUpload, contentDescription = null)
+                        }
+                        Spacer(Modifier.padding(horizontal = 4.dp))
+                        Text("Exportieren")
+                    }
+                    OutlinedButton(
+                        onClick = onImportBackup,
+                        enabled = !isProcessingBackup,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(999.dp)
+                    ) {
+                        Icon(Icons.Rounded.FileDownload, contentDescription = null)
+                        Spacer(Modifier.padding(horizontal = 4.dp))
+                        Text("Importieren")
+                    }
+                }
+                if (!backupStatusMessage.isNullOrBlank()) {
+                    Text(
+                        text = backupStatusMessage,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
