@@ -313,3 +313,45 @@ Wenn die Änderungen direkt als Over-the-Air Content-Update auf GitHub `main` ve
 ```
 
 Das Skript führt automatisch `./gradlew testDebugUnitTest` aus, committet die Änderungen und pusht auf `origin/main` – ab diesem Moment bieten alle installierten `greek4geeks`-Apps das neue Content-Paket als Live-Update an.
+
+---
+
+## 6. Bewährter Prompt für lokale LLMs (neue Vokabel-Sets)
+
+Für lokale Modelle (z. B. `gemma-4-26b-a4b-it-4bit` über oMLX + MCP-Server `greek4geeks-content`) hat sich folgender Prompt bewährt, um leere Felder, Duplikate, falsche Artikel, künstliche Plurale und Wortverwechslungen zu vermeiden:
+
+```text
+Erstelle ein neues Vokabel-Set für greek4geeks zum Thema: [THEMA] (genau 25 Einträge).
+
+Arbeite strikt in dieser Reihenfolge:
+
+1. Bestand prüfen:
+   - Rufe zuerst `inspect_content()` und `get_content_template(kind="vocab_set")` auf.
+   - Prüfe, dass weder die Set-ID (`vocset_<thema>`, nur Kleinbuchstaben/Unterstriche, kein Sprach-Zusatz wie `_deutsch`) noch einzelne Vokabeln bereits doppelt vorkommen.
+   - Titel kurz und klar auf Deutsch ohne Sprachzusatz (z. B. „Musik“, nicht „Musik (Deutsch)“).
+
+2. Vokabeln entwerfen & selbst prüfen (BEVOR du `add_vocab_set` aufrufst):
+   - Verwende ausschließlich gebräuchliches, modernes Alltags-Neugriechisch (Dimotiki) mit monotonischem Tonos (ά, έ, ή, ί, ό, ύ, ώ) und Schluss-Sigma (ς).
+   - KEINE geratenen, seltenen oder altgriechischen Wörter. Wenn du dir bei einem Wort unsicher bist, wähle ein häufigeres, sicheres Alltagswort zum Thema.
+   - Prüfe vor dem Speichern jeden einzelnen der 25 Einträge gegen diese Checkliste:
+     a) Keine doppelten `id`s und keine doppelten griechischen Wörter (`el`).
+     b) Artikel passt exakt zum Genus/zur Endung (`ο` Mask., `η` Fem., `το` Neutr., `τα` Pl.).
+     c) `partOfSpeech` sauber und einheitlich setzen (`"Nomen"`, `"Verb"`, `"Adjektiv"`, `"Adverb"` – niemals generisch `"Wort"`).
+     d) Korrekter Tonos (inkl. Genitiv-Akzentverschiebung wie `ο αστράγαλος → του αστραγάλου` und Zweitakzent bei Enklitika wie `το πρόσωπό μου`, `το γόνατό μου`).
+     e) KEIN Feld darf `null` oder leer sein:
+        - `extraForm`: immer Genitiv + Plural (z. B. `"Gen.: του σπιτιού · Pl.: τα σπίτια"`) bzw. bei Verben Aorist-Stamm. Bei unzählbaren Begriffen (Singularetantum wie `η ακοή`, `η ζωντανή μουσική`) nur den Genitiv angeben – keine künstlichen Plurale erfinden.
+        - `exampleEl` & `exampleDe`: vollständiger, natürlicher Alltagssatz (keine Fragmente, keine Tautologien wie „Der Sänger singt.“ und keine generischen Sätze wie „X ist wichtig.“).
+     f) Wortbedeutung auf Deutsch und alle Wörter im Beispielsatz exakt gegenprüfen (keine Bedeutungsverwechslungen wie νύχι ≠ νύχτα, κόκαλο ≠ καρπός, κελάηδισμα = Vogelgezwitscher ≠ Gesang, ραβδιά = Stockschlag ≠ μπαγκέτα/Taktstock).
+   - **Web-Gegenprüfung (Pflicht bei Webzugriff):** Prüfe jeden griechischen Begriff (Schreibweise, Tonos, Artikel/Genus, Genitiv/Plural und Alltagsbedeutung) über die Websuche gegen ein verlässliches Wörterbuch (z. B. Wiktionary, Glosbe, Lexigram oder dict.cc), bevor du das Set speicherst. Übernimm keinen Begriff ungeprüft aus dem Gedächtnis.
+
+3. Trockenlauf & Speichern:
+   - Rufe zuerst `add_vocab_set(..., dry_run=true)` auf.
+   - Nur wenn der Dry-Run fehlerfrei ist, rufe `add_vocab_set(..., dry_run=false)` auf.
+
+4. Validierung & Abschlussbericht:
+   - Führe `run_content_tests()` aus (bei Änderungen an bestehenden JSONs ggf. `./gradlew :app:testDebugUnitTest --rerun`).
+   - Gib am Ende eine kompakte Übersicht (ID, Artikel + Griechisch, Deutsch, `extraForm`) aus und markiere explizit alle Einträge, bei denen du dir unter 95 % sicher bist, damit sie gezielt gegengeprüft werden können.
+```
+
+**Empfohlener zweiter Durchgang (Self-Review):** Nach dem Speichern lohnt ein kurzer Folge-Prompt:
+*„Prüfe die gespeicherte Datei noch einmal kritisch auf falsche Artikel, Tonos-Fehler, unpassende Wörter in Beispielsätzen, künstliche Plurale und fehlende Felder.“*

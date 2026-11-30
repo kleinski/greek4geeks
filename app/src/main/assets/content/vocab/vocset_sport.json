@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_sport",
+  "title": "Sport",
+  "subtitle": "25 wichtige Wörter rund um Sport, Training und Bewegung",
+  "entries": [
+    {
+      "id": "voc_sport_001",
+      "el": "αθλητισμός",
+      "article": "ο",
+      "de": "Sport (allgemein)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αθλητισμού",
+      "exampleEl": "Ο αθλητισμός κάνει καλό στην υγεία.",
+      "exampleDe": "Sport tut der Gesundheit gut."
+    },
+    {
+      "id": "voc_sport_002",
+      "el": "ποδόσφαιρο",
+      "article": "το",
+      "de": "Fußball",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ποδοσφαίρου",
+      "exampleEl": "Παίζουμε ποδόσφαιρο κάθε Κυριακή.",
+      "exampleDe": "Wir spielen jeden Sonntag Fußball."
+    },
+    {
+      "id": "voc_sport_003",
+      "el": "μπάσκετ",
+      "article": "το",
+      "de": "Basketball",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μπάσκετ",
+      "exampleEl": "Το μπάσκετ είναι πολύ δημοφιλές στην Ελλάδα.",
+      "exampleDe": "Basketball ist in Griechenland sehr beliebt."
+    },
+    {
+      "id": "voc_sport_004",
+      "el": "βόλεϊ",
+      "article": "το",
+      "de": "Volleyball",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του βόλεϊ",
+      "exampleEl": "Το καλοκαίρι παίζουμε βόλεϊ στην παραλία.",
+      "exampleDe": "Im Sommer spielen wir Volleyball am Strand."
+    },
+    {
+      "id": "voc_sport_005",
+      "el": "τένις",
+      "article": "το",
+      "de": "Tennis",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τένις",
+      "exampleEl": "Έχω μάθημα τένις το απόγευμα.",
+      "exampleDe": "Ich habe am Nachmittag Tennisunterricht."
+    },
+    {
+      "id": "voc_sport_006",
+      "el": "κολύμβηση",
+      "article": "η",
+      "de": "Schwimmen (Sportart)",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κολύμβησης",
+      "exampleEl": "Η κολύμβηση είναι πολύ υγιεινή άσκηση.",
+      "exampleDe": "Schwimmen ist eine sehr gesunde Bewegung."
+    },
+    {
+      "id": "voc_sport_007",
+      "el": "τρέξιμο",
+      "article": "το",
+      "de": "Laufen / Joggen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τρεξίματος",
+      "exampleEl": "Πάω για τρέξιμο στο πάρκο κάθε πρωί.",
+      "exampleDe": "Ich gehe jeden Morgen im Park laufen."
+    },
+    {
+      "id": "voc_sport_008",
+      "el": "ποδηλασία",
+      "article": "η",
+      "de": "Radfahren",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ποδηλασίας",
+      "exampleEl": "Του αρέσει πολύ η ποδηλασία στο βουνό.",
+      "exampleDe": "Er mag das Radfahren in den Bergen sehr."
+    },
+    {
+      "id": "voc_sport_009",
+      "el": "αθλητής",
+      "article": "ο",
+      "de": "Sportler",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αθλητή · Pl.: οι αθλητές",
+      "exampleEl": "Ο αθλητής προετοιμάζεται για τους αγώνες.",
+      "exampleDe": "Der Sportler bereitet sich auf die Wettkämpfe vor."
+    },
+    {
+      "id": "voc_sport_010",
+      "el": "αθλήτρια",
+      "article": "η",
+      "de": "Sportlerin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αθλήτριας · Pl.: οι αθλήτριες",
+      "exampleEl": "Η αθλήτρια κέρδισε το χρυσό μετάλλιο.",
+      "exampleDe": "Die Sportlerin hat die Goldmedaille gewonnen."
+    },
+    {
+      "id": "voc_sport_011",
+      "el": "προπονητής",
+      "article": "ο",
+      "de": "Trainer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προπονητή · Pl.: οι προπονητές",
+      "exampleEl": "Ο προπονητής έδωσε οδηγίες στην ομάδα.",
+      "exampleDe": "Der Trainer gab der Mannschaft Anweisungen."
+    },
+    {
+      "id": "voc_sport_012",
+      "el": "προπόνηση",
+      "article": "η",
+      "de": "Training",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της προπόνησης · Pl.: οι προπονήσεις",
+      "exampleEl": "Η σημερινή προπόνηση ήταν πολύ κουραστική.",
+      "exampleDe": "Das heutige Training war sehr anstrengend."
+    },
+    {
+      "id": "voc_sport_013",
+      "el": "ομάδα",
+      "article": "η",
+      "de": "Mannschaft / Team",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ομάδας · Pl.: οι ομάδες",
+      "exampleEl": "Η ομάδα μας έπαιξε πολύ καλά σήμερα.",
+      "exampleDe": "Unsere Mannschaft hat heute sehr gut gespielt."
+    },
+    {
+      "id": "voc_sport_014",
+      "el": "αγώνας",
+      "article": "ο",
+      "de": "Spiel / Wettkampf",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αγώνα · Pl.: οι αγώνες",
+      "exampleEl": "Ο αγώνας ξεκινάει στις οκτώ το βράδυ.",
+      "exampleDe": "Das Spiel beginnt um acht Uhr abends."
+    },
+    {
+      "id": "voc_sport_015",
+      "el": "γήπεδο",
+      "article": "το",
+      "de": "Stadion / Spielfeld",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γηπέδου · Pl.: τα γήπεδα",
+      "exampleEl": "Το γήπεδο ήταν γεμάτο κόσμο.",
+      "exampleDe": "Das Stadion war voller Menschen."
+    },
+    {
+      "id": "voc_sport_016",
+      "el": "γυμναστήριο",
+      "article": "το",
+      "de": "Fitnessstudio / Turnhalle",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γυμναστηρίου · Pl.: τα γυμναστήρια",
+      "exampleEl": "Πηγαίνω στο γυμναστήριο τρεις φορές την εβδομάδα.",
+      "exampleDe": "Ich gehe dreimal pro Woche ins Fitnessstudio."
+    },
+    {
+      "id": "voc_sport_017",
+      "el": "μπάλα",
+      "article": "η",
+      "de": "Ball",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μπάλας · Pl.: οι μπάλες",
+      "exampleEl": "Πέταξέ μου την μπάλα!",
+      "exampleDe": "Wirf mir den Ball zu!"
+    },
+    {
+      "id": "voc_sport_018",
+      "el": "νίκη",
+      "article": "η",
+      "de": "Sieg",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της νίκης · Pl.: οι νίκες",
+      "exampleEl": "Γιορτάσαμε τη μεγάλη νίκη της ομάδας μας.",
+      "exampleDe": "Wir feierten den großen Sieg unserer Mannschaft."
+    },
+    {
+      "id": "voc_sport_019",
+      "el": "ήττα",
+      "article": "η",
+      "de": "Niederlage",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ήττας · Pl.: οι ήττες",
+      "exampleEl": "Δεν απογοητευόμαστε από μία ήττα.",
+      "exampleDe": "Wir lassen uns von einer Niederlage nicht entmutigen."
+    },
+    {
+      "id": "voc_sport_020",
+      "el": "στόχος",
+      "article": "ο",
+      "de": "Ziel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του στόχου · Pl.: οι στόχοι",
+      "exampleEl": "Ο στόχος μας είναι να φτάσουμε στον τελικό.",
+      "exampleDe": "Unser Ziel ist es, ins Finale zu kommen."
+    },
+    {
+      "id": "voc_sport_021",
+      "el": "παίζω",
+      "article": null,
+      "de": "spielen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: έπαιξα · Konj.: να παίξω",
+      "exampleEl": "Τα παιδιά παίζουν στην αυλή.",
+      "exampleDe": "Die Kinder spielen im Hof."
+    },
+    {
+      "id": "voc_sport_022",
+      "el": "τρέχω",
+      "article": null,
+      "de": "laufen / rennen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: έτρεξα · Konj.: να τρέξω",
+      "exampleEl": "Τρέχω πέντε χιλιόμετρα κάθε μέρα.",
+      "exampleDe": "Ich laufe jeden Tag fünf Kilometer."
+    },
+    {
+      "id": "voc_sport_023",
+      "el": "κολυμπάω",
+      "article": null,
+      "de": "schwimmen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: κολύμπησα · Konj.: να κολυμπήσω",
+      "exampleEl": "Κολυμπάμε στη θάλασσα όλο το καλοκαίρι.",
+      "exampleDe": "Wir schwimmen den ganzen Sommer im Meer."
+    },
+    {
+      "id": "voc_sport_024",
+      "el": "κερδίζω",
+      "article": null,
+      "de": "gewinnen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: κέρδισα · Konj.: να κερδίσω",
+      "exampleEl": "Πιστεύω ότι θα κερδίσουμε τον αγώνα.",
+      "exampleDe": "Ich glaube, dass wir das Spiel gewinnen werden."
+    },
+    {
+      "id": "voc_sport_025",
+      "el": "προπονούμαι",
+      "article": null,
+      "de": "trainieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: προπονήθηκα · Konj.: να προπονηθώ",
+      "exampleEl": "Προπονούμαι τέσσερις φορές την εβδομάδα.",
+      "exampleDe": "Ich trainiere viermal pro Woche."
+    }
+  ]
+}

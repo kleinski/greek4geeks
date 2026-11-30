@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.11",
-  "updatedAt": "2026-11-29T20:40:38Z",
+  "contentVersion": "0.1.15",
+  "updatedAt": "2026-11-29T23:22:09Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -266,6 +266,16 @@
       "id": "vocset_body_parts",
       "path": "vocab/vocset_body_parts.json",
       "title": "Körperteile"
+    },
+    {
+      "id": "vocset_musik",
+      "path": "vocab/vocset_musik.json",
+      "title": "Musik"
+    },
+    {
+      "id": "vocset_sport",
+      "path": "vocab/vocset_sport.json",
+      "title": "Sport"
     }
   ]
 }

@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_musik",
+  "title": "Musik",
+  "subtitle": "25 wichtige Begriffe rund um Musik, Instrumente und Konzerte",
+  "entries": [
+    {
+      "id": "voc_mus_001",
+      "el": "μουσική",
+      "article": "η",
+      "de": "Musik",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μουσικής · Pl.: οι μουσικές",
+      "exampleEl": "Η μουσική είναι πολύ ωραία.",
+      "exampleDe": "Die Musik ist sehr schön."
+    },
+    {
+      "id": "voc_mus_002",
+      "el": "καλλιτέχνης",
+      "article": "ο",
+      "de": "Künstler",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καλλιτέχνη · Pl.: οι καλλιτέχνες",
+      "exampleEl": "Ο καλλιτέχνης έρχεται σήμερα στην Αθήνα.",
+      "exampleDe": "Der Künstler kommt heute nach Athen."
+    },
+    {
+      "id": "voc_mus_003",
+      "el": "όργανο",
+      "article": "το",
+      "de": "Instrument",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του οργάνου · Pl.: τα όργανα",
+      "exampleEl": "Αυτό το μουσικό όργανο είναι ακριβό.",
+      "exampleDe": "Dieses Musikinstrument ist teuer."
+    },
+    {
+      "id": "voc_mus_004",
+      "el": "τραγούδι",
+      "article": "το",
+      "de": "Lied",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τραγουδιού · Pl.: τα τραγούδια",
+      "exampleEl": "Ακούω ένα πολύ γνωστό ελληνικό τραγούδι.",
+      "exampleDe": "Ich höre ein sehr bekanntes griechisches Lied."
+    },
+    {
+      "id": "voc_mus_005",
+      "el": "συνθέτης",
+      "article": "ο",
+      "de": "Komponist",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συνθέτη · Pl.: οι συνθέτες",
+      "exampleEl": "Ο συνθέτης έγραψε μια νέα συμφωνία.",
+      "exampleDe": "Der Komponist schrieb eine neue Sinfonie."
+    },
+    {
+      "id": "voc_mus_006",
+      "el": "φωνή",
+      "article": "η",
+      "de": "Stimme",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φωνής · Pl.: οι φωνές",
+      "exampleEl": "Έχει μια πολύ ωραία φωνή.",
+      "exampleDe": "Sie hat eine sehr schöne Stimme."
+    },
+    {
+      "id": "voc_mus_007",
+      "el": "συναυλία",
+      "article": "η",
+      "de": "Konzert",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της συναυλίας · Pl.: οι συναυλίες",
+      "exampleEl": "Το Σάββατο πάμε σε μια συναυλία.",
+      "exampleDe": "Am Samstag gehen wir zu einem Konzert."
+    },
+    {
+      "id": "voc_mus_008",
+      "el": "ρυθμός",
+      "article": "ο",
+      "de": "Rhythmus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ρυθμού · Pl.: οι ρυθμοί",
+      "exampleEl": "Ο ρυθμός αυτού του κομματιού είναι γρήγορος.",
+      "exampleDe": "Der Rhythmus dieses Stücks ist schnell."
+    },
+    {
+      "id": "voc_mus_009",
+      "el": "μελωδία",
+      "article": "η",
+      "de": "Melodie",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μελωδίας · Pl.: οι μελωδίες",
+      "exampleEl": "Η μελωδία είναι πολύ γλυκιά.",
+      "exampleDe": "Die Melodie ist sehr sanft."
+    },
+    {
+      "id": "voc_mus_010",
+      "el": "χορός",
+      "article": "ο",
+      "de": "Tanz",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χορού · Pl.: οι χοροί",
+      "exampleEl": "Μας αρέσει πολύ ο ελληνικός χορός.",
+      "exampleDe": "Wir mögen griechischen Tanz sehr."
+    },
+    {
+      "id": "voc_mus_011",
+      "el": "κιθάρα",
+      "article": "η",
+      "de": "Gitarre",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κιθάρας · Pl.: οι κιθάρες",
+      "exampleEl": "Παίζω κιθάρα κάθε μέρα.",
+      "exampleDe": "Ich spiele jeden Tag Gitarre."
+    },
+    {
+      "id": "voc_mus_012",
+      "el": "πιάνο",
+      "article": "το",
+      "de": "Klavier",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πιάνου · Pl.: τα πιάνα",
+      "exampleEl": "Το πιάνο ακούγεται πολύ καλά σε αυτή την αίθουσα.",
+      "exampleDe": "Das Klavier klingt in diesem Saal sehr gut."
+    },
+    {
+      "id": "voc_mus_013",
+      "el": "χορωδία",
+      "article": "η",
+      "de": "Chor",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της χορωδίας · Pl.: οι χορωδίες",
+      "exampleEl": "Η χορωδία τραγουδάει πολύ όμορφα.",
+      "exampleDe": "Der Chor singt sehr schön."
+    },
+    {
+      "id": "voc_mus_014",
+      "el": "άλμπουμ",
+      "article": "το",
+      "de": "Album",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του άλμπουμ · Pl.: τα άλμπουμ",
+      "exampleEl": "Το νέο άλμπουμ κυκλοφόρησε χθες.",
+      "exampleDe": "Das neue Album ist gestern erschienen."
+    },
+    {
+      "id": "voc_mus_015",
+      "el": "μέτρο",
+      "article": "το",
+      "de": "Takt / Maß",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μέτρου · Pl.: τα μέτρα",
+      "exampleEl": "Πρέπει να κρατάμε σωστά το μέτρο.",
+      "exampleDe": "Wir müssen den Takt sauber halten."
+    },
+    {
+      "id": "voc_mus_016",
+      "el": "μαέστρος",
+      "article": "ο",
+      "de": "Dirigent",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μαέστρου · Pl.: οι μαέστροι",
+      "exampleEl": "Ο μαέστρος διευθύνει την ορχήστρα με την μπαγκέτα.",
+      "exampleDe": "Der Dirigent leitet das Orchester mit dem Taktstock."
+    },
+    {
+      "id": "voc_mus_017",
+      "el": "ορχήστρα",
+      "article": "η",
+      "de": "Orchester",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ορχήστρας · Pl.: οι ορχήστρες",
+      "exampleEl": "Η ορχήστρα παίζει κλασική μουσική.",
+      "exampleDe": "Das Orchester spielt klassische Musik."
+    },
+    {
+      "id": "voc_mus_018",
+      "el": "νότα",
+      "article": "η",
+      "de": "Note",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της νότας · Pl.: οι νότες",
+      "exampleEl": "Έπαιξε μια λάθος νότα στο πιάνο.",
+      "exampleDe": "Er spielte eine falsche Note auf dem Klavier."
+    },
+    {
+      "id": "voc_mus_019",
+      "el": "ήχος",
+      "article": "ο",
+      "de": "Klang / Ton",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ήχου · Pl.: οι ήχοι",
+      "exampleEl": "Ο ήχος από τα ηχεία είναι πολύ καθαρός.",
+      "exampleDe": "Der Klang aus den Lautsprechern ist sehr klar."
+    },
+    {
+      "id": "voc_mus_020",
+      "el": "παρτιτούρα",
+      "article": "η",
+      "de": "Partitur",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της παρτιτούρας · Pl.: οι παρτιτούρες",
+      "exampleEl": "Διαβάζω την παρτιτούρα πριν την πρόβα.",
+      "exampleDe": "Ich lese die Partitur vor der Probe."
+    },
+    {
+      "id": "voc_mus_021",
+      "el": "ακοή",
+      "article": "η",
+      "de": "Gehör",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ακοής",
+      "exampleEl": "Έχει πολύ καλή μουσική ακοή.",
+      "exampleDe": "Sie hat ein sehr gutes musikalisches Gehör."
+    },
+    {
+      "id": "voc_mus_022",
+      "el": "θαυμαστής",
+      "article": "ο",
+      "de": "Fan / Bewunderer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θαυμαστή · Pl.: οι θαυμαστές",
+      "exampleEl": "Είναι μεγάλος θαυμαστής του συγκροτήματος.",
+      "exampleDe": "Er ist ein großer Fan der Band."
+    },
+    {
+      "id": "voc_mus_023",
+      "el": "ζωντανή μουσική",
+      "article": "η",
+      "de": "Live-Musik",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ζωντανής μουσικής",
+      "exampleEl": "Απόψε έχει ζωντανή μουσική στην ταβέρνα.",
+      "exampleDe": "Heute Abend gibt es Live-Musik in der Taverne."
+    },
+    {
+      "id": "voc_mus_024",
+      "el": "παράσταση",
+      "article": "η",
+      "de": "Aufführung / Vorstellung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της παράστασης · Pl.: οι παραστάσεις",
+      "exampleEl": "Η παράσταση ξεκινάει στις εννιά το βράδυ.",
+      "exampleDe": "Die Vorstellung beginnt um neun Uhr abends."
+    },
+    {
+      "id": "voc_mus_025",
+      "el": "τραγουδιστής",
+      "article": "ο",
+      "de": "Sänger",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τραγουδιστή · Pl.: οι τραγουδιστές",
+      "exampleEl": "Ο τραγουδιστής έχει πολύ δυνατή φωνή.",
+      "exampleDe": "Der Sänger hat eine sehr kräftige Stimme."
+    }
+  ]
+}
