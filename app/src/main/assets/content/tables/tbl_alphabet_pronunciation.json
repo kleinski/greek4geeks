@@ -240,7 +240,7 @@
       "label": "Psi",
       "shortLabel": "Ψ ψ",
       "cells": {
-        "letter": { "text": "Ψ ψ (ψι)", "speakText": "ψι", "ending": "Ψ ψ" },
+        "letter": { "text": "Ψ ψ (ψι)", "speakText": "πσι", "ending": "Ψ ψ" },
         "de_sound": { "text": "ps", "de": "wie in 'Kapsel' (entsteht aus π/β/φ + σ)", "speakable": false },
         "word": { "text": "ψωμί / έγραψα", "de": "Brot / ich schrieb", "speakText": "ψωμί, έγραψα" }
       }
@@ -260,7 +260,7 @@
       "label": "Kombi αι",
       "shortLabel": "αι",
       "cells": {
-        "letter": { "text": "αι", "speakText": "και", "ending": "αι" },
+        "letter": { "text": "αι", "speakText": "άλφα γιώτα, ε", "ending": "αι" },
         "de_sound": { "text": "e", "de": "klingt genau wie ε (nie ei!)", "speakable": false },
         "word": { "text": "και / ναι", "de": "und / ja", "speakText": "και, ναι" }
       }
@@ -270,7 +270,7 @@
       "label": "Kombi ει / οι",
       "shortLabel": "ει / οι",
       "cells": {
-        "letter": { "text": "ει / οι", "speakText": "είναι", "ending": "ει / οι" },
+        "letter": { "text": "ει / οι", "speakText": "έψιλον γιώτα, όμικρον γιώτα, ι", "ending": "ει / οι" },
         "de_sound": { "text": "i", "de": "beide klingen wie ein einfaches i", "speakable": false },
         "word": { "text": "είναι / οι φίλοι", "de": "ist / die Freunde", "speakText": "είναι, οι φίλοι" }
       }
@@ -280,7 +280,7 @@
       "label": "Kombi ου",
       "shortLabel": "ου",
       "cells": {
-        "letter": { "text": "ου", "speakText": "μου", "ending": "ου" },
+        "letter": { "text": "ου", "speakText": "όμικρον ύψιλον, ου", "ending": "ου" },
         "de_sound": { "text": "u", "de": "das einzige u im Griechischen", "speakable": false },
         "word": { "text": "μου / ουρανός", "de": "mir / Himmel", "speakText": "μου, ουρανός" }
       }
@@ -290,7 +290,7 @@
       "label": "Kombi αυ / ευ",
       "shortLabel": "αυ / ευ",
       "cells": {
-        "letter": { "text": "αυ / ευ", "speakText": "αύριο, ευχαριστώ", "ending": "αυ / ευ" },
+        "letter": { "text": "αυ / ευ", "speakText": "αβ, αφ, εβ, εφ", "ending": "αυ / ευ" },
         "de_sound": { "text": "aw/af · ew/ef", "de": "f vor stimmlosen (κ,π,τ,σ,φ,χ,θ), sonst w", "speakable": false },
         "word": { "text": "αύριο / ευχαριστώ", "de": "morgen / danke", "speakText": "αύριο, ευχαριστώ" }
       }
@@ -300,7 +300,7 @@
       "label": "Kombi μπ",
       "shortLabel": "μπ",
       "cells": {
-        "letter": { "text": "μπ", "speakText": "μπορώ", "ending": "μπ" },
+        "letter": { "text": "μπ", "speakText": "μι πι, μπα", "ending": "μπ" },
         "de_sound": { "text": "b / mb", "de": "am Wortanfang hartes b (wie 'Ball')", "speakable": false },
         "word": { "text": "μπορώ / μπαμπάς", "de": "ich kann / Papa", "speakText": "μπορώ, μπαμπάς" }
       }
@@ -310,7 +310,7 @@
       "label": "Kombi ντ",
       "shortLabel": "ντ",
       "cells": {
-        "letter": { "text": "ντ", "speakText": "ντύνομαι", "ending": "ντ" },
+        "letter": { "text": "ντ", "speakText": "νι ταυ, ντα", "ending": "ντ" },
         "de_sound": { "text": "d / nd", "de": "am Wortanfang hartes d (wie 'Dach')", "speakable": false },
         "word": { "text": "ντύνομαι / ντομάτα", "de": "ich ziehe mich an / Tomate", "speakText": "ντύνομαι, ντομάτα" }
       }
@@ -320,7 +320,7 @@
       "label": "Kombi γκ / γγ",
       "shortLabel": "γκ / γγ",
       "cells": {
-        "letter": { "text": "γκ / γγ", "speakText": "γκρι, αγγλικά", "ending": "γκ / γγ" },
+        "letter": { "text": "γκ / γγ", "speakText": "γάμα κάπα, γκα", "ending": "γκ / γγ" },
         "de_sound": { "text": "g / ng", "de": "hartes g am Anfang, ng im Wortinneren", "speakable": false },
         "word": { "text": "γκρι / αγγλικά", "de": "grau / Englisch", "speakText": "γκρι, αγγλικά" }
       }
@@ -330,7 +330,7 @@
       "label": "Kombi τσ / τζ",
       "shortLabel": "τσ / τζ",
       "cells": {
-        "letter": { "text": "τσ / τζ", "speakText": "τσάι, τζατζίκι", "ending": "τσ / τζ" },
+        "letter": { "text": "τσ / τζ", "speakText": "ταυ σίγμα, τσα, ταυ ζήτα, τζα", "ending": "τσ / τζ" },
         "de_sound": { "text": "z (ts) / ds", "de": "τσ wie deutsches z in 'Zeit', τζ stimmhaft", "speakable": false },
         "word": { "text": "τσάι / τζατζίκι", "de": "Tee / Tzatziki", "speakText": "τσάι, τζατζίκι" }
       }

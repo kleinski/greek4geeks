@@ -1,6 +1,6 @@
-# greek4geeks – Spezifikation (v0.1.5)
+# greek4geeks – Spezifikation (v0.1.7)
 
-> **Aktueller Stand:** App **`0.1.5`** · Content **`0.1.5`** · JSON-Schema **`0.1.0`**
+> **Aktueller Stand:** App **`0.1.7`** · Content **`0.1.17`** · JSON-Schema **`0.1.0`**
 
 ## 1. Ziel & Leitbild
 
@@ -58,8 +58,8 @@ Alle vier Formate sind vollständig implementiert (auch auf Tablets mit angeschl
   - **8 Grammatik-Tabellen** (Verben A/B/Unregelmäßige/Passiv, Nomen-Kernklassen & Erweiterung, Klitika, Verneinung/Satzbau) mit farbig hervorgehobenen Endungen, fixierter linker Zeilen-Spalte, Zell-Fußnoten, **„Deutsch einblenden“**-Inline-Toggle und **„DE-Übersicht“**-Overlay.
 - **Begriffs-Glossar (`glossary.json`):** 12 zentrale Grammatik-Begriffe (u. a. *Aorist*, *Imperfektiv*, *Perfektiv*, *Augment*, *Konjunktiv*, *Mediopassiv*, *Deponens*, *Klitika*, *Tonos*, *Dreisilbenregel*) in Alltagssprache mit vorlesbaren Beispielen – erreichbar über den Filter **„Glossar“** in *Nachschlagen* sowie jederzeit über das **`?`-Icon** in der TopAppBar.
 
-### 2.6 Vokabeltrainer (`Vokabeln`-Tab, Content `0.1.5`)
-- **4 thematische Vokabel-Sets (100 Einträge):** *Alltag & Basis* (`vocset_everyday`), *Reisen & Weg* (`vocset_travel`), *Einkaufen & Zahlen* (`vocset_shopping`) und *Kernverben* (`vocset_core_verbs`), jeweils mit Artikel/Wortart, griechischem Begriff, deutscher Bedeutung und Beispielsatz (`el-GR` TTS + Mikrofon).
+### 2.6 Vokabeltrainer (`Vokabeln`-Tab, Content `0.1.17`)
+- **11 thematische Vokabel-Sets (550 Einträge, je 50 Wörter):** *Alltag & Café* (`vocset_everyday`), *Reisen, Wege & Orte* (`vocset_travel`), *Einkaufen, Essen & Maße* (`vocset_shopping`), *Kernverben & Eigenschaften* (`vocset_core_verbs`), *PC & Computer* (`vocset_pc_computer`), *Tiere* (`vocset_tiere`), *Pflanzen* (`vocset_pflanzen`), *Wetter* (`vocset_wetter`), *Körperteile* (`vocset_koerperteile`), *Musik* (`vocset_musik`) und *Sport* (`vocset_sport`), jeweils mit Artikel/Wortart, griechischem Begriff, deutscher Bedeutung und Beispielsatz (`el-GR` TTS + Mikrofon).
 - **Zwei Modi pro Session:**
   1. **4er-Auswahl:** Griechisch ↔ Deutsch im Wechsel mit plausiblen Distraktoren, automatischer FSRS-Bewertung (`GOOD`/`AGAIN`) + **„War unsicher“** (`HARD`).
   2. **Anki-Karteikarte:** Vorderseite zeigen → umdrehen → manuelle FSRS-Bewertung (**Nochmal / Schwer / Gut / Leicht**).
@@ -170,7 +170,7 @@ app/src/main/assets/content/
 ├── glossary.json                 # 12 Kernbegriffe in Alltagssprache
 ├── modules/                      # 8 Grammatik-Module (mod_*.json)
 ├── tables/                       # 9 Referenz-Tabellen inkl. Alphabet (tbl_*.json)
-└── vocab/                        # 4 thematische Vokabel-Sets (100 Einträge, vocset_*.json)
+└── vocab/                        # 11 thematische Vokabel-Sets (550 Einträge, vocset_*.json)
 ```
 
 **Over-the-Air Update-Mechanik ([ContentSyncManager.kt](app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
@@ -198,10 +198,10 @@ Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Age
 
 ## 6. Release-Stand & Roadmap
 
-### Umgesetzt (`0.1.0` – `0.1.5`)
+### Umgesetzt (`0.1.0` – `0.1.7`)
 - Adaptives Material-3-UI (5 Tabs: *Start*, *Lernen*, *Vokabeln*, *Praxis*, *Referenz*; Phone + Tablet Two-Pane / `NavigationRail`), Dual-Theme **Ägäis** (Light/Dark) + **Material You** (Android 12+).
 - Hybrid-Lernpfad mit **Kapitel-Substories** (`HorizontalPager`, antippbare Story-Balken, „Zurück/Weiter“ am Seitenende, 8 Module, 56 Übungen, 5 Mini-Dialoge mit 2 Stimmen), Kompakt/Vertiefung-Toggle, anklickbare Hör-Chips, 4-stufiger Einführungs-Wizard.
-- **Vokabeltrainer (`Vokabeln`):** 4 thematische Sets (100 Alltagsvokabeln, OTA-erweiterbar), 4er-Auswahl & Anki-Karteikarten-Modus, natives Room-FSRS (`SrsItemType.VOCAB`), TTS & Mikrofon.
+- **Vokabeltrainer (`Vokabeln`):** 11 thematische Sets (550 Alltagsvokabeln, OTA-erweiterbar), 4er-Auswahl & Anki-Karteikarten-Modus, natives Room-FSRS (`SrsItemType.VOCAB`), TTS & Mikrofon.
 - **Praxis-Spezialtrainer (`Praxis`):** 10 gezielte Alltags- und Grammatik-Trainer (*Buchstaben & Aussprache* inkl. Hör-Runde, *Uhrzeiten*, *Zahlen 0–999*, *Gewichte & Entfernungen*, *Konjugation & Deklination*, *Artikel-Blitz*, *Wochentage/Monate/Datum*, *Preise & Einkaufen*, *Wegbeschreibung & Präpositionen*, *Pronomen-Trainer*) mit 10/15/20 Karten & Auto-Vorlesen.
 - Referenz-Bereich mit 9 Tabellen (inkl. komplettem Griechisch-Alphabet), fixierter linker Spalte, DE-Inline-Toggle, DE-Overlay und 12-Begriffe-Glossar (`?`).
 - Alle 4 Tap-Übungsformate + **dynamischer Schnell-Drill** + FSRS in Room (Konzept-, Item- & Vokabel-basiert, automatisch + „War unsicher“).
@@ -217,7 +217,10 @@ Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Age
 - *Bewusst dauerhaft draußen:* Gamification (Streaks, XP, Herzen, Badges).
 
 ### Offene To-Dos
-- [ ] **Buchstabentabelle:** Dedizierte, übersichtliche Buchstabentabelle (griechisches Alphabet & Aussprache) noch prominenter/kompakter nutzbar machen.
+- [x] **Bugs:** Dringend Fixen: Falsche Zuordnung Sounds beim Alphabet, hier ist ab `ps`den Buchstaben etwas falsch zugeordnet.
+- [ ] **Schriftgröße wählbar**: Die Schriftgröße soll in 5 Leveln wählbar sein  
+- [ ] **Alphabet**: Auch die deutschen (lateinischen) Buchstaben sollen einmal klein und einmal groß geschrieben vorhanden sein anstatt des einen Kleinbuchstaben
+- [ ] **Buchstabentabelle:** Dedizierte, übersichtliche Buchstabentabelle (griechisches Alphabet & Aussprache) noch prominenter/kompakter nutzbar machen -> Tabellarische Ansicht wählbar im Kopf der Seite, bei Klick auf die Buchstaben öffnet ein PopUp mit den Details und der Option, den Buchstaben und das Beispielwort zu hören
 - [ ] **Phonetik & Genus bei griechischen Wörtern:** Griechische Wörter mit phonetischer Darstellung (Lautschrift/Aussprachehilfe) und expliziter Angabe des Geschlechts (Maskulinum / Femininum / Neutrum) anzeigen.
 - [ ] **Deutsche Artikel (optional):** Prüfen/ergänzen, bei den deutschen Begriffen ebenfalls die Artikel (`der`/`die`/`das`) mit anzugeben.
 - [ ] **OTA-Update-Details:** Wenn neue Inhalte verfügbar sind, konkret anzeigen, **welche** neuen/aktualisierten Inhalte (z. B. welche Vokabel-Sets, Module oder Tabellen) hinzugekommen sind.

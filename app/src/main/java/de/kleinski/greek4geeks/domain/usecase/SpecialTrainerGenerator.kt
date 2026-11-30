@@ -65,7 +65,7 @@ class SpecialTrainerGenerator(
             AlphabetEntry("Ζ ζ", "Zita · stimmhaftes „s“ (Sonne)", "Stimmhaftes «s» (wie Sonne)", "ζήτα", "ζωή", "Leben"),
             AlphabetEntry("Η η", "Ita · „i“ (Stolperfalle!)", "Laut «i» (sieht aus wie H)", "ήτα", "ήλιος", "Sonne"),
             AlphabetEntry("Θ θ", "Thita · stimmloses „th“ (think)", "Stimmloses «th» (engl. think)", "θήτα", "θάλασσα", "Meer"),
-            AlphabetEntry("Ι ι", "Jota · „i“", "Laut «i» (Jota)", "ιώτα", "ιστορία", "Geschichte"),
+            AlphabetEntry("Ι ι", "Jota · „i“", "Laut «i» (Jota)", "γιώτα", "ιστορία", "Geschichte"),
             AlphabetEntry("Κ κ", "Kappa · „k“", "Laut «k»", "κάππα", "καφές", "Kaffee"),
             AlphabetEntry("Λ λ", "Lambda · „l“", "Laut «l»", "λάμδα", "λεμόνι", "Zitrone"),
             AlphabetEntry("Μ μ", "Mi · „m“", "Laut «m»", "μι", "μήλο", "Apfel"),
@@ -79,7 +79,7 @@ class SpecialTrainerGenerator(
             AlphabetEntry("Υ υ", "Ypsilon · „i“", "Laut «i» (Ypsilon)", "ύψιλον", "υγεία", "Gesundheit"),
             AlphabetEntry("Φ φ", "Fi · „f“", "Laut «f»", "φι", "φίλος", "Freund"),
             AlphabetEntry("Χ χ", "Chi · „ch“ (Bach / ich)", "Laut «ch» (wie Bach / ich)", "χι", "χρόνος", "Zeit / Jahr"),
-            AlphabetEntry("Ψ ψ", "Psi · „ps“", "Laut «ps» (wie Psychologie)", "ψι", "ψωμί", "Brot"),
+            AlphabetEntry("Ψ ψ", "Psi · „ps“", "Laut «ps» (wie Psychologie)", "πσι", "ψωμί", "Brot"),
             AlphabetEntry("Ω ω", "Omega · „o“", "Laut «o» (großes Omega)", "ωμέγα", "ώρα", "Stunde / Uhrzeit")
         )
 
@@ -92,7 +92,7 @@ class SpecialTrainerGenerator(
             AlphabetEntry("ευ", "Buchstabenpaar · „ew / ef“", "Buchstabenpaar für «ew / ef»", "ευχαριστώ", "ευχαριστώ", "danke"),
             AlphabetEntry("μπ", "Buchstabenpaar · „b / mb“", "Buchstabenpaar für «b» (Wortanfang)", "μπαμπάς", "μπαμπάς", "Papa"),
             AlphabetEntry("ντ", "Buchstabenpaar · „d / nd“", "Buchstabenpaar für «d» (Wortanfang)", "ντομάτα", "ντομάτα", "Tomate"),
-            AlphabetEntry("γκ / γγ", "Buchstabenpaar · „g / ng“", "Buchstabenpaar für hartes «g»", "εγγόνι", "γκρι", "grau"),
+            AlphabetEntry("γκ / γγ", "Buchstabenpaar · „g / ng“", "Buchstabenpaar für hartes «g»", "γκρι", "γκρι", "grau"),
             AlphabetEntry("τσ / τζ", "Buchstabenpaar · „ts / ds“", "Buchstabenpaar für «ts / ds»", "τσάι", "τσάι", "Tee")
         )
 

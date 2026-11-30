@@ -3,6 +3,15 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.7] - 2026-11-30 — Bugfix: Alphabet-Aussprache (TTS)
+
+### Bugfixes (`contentVersion: 0.1.17`)
+- **Psi (`Ψ ψ`) korrekt vorlesen:** TTS-Aussprache von `"ψι"` auf `"πσι"` korrigiert (sowohl in der Alphabet-Tabelle als auch im Praxis-Buchstabentrainer), sodass Android `el-GR` TTS klar *„psi“* statt *„pi“* spricht.
+- **Buchstabenpaare (`αι` bis `τσ/τζ`):** Ein Tipp auf die Zeichen-Spalte in der Alphabet-Referenz liest jetzt die griechische Buchstabenkombination samt Ziellaut statt der Beispielwörter vor (die Beispielwörter bleiben in der rechten Spalte).
+- **Praxis-Buchstabentrainer:** `Ι ι` auf `"γιώτα"` und `γκ / γγ` einheitlich auf `"γκρι"` angeglichen.
+
+---
+
 ## [0.1.6] - 2026-11-30 — Lernstand-Backup (Export/Import) & 550 Vokabeln
 
 ### Neu: Lernstand sichern (JSON-Backup)

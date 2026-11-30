@@ -25,7 +25,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 
 ![greek4geeks Tablet – Ägäis Dark Mode](docs/screenshots/tablet_dark_v016.jpg)
 
-## Funktionsumfang (v0.1.6 · Content v0.1.16)
+## Funktionsumfang (v0.1.7 · Content v0.1.17)
 
 - **5 klare Hauptbereiche:** *Start*, *Lernen*, *Vokabeln*, *Praxis* und *Referenz* (unten als `NavigationBar` auf Smartphones, links als `NavigationRail` auf Tablets).
 - **8 Grammatik-Module & 56 Übungen:**
@@ -65,7 +65,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
 Fertige Android-APKs (Android 8.0+ / API 26+) gibt es direkt unter **[GitHub Releases](https://github.com/kleinski/greek4geeks/releases/latest)**:
 
 ```bash
-adb install -r greek4geeks-0.1.6-android-release.apk
+adb install -r greek4geeks-0.1.7-android-release.apk
 ```
 *(Optional steht im Release auch eine parallel installierbare `*-android-debug.apk` bereit.)*
 
