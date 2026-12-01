@@ -56,7 +56,7 @@ Mit **greek4geeks** baue ich mir ein ruhiges, strukturiertes Grammatik- und Trai
   - Durchsuchbares **Begriffs-Glossar** (12 Kernbegriffe wie *Aorist*, *Imperfektiv*, *Augment* einfach erklärt, jederzeit über `?` erreichbar).
 - **Dynamischer Schnell-Drill (10 Karten):** Unendlich variierte, gemischte Endungs- und Stamm-Drills direkt aus den Referenz-Tabellen (*Gemischt*, *Verben*, *Unregelmäßige*, *Fälle & Nomen*, *Pronomen*, *Schwachstellen*) mit Auto-Vorlesen.
 - **Audio, 2-Stimmen-Dialoge & Mikrofon-Nachsprechen:** Lokale griechische Aussprache über Android TTS (`el-GR`), **5 Alltags-Dialoge** mit 2 unterscheidbaren Stimmen, anklickbare Hör-Chips für Konsonanten-Verschmelzungen sowie optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR`) mit Wort-für-Wort-Trefferanzeige (> 50 % = bestanden) und positivem/negativem Quittierungston.
-- **Over-the-Air Content-Updates von GitHub:** Die App prüft die `contentVersion` in `manifest.json` gegen GitHub (`main`), validiert neue JSON-Dateien atomar vor der Übernahme und lädt neue Kapitel & Tabellen live nach – ganz ohne APK-Neuinstallation.
+- **Over-the-Air Content-Updates von GitHub:** Die App prüft die `contentVersion` in `manifest.json` gegen GitHub (`main`), validiert die neuen JSON-Dateien und schaltet den Cache atomar um. Neue Kapitel und Tabellen stehen ohne APK-Neuinstallation bereit.
 - **Lernstand-Backup (JSON Export/Import):** Über die Einstellungen lässt sich der gesamte lokale Lernstand (SRS-Karten, Lernverlauf, gelesene Module und App-Einstellungen) per Android Storage Access Framework als JSON-Datei exportieren und nach Vorschau-Bestätigung atomar wiederherstellen.
 - **Adaptives Material-3-Design:** Smartphone- und Tablet-Layouts (Two-Pane / `NavigationRail`) sowie umschaltbares **Ägäis-Theme** (Light/Dark) und **Material You** (Dynamic Color ab Android 12).
 
@@ -71,7 +71,7 @@ adb install -r greek4geeks-0.1.7-android-release.apk
 
 ## Architektur & Dokumentation
 
-- **Architektur:** Local-First, Clean Architecture / MVVM, Room (SQLite), DataStore, `kotlinx.serialization`.
+- **Architektur:** Local-First, Clean Architecture / MVVM, Room (SQLite) für Lernstand und Einstellungen, `kotlinx.serialization`.
 - **Modulare Lerninhalte:** JSON-Dateien unter `app/src/main/assets/content/` (`manifest.json`, `glossary.json`, `modules/`, `tables/`, `vocab/`), live aktualisierbar über GitHub.
 - **Spezifikation:** [SPEC.md](SPEC.md)
 - **Design-System:** [DESIGN.md](DESIGN.md)

@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import de.kleinski.greek4geeks.domain.model.ReviewLog
 import de.kleinski.greek4geeks.domain.model.SrsCard
 import de.kleinski.greek4geeks.domain.model.SrsItemType
@@ -112,25 +114,70 @@ interface ProgressDao {
     suspend fun deleteAll()
 }
 
+@Entity(tableName = "app_settings")
+data class AppSettingsEntity(
+    @PrimaryKey val id: Int = 0,
+    val themeSource: String,
+    val darkMode: String,
+    val deepDiveByDefault: Boolean,
+    val ttsSpeechRate: Float,
+    val sfxEnabled: Boolean,
+    val hasCompletedOnboarding: Boolean
+)
+
+@Dao
+interface AppSettingsDao {
+    @Query("SELECT * FROM app_settings WHERE id = 0")
+    fun observe(): Flow<AppSettingsEntity>
+
+    @Query("SELECT * FROM app_settings WHERE id = 0")
+    suspend fun get(): AppSettingsEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun initialize(settings: AppSettingsEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun save(settings: AppSettingsEntity)
+}
+
 @Database(
     entities = [
         SrsCardEntity::class,
         ReviewLogEntity::class,
-        ModuleProgressEntity::class
+        ModuleProgressEntity::class,
+        AppSettingsEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class GreekDatabase : RoomDatabase() {
     abstract fun srsDao(): SrsDao
     abstract fun progressDao(): ProgressDao
+    abstract fun appSettingsDao(): AppSettingsDao
 
     companion object {
+        internal val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `app_settings` (
+                        `id` INTEGER NOT NULL,
+                        `themeSource` TEXT NOT NULL,
+                        `darkMode` TEXT NOT NULL,
+                        `deepDiveByDefault` INTEGER NOT NULL,
+                        `ttsSpeechRate` REAL NOT NULL,
+                        `sfxEnabled` INTEGER NOT NULL,
+                        `hasCompletedOnboarding` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )""".trimIndent()
+                )
+            }
+        }
+
         fun create(context: Context): GreekDatabase = Room.databaseBuilder(
             context.applicationContext,
             GreekDatabase::class.java,
             "greek4geeks.db"
-        ).build()
+        ).addMigrations(MIGRATION_1_2).build()
     }
 }
 
