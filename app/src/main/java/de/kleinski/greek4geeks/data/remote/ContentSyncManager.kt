@@ -9,7 +9,11 @@ import de.kleinski.greek4geeks.data.dto.VocabSetDto
 import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
 import de.kleinski.greek4geeks.domain.model.ContentSyncResult
 import de.kleinski.greek4geeks.domain.model.ContentUpdateInfo
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -39,8 +43,8 @@ class ContentSyncManager(
     private val baseRawUrl: String = DEFAULT_REMOTE_BASE_URL,
     private val json: Json = AssetContentDataSource.defaultContentJson()
 ) {
-    private val cacheDir = File(context.filesDir, "content_cache")
-    private val stagingDir = File(context.filesDir, "content_cache_staging")
+    private val cache = ContentCache(context.filesDir)
+    private val updateMutex = Mutex()
 
     suspend fun isUsingCachedContent(): Boolean = withContext(Dispatchers.IO) {
         val cachedManifest = readCachedManifestOrNull() ?: return@withContext false
@@ -59,7 +63,7 @@ class ContentSyncManager(
 
     suspend fun readActiveModule(relativePath: String): GrammarModuleDto = withContext(Dispatchers.IO) {
         if (isUsingCachedContent()) {
-            val file = File(cacheDir, relativePath)
+            val file = File(cache.activeDirectory(), relativePath)
             if (file.isFile) {
                 return@withContext json.decodeFromString<GrammarModuleDto>(file.readText(Charsets.UTF_8))
             }
@@ -69,7 +73,7 @@ class ContentSyncManager(
 
     suspend fun readActiveTable(relativePath: String): GrammarTableDto = withContext(Dispatchers.IO) {
         if (isUsingCachedContent()) {
-            val file = File(cacheDir, relativePath)
+            val file = File(cache.activeDirectory(), relativePath)
             if (file.isFile) {
                 return@withContext json.decodeFromString<GrammarTableDto>(file.readText(Charsets.UTF_8))
             }
@@ -79,7 +83,7 @@ class ContentSyncManager(
 
     suspend fun readActiveGlossary(): GlossaryFileDto = withContext(Dispatchers.IO) {
         if (isUsingCachedContent()) {
-            val file = File(cacheDir, "glossary.json")
+            val file = File(cache.activeDirectory(), "glossary.json")
             if (file.isFile) {
                 return@withContext json.decodeFromString<GlossaryFileDto>(file.readText(Charsets.UTF_8))
             }
@@ -89,7 +93,7 @@ class ContentSyncManager(
 
     suspend fun readActiveVocabSet(relativePath: String): VocabSetDto = withContext(Dispatchers.IO) {
         if (isUsingCachedContent()) {
-            val file = File(cacheDir, relativePath)
+            val file = File(cache.activeDirectory(), relativePath)
             if (file.isFile) {
                 return@withContext json.decodeFromString<VocabSetDto>(file.readText(Charsets.UTF_8))
             }
@@ -97,24 +101,33 @@ class ContentSyncManager(
         assetDataSource.readVocabSet(relativePath)
     }
 
-    suspend fun checkForUpdate(): ContentUpdateInfo? = withContext(Dispatchers.IO) {
-        runCatching {
-            val usingCache = isUsingCachedContent()
-            val current = readActiveManifest()
-            val remoteText = fetchText("${baseRawUrl}manifest.json")
-            val remote = json.decodeFromString<ManifestDto>(remoteText)
-            val compatible = SemVerComparator.isCompatibleSchema(remote.schemaVersion)
-            val newer = compatible && SemVerComparator.compare(remote.contentVersion, current.contentVersion) > 0
-            ContentUpdateInfo(
-                currentVersion = current.contentVersion,
-                remoteVersion = remote.contentVersion,
-                isUpdateAvailable = newer,
-                isFromCache = usingCache
-            )
-        }.getOrNull()
+    internal suspend fun checkForUpdate(currentVersion: String, usingCache: Boolean): ContentUpdateInfo? =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val remoteText = fetchText("${baseRawUrl}manifest.json")
+                val remote = json.decodeFromString<ManifestDto>(remoteText)
+                val compatible = SemVerComparator.isCompatibleSchema(remote.schemaVersion)
+                val newer = compatible && SemVerComparator.compare(remote.contentVersion, currentVersion) > 0
+                ContentUpdateInfo(
+                    currentVersion = currentVersion,
+                    remoteVersion = remote.contentVersion,
+                    isUpdateAvailable = newer,
+                    isFromCache = usingCache
+                )
+            }.getOrNull()
+        }
+
+    internal suspend fun syncFromRemote(
+        force: Boolean,
+        publishUpdate: suspend (activate: () -> Unit) -> Unit
+    ): ContentSyncResult = updateMutex.withLock {
+        downloadUpdate(force, publishUpdate)
     }
 
-    suspend fun syncFromRemote(force: Boolean = false): ContentSyncResult = withContext(Dispatchers.IO) {
+    private suspend fun downloadUpdate(
+        force: Boolean,
+        publishUpdate: suspend (activate: () -> Unit) -> Unit
+    ): ContentSyncResult = withContext(Dispatchers.IO) {
         try {
             val current = readActiveManifest()
             val remoteManifestText = fetchText("${baseRawUrl}manifest.json")
@@ -128,42 +141,41 @@ class ContentSyncManager(
                 return@withContext ContentSyncResult.UpToDate(current.contentVersion)
             }
 
-            // Atomic staging: download & validate every file before touching live cache
-            if (stagingDir.exists()) stagingDir.deleteRecursively()
-            stagingDir.mkdirs()
+            val stagingDir = cache.prepareUpdate()
 
-            writeStaged("manifest.json", remoteManifestText)
+            writeStaged(stagingDir, "manifest.json", remoteManifestText)
 
             for (table in remoteManifest.tables) {
+                ensureActive()
                 val raw = fetchText("$baseRawUrl${table.path}")
                 json.decodeFromString<GrammarTableDto>(raw) // validate before swap
-                writeStaged(table.path, raw)
+                writeStaged(stagingDir, table.path, raw)
             }
 
             for (module in remoteManifest.modules) {
+                ensureActive()
                 val raw = fetchText("$baseRawUrl${module.path}")
                 json.decodeFromString<GrammarModuleDto>(raw) // validate before swap
-                writeStaged(module.path, raw)
+                writeStaged(stagingDir, module.path, raw)
             }
 
             for (vocabSet in remoteManifest.vocabSets) {
+                ensureActive()
                 val raw = fetchText("$baseRawUrl${vocabSet.path}")
                 json.decodeFromString<VocabSetDto>(raw) // validate before swap
-                writeStaged(vocabSet.path, raw)
+                writeStaged(stagingDir, vocabSet.path, raw)
             }
 
+            ensureActive()
             // Glossary is optional for backwards compatibility
-            runCatching {
-                val glossaryRaw = fetchText("${baseRawUrl}glossary.json")
-                json.decodeFromString<GlossaryFileDto>(glossaryRaw)
-                writeStaged("glossary.json", glossaryRaw)
-            }
+            val glossaryRaw = runCatching {
+                fetchText("${baseRawUrl}glossary.json").also { json.decodeFromString<GlossaryFileDto>(it) }
+            }.getOrNull()
+            if (glossaryRaw != null) writeStaged(stagingDir, "glossary.json", glossaryRaw)
 
-            // Swap staging -> live cache
-            if (cacheDir.exists()) cacheDir.deleteRecursively()
-            if (!stagingDir.renameTo(cacheDir)) {
-                stagingDir.copyRecursively(cacheDir, overwrite = true)
-                stagingDir.deleteRecursively()
+            publishUpdate {
+                ensureActive()
+                cache.activate(stagingDir)
             }
 
             ContentSyncResult.Updated(
@@ -172,22 +184,26 @@ class ContentSyncManager(
                 moduleCount = remoteManifest.modules.size,
                 tableCount = remoteManifest.tables.size
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            if (stagingDir.exists()) stagingDir.deleteRecursively()
             ContentSyncResult.Error(e.message ?: "Verbindung zu GitHub fehlgeschlagen.")
         }
     }
 
     private fun readCachedManifestOrNull(): ManifestDto? {
-        val file = File(cacheDir, "manifest.json")
+        val file = File(cache.activeDirectory(), "manifest.json")
         if (!file.isFile) return null
         return runCatching {
             json.decodeFromString<ManifestDto>(file.readText(Charsets.UTF_8))
         }.getOrNull()
     }
 
-    private fun writeStaged(relativePath: String, content: String) {
-        val target = File(stagingDir, relativePath)
+    private fun writeStaged(stagingDir: File, relativePath: String, content: String) {
+        val target = File(stagingDir, relativePath).canonicalFile
+        require(target.toPath().startsWith(stagingDir.canonicalFile.toPath())) {
+            "Ungültiger Content-Pfad: $relativePath"
+        }
         target.parentFile?.mkdirs()
         target.writeText(content, Charsets.UTF_8)
     }

@@ -71,6 +71,8 @@ android {
         jvmTarget = "17"
     }
 
+    sourceSets.getByName("test").resources.srcDir("schemas")
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -112,6 +114,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
     testImplementation(libs.kotlinx.coroutines.test)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

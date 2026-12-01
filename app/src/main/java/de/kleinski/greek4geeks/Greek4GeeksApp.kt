@@ -7,7 +7,8 @@ import de.kleinski.greek4geeks.core.audio.SfxPlayer
 import de.kleinski.greek4geeks.data.local.assets.AssetContentDataSource
 import de.kleinski.greek4geeks.data.local.backup.LearningBackupManager
 import de.kleinski.greek4geeks.data.local.db.GreekDatabase
-import de.kleinski.greek4geeks.data.local.settings.SettingsDataStore
+import de.kleinski.greek4geeks.data.local.settings.LegacySettingsDataStore
+import de.kleinski.greek4geeks.data.local.settings.RoomSettingsRepository
 import de.kleinski.greek4geeks.data.remote.ContentSyncManager
 import de.kleinski.greek4geeks.data.repository.ContentRepositoryImpl
 import de.kleinski.greek4geeks.data.repository.ProgressRepositoryImpl
@@ -31,8 +32,9 @@ class AppContainer(context: Context) {
     val contentRepository: ContentRepository = ContentRepositoryImpl(contentSyncManager)
     val srsRepository: SrsRepository = SrsRepositoryImpl(database.srsDao())
     val progressRepository: ProgressRepository = ProgressRepositoryImpl(database.progressDao())
-    val settingsRepository: SettingsRepository = SettingsDataStore(context)
-    val learningBackupManager = LearningBackupManager(database, settingsRepository)
+    private val roomSettings = RoomSettingsRepository(database, LegacySettingsDataStore(context).settings)
+    val settingsRepository: SettingsRepository = roomSettings
+    val learningBackupManager = LearningBackupManager(database, roomSettings)
 
     val srsScheduler: SrsScheduler = FsrsScheduler()
     val buildPracticeSessionUseCase = BuildPracticeSessionUseCase(contentRepository, srsRepository)

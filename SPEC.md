@@ -25,7 +25,7 @@ Obwohl das Projekt aus eigenem Bedarf entsteht, ist es von Grund auf so konzipie
   2. **Vertiefung (optional einblendbar):** Linguistische Systematik (Verbklassen A / B1 / B2, Dreisilben-Betonungsgesetz, Terminologie, morphologische Hintergründe). Umschaltbar pro Modul oder als globale Voreinstellung.
 
 ### 2.2 Lernfluss (Hybrid, Substories) & Onboarding
-- **4-stufiger Einführungs-Wizard** beim ersten App-Start (Zustand in DataStore gespeichert, jederzeit über die Einstellungen erneut aufrufbar).
+- **4-stufiger Einführungs-Wizard** beim ersten App-Start (Zustand in Room gespeichert, jederzeit über die Einstellungen erneut aufrufbar).
 - **Empfohlener Lernpfad** als strukturierte Orientierung (Kapitel 01–08 → Theorie → Training), ohne harte Sperren.
 - **Kapitel-Substories (`HorizontalPager`):** Jedes Modul wird automatisch in kompakte Seiten (je 1 Theorie-Abschnitt + ggf. 1 Mini-Dialog) unterteilt. Swipen nach links/rechts ist jederzeit möglich; oben zeigen antippbare Story-Balken (`Abschnitt 1/N`) den Fortschritt, am Seitenende stehen **„Zurück“ / „Weiter“** (auf der letzten Seite **„Trainieren“**). Der „Gelesen“-Haken wird erst auf der letzten Seite gesetzt; oben rechts gibt es ein Schnellstart-Trainieren-Icon.
 
@@ -113,7 +113,7 @@ Das SRS-System ist generisch über `(itemType, itemId)` modelliert und unterstü
 ### 5.1 Tech-Stack & Zielplattform
 - **Sprache:** Kotlin 2.1.0, Coroutines & Flow
 - **UI:** Jetpack Compose + Material 3 + `material3-window-size-class` (Responsive Layouts für Phone & Tablet)
-- **Persistenz:** Room 2.6.1 (SQLite, KSP) für SRS-Zustand, Review-Logs & Lektionsfortschritt; DataStore Preferences für Einstellungen & Onboarding-Status
+- **Persistenz:** Room 2.6.1 (SQLite, KSP) für SRS-Zustand, Review-Logs, Lektionsfortschritt, Einstellungen und Onboarding-Status
 - **Serialisierung:** `kotlinx.serialization` (JSON)
 - **DI:** Expliziter, leichtgewichtiger `AppContainer` in [Greek4GeeksApp.kt](app/src/main/java/de/kleinski/greek4geeks/Greek4GeeksApp.kt) (keine Annotations-Magie, kurze Build-Zeiten)
 - **Architektur:** Clean Architecture + UDF (Unidirectional Data Flow)
@@ -133,8 +133,8 @@ app/src/main/java/de/kleinski/greek4geeks/
 │   ├── dto/                   # kotlinx.serialization DTOs & Domain-Mapper
 │   ├── local/
 │   │   ├── assets/            # AssetContentDataSource (liest assets/content/)
-│   │   ├── db/                # GreekDatabase, DAOs, Entities (Room v1)
-│   │   └── settings/          # SettingsDataStore (DataStore Preferences)
+│   │   ├── db/                # GreekDatabase, DAOs, Entities (Room v2)
+│   │   └── settings/          # RoomSettingsRepository und Übernahme alter DataStore-Einstellungen
 │   ├── remote/                # ContentSyncManager + SemVerComparator (GitHub OTA Sync)
 │   └── repository/            # ContentRepositoryImpl, SrsRepositoryImpl, ProgressRepositoryImpl
 ├── core/
@@ -155,13 +155,15 @@ app/src/main/java/de/kleinski/greek4geeks/
     └── vocab/                 # VocabScreen & VocabSessionScreen (FSRS-Vokabeltrainer: 4er-Auswahl & Anki-Karteikarte)
 ```
 
-### 5.3 Room-Datenmodell (Schema v1)
+### 5.3 Room-Datenmodell (Schema v2)
 - **`SrsCardEntity`** (`srs_cards`)
   - `cardKey: String` (PK, Format `"<ITEM_TYPE>:<itemId>"`), `itemType`, `itemId`, `moduleId?`, `state`, `stability`, `difficulty`, `elapsedDays`, `scheduledDays`, `reps`, `lapses`, `lastReviewAt?`, `dueAt`
 - **`ReviewLogEntity`** (`review_logs`)
   - `id: Long` (autoGenerate PK), `cardKey`, `rating`, `wasAutoRated`, `markedUnsure`, `responseTimeMs`, `reviewedAt`
 - **`ModuleProgressEntity`** (`module_progress`)
   - `moduleId: String` (PK), `theoryReadAt: Long?`, `lastOpenedAt: Long`
+- **`AppSettingsEntity`** (`app_settings`)
+  - Einzelner Datensatz mit Darstellung, Lernansicht, Audio- und Onboarding-Einstellungen.
 
 ### 5.4 Modulare Content-Assets & GitHub Over-the-Air Sync
 ```text
@@ -175,8 +177,8 @@ app/src/main/assets/content/
 
 **Over-the-Air Update-Mechanik ([ContentSyncManager.kt](app/src/main/java/de/kleinski/greek4geeks/data/remote/ContentSyncManager.kt)):**
 - Quelle: `https://raw.githubusercontent.com/kleinski/greek4geeks/main/app/src/main/assets/content/` (`INTERNET`-Berechtigung im Manifest).
-- **Priorität beim Lesen:** Lokaler Cache (`filesDir/content_cache`) wird nur verwendet, wenn `schemaVersion` kompatibel (`0.1.x`) und `cache.contentVersion > bundled.contentVersion` ist – ein neueres APK wird also niemals durch alten Cache überschrieben.
-- **Atomarer Download:** Alle referenzierten Dateien werden zuerst in `content_cache_staging` geladen und komplett per `kotlinx.serialization` validiert; erst danach erfolgt der atomare Wechsel in `content_cache` samt Live-Reload der UI ohne App-Neustart.
+- **Priorität beim Lesen:** Das aktive lokale Cache-Verzeichnis wird nur verwendet, wenn `schemaVersion` kompatibel (`0.1.x`) und `cache.contentVersion > bundled.contentVersion` ist – ein neueres APK wird also niemals durch alten Cache überschrieben.
+- **Atomarer Download:** Die App lädt Module, Tabellen und Vokabelsets in das inaktive Cache-Verzeichnis und validiert sie mit `kotlinx.serialization`. Ein atomarer Wechsel der Zeigerdatei aktiviert den geprüften Stand. Bis dahin bleibt der bisherige Cache lesbar. Die UI übernimmt den neuen Stand ohne App-Neustart.
 - **Stabilitäts-Regel:** Alle IDs (`module.id`, `concept.id`, `table.id`, `exercise.id`) sind immutable, sprechende Kennungen, sodass der lokale Room-Lernfortschritt bei Content-Updates dauerhaft erhalten bleibt.
 
 Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Agenten & Beitragende liegen im Projekt unter:
@@ -208,7 +210,7 @@ Die formalen JSON-Schemas (Draft 2020-12) und die Beitrags-Anleitung für KI-Age
 - **Visuelles Lernprofil & Statistik (`StatsScreen`):** 5-Achsen-Radar-Diagramm (Compose Canvas), Top-3-Schwachstellen mit direktem „Üben“-Button, Top-3-Stärken sowie 14-Tage-Rückblick aus `review_logs` & FSRS.
 - Android TTS (`el-GR`) mit 2-Stimmen-Dialogen & Tempo-Auswahl + optionales **Mikrofon-Nachsprechen** (`SpeechRecognizer` `el-GR` mit Wort-für-Wort-Trefferanzeige) + optionale Feedback-Töne.
 - GitHub Over-the-Air Content-Sync (atomarer Cache für Module, Tabellen & Vokabel-Sets, Start-Banner, manuelles Update in Einstellungen, Live-Reload).
-- Export/Import des lokalen Lernstands als JSON-Backup über Android Storage Access Framework (`CreateDocument` / `OpenDocument`) für SRS-Karten, Lernverlauf, Modul-Fortschritt und App-Einstellungen inkl. Vorschau-Bestätigung und atomarer Room-Wiederherstellung.
+- Export/Import des lokalen Lernstands als JSON-Backup über Android Storage Access Framework (`CreateDocument` / `OpenDocument`) für SRS-Karten, Lernverlauf, Modul-Fortschritt und App-Einstellungen inkl. Vorschau-Bestätigung und gemeinsamer Room-Transaktion für Lernstand und Einstellungen. Bestehende Einstellungen werden bei der ersten Nutzung aus DataStore übernommen.
 - Automatisierte Release- & Content-Push-Pipeline (optimierte R8-Release-APK ~1,6 MB + optionale Debug-APK).
 
 ### Geplant für `0.2.0+`

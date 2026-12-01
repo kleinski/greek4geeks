@@ -7,9 +7,9 @@ import de.kleinski.greek4geeks.data.dto.toBackupDto
 import de.kleinski.greek4geeks.data.dto.toDomainOrDefault
 import de.kleinski.greek4geeks.data.dto.toEntity
 import de.kleinski.greek4geeks.data.local.db.GreekDatabase
-import de.kleinski.greek4geeks.domain.repository.SettingsRepository
+import de.kleinski.greek4geeks.data.local.settings.RoomSettingsRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.time.Instant
 
@@ -39,27 +39,22 @@ sealed interface LearningBackupImportResult {
     data class Error(val message: String) : LearningBackupImportResult
 }
 
-class LearningBackupManager(
+class LearningBackupManager internal constructor(
     private val database: GreekDatabase,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: RoomSettingsRepository
 ) {
     suspend fun exportBackup(exportedAtIso: String = Instant.now().toString()): LearningBackupExportSummary =
         withContext(Dispatchers.IO) {
-            val (cards, logs, progress) = database.withTransaction {
-                Triple(
-                    database.srsDao().getAll(),
-                    database.srsDao().getAllLogs(),
-                    database.progressDao().getAll()
+            settingsRepository.initialize()
+            val dto = database.withTransaction {
+                LearningProgressBackupDto(
+                    exportedAt = exportedAtIso,
+                    srsCards = database.srsDao().getAll().map { it.toBackupDto() },
+                    reviewLogs = database.srsDao().getAllLogs().map { it.toBackupDto() },
+                    moduleProgress = database.progressDao().getAll().map { it.toBackupDto() },
+                    settings = settingsRepository.read().toBackupDto()
                 )
             }
-            val currentSettings = settingsRepository.settings.first()
-            val dto = LearningProgressBackupDto(
-                exportedAt = exportedAtIso,
-                srsCards = cards.map { it.toBackupDto() },
-                reviewLogs = logs.map { it.toBackupDto() },
-                moduleProgress = progress.map { it.toBackupDto() },
-                settings = currentSettings.toBackupDto()
-            )
             LearningBackupExportSummary(
                 json = LearningBackupCodec.encode(dto),
                 cardCount = dto.srsCards.size,
@@ -83,6 +78,7 @@ class LearningBackupManager(
         withContext(Dispatchers.IO) {
             runCatching {
                 val validated = LearningBackupCodec.decodeAndValidate(LearningBackupCodec.encode(backup))
+                if (validated.settings != null) settingsRepository.initialize()
                 database.withTransaction {
                     val srsDao = database.srsDao()
                     val progressDao = database.progressDao()
@@ -99,27 +95,19 @@ class LearningBackupManager(
                     if (validated.moduleProgress.isNotEmpty()) {
                         progressDao.upsertAll(validated.moduleProgress.map { it.toEntity() })
                     }
+                    validated.settings?.let { settingsDto ->
+                        settingsRepository.save(settingsDto.toDomainOrDefault(settingsRepository.read()))
+                    }
                 }
-
-                val restoredSettings = validated.settings?.let { settingsDto ->
-                    val current = settingsRepository.settings.first()
-                    val restored = settingsDto.toDomainOrDefault(fallback = current)
-                    settingsRepository.setThemeSource(restored.themeSource)
-                    settingsRepository.setDarkMode(restored.darkMode)
-                    settingsRepository.setDeepDiveByDefault(restored.deepDiveByDefault)
-                    settingsRepository.setTtsSpeechRate(restored.ttsSpeechRate)
-                    settingsRepository.setSfxEnabled(restored.sfxEnabled)
-                    settingsRepository.setOnboardingCompleted(restored.hasCompletedOnboarding)
-                    true
-                } ?: false
 
                 LearningBackupImportResult.Success(
                     cardCount = validated.srsCards.size,
                     reviewLogCount = validated.reviewLogs.size,
                     readModuleCount = validated.moduleProgress.count { it.theoryReadAt != null },
-                    restoredSettings = restoredSettings
+                    restoredSettings = validated.settings != null
                 )
             }.getOrElse { err ->
+                if (err is CancellationException) throw err
                 LearningBackupImportResult.Error(err.message ?: "Import fehlgeschlagen.")
             }
         }
