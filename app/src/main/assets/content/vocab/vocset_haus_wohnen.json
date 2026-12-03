@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_haus_wohnen",
+  "title": "Haus & Wohnen",
+  "subtitle": "Möbel & Haushalt",
+  "entries": [
+    {
+      "id": "voc_haus_woh_001",
+      "el": "ντουλάπα",
+      "article": "η",
+      "de": "Kleiderschrank",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ντουλάπας · Pl.: οι ντουλάπες",
+      "exampleEl": "Τα ρούχα είναι στην ντουλάπα.",
+      "exampleDe": "Die Kleider sind im Kleiderschrank."
+    },
+    {
+      "id": "voc_haus_woh_002",
+      "el": "λάμπα",
+      "article": "η",
+      "de": "Lampe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της λάμπας · Pl.: οι λάμπες",
+      "exampleEl": "Η λάμπα είναι φωτεινή.",
+      "exampleDe": "Die Lampe ist hell."
+    },
+    {
+      "id": "voc_haus_woh_003",
+      "el": "καθρέφτης",
+      "article": "ο",
+      "de": "Spiegel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καθρέφτη · Pl.: οι καθρέφτες",
+      "exampleEl": "Κοιτάζει στον καθρέφτη.",
+      "exampleDe": "Er schaut in den Spiegel."
+    },
+    {
+      "id": "voc_haus_woh_004",
+      "el": "χαλί",
+      "article": "το",
+      "de": "Teppich",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του χαλιού · Pl.: τα χαλιά",
+      "exampleEl": "Το χαλί είναι μαλακό.",
+      "exampleDe": "Der Teppich ist weich."
+    },
+    {
+      "id": "voc_haus_woh_005",
+      "el": "ράφι",
+      "article": "το",
+      "de": "Regal",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ραφιού · Pl.: τα ράφια",
+      "exampleEl": "Το βιβλίο είναι στο ράφι.",
+      "exampleDe": "Das Buch liegt auf dem Regal."
+    },
+    {
+      "id": "voc_haus_woh_006",
+      "el": "καναπές",
+      "article": "ο",
+      "de": "Sofa",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καναπέ · Pl.: οι καναπέδες",
+      "exampleEl": "Καθόμαστε στον καναπέ.",
+      "exampleDe": "Wir sitzen auf dem Sofa."
+    },
+    {
+      "id": "voc_haus_woh_007",
+      "el": "κουρτίνα",
+      "article": "η",
+      "de": "Vorhang",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κουρτίνας · Pl.: οι κουρτίνες",
+      "exampleEl": "Η κουρτίνα είναι μπλε.",
+      "exampleDe": "Der Vorhang ist blau."
+    },
+    {
+      "id": "voc_haus_woh_008",
+      "el": "βεράντα",
+      "article": "η",
+      "de": "Veranda, Balkon",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βεράντας · Pl.: οι βεράντες",
+      "exampleEl": "Καθόμαστε στη βεράντα.",
+      "exampleDe": "Wir sitzen auf dem Balkon."
+    },
+    {
+      "id": "voc_haus_woh_009",
+      "el": "τοίχος",
+      "article": "ο",
+      "de": "Wand",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του τοίχου · Pl.: οι τοίχοι",
+      "exampleEl": "Ο τοίχος είναι λευκός.",
+      "exampleDe": "Die Wand ist weiß."
+    },
+    {
+      "id": "voc_haus_woh_010",
+      "el": "δάπεδο",
+      "article": "το",
+      "de": "Boden",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δαπέδου · Pl.: τα δάπεδα",
+      "exampleEl": "Το δάπεδο είναι από ξύλο.",
+      "exampleDe": "Der Boden ist aus Holz."
+    }
+  ]
+}

@@ -33,18 +33,39 @@ class ContentDeserializationTest {
         val glossary = json.decodeFromString<GlossaryFileDto>(File(root, "glossary.json").readText()).toDomain()
         assertTrue("Expected >= 10 glossary entries", glossary.size >= 10)
 
-        val vocabSets = manifest.vocabSets.map { summary ->
+        val vocabSetDtos = manifest.vocabSets.map { summary ->
             val dto = json.decodeFromString<VocabSetDto>(File(root, summary.path).readText())
             assertEquals(summary.id, dto.id)
-            dto.toDomain()
+            dto
         }
-        val allVocabEntries = vocabSets.flatMap { it.entries }
-        assertTrue("Expected >= 100 vocab entries, got ${allVocabEntries.size}", allVocabEntries.size >= 100)
-        assertEquals("Duplicate vocab IDs detected", allVocabEntries.size, allVocabEntries.map { it.id }.toSet().size)
-        allVocabEntries.forEach { entry ->
+        val canonicalVocabEntries = vocabSetDtos.flatMap { it.entries }
+        val canonicalIds = canonicalVocabEntries.map { it.id }.toSet()
+        assertTrue("Expected >= 100 vocab entries, got ${canonicalVocabEntries.size}", canonicalVocabEntries.size >= 100)
+        assertEquals("Duplicate vocab IDs detected", canonicalVocabEntries.size, canonicalIds.size)
+        canonicalVocabEntries.forEach { entry ->
             assertTrue("Empty Greek term in ${entry.id}", entry.el.isNotBlank())
             assertTrue("Empty German meaning in ${entry.id}", entry.de.isNotBlank())
+            val art = entry.article?.trim()
+            if (!art.isNullOrEmpty()) {
+                assertFalse(
+                    "Duplicate article prefix in ${entry.id}: article='$art', el='${entry.el}'",
+                    entry.el.trim().lowercase().startsWith("${art.lowercase()} ")
+                )
+            }
         }
+        vocabSetDtos.forEach { dto ->
+            assertEquals(
+                "Duplicate sharedEntryIds in ${dto.id}",
+                dto.sharedEntryIds.size,
+                dto.sharedEntryIds.toSet().size
+            )
+            val ownIds = dto.entries.map { it.id }.toSet()
+            dto.sharedEntryIds.forEach { sharedId ->
+                assertTrue("Unknown sharedEntryId $sharedId in ${dto.id}", sharedId in canonicalIds)
+                assertFalse("Redundant self-sharedEntryId $sharedId in ${dto.id}", sharedId in ownIds)
+            }
+        }
+        assertEquals(vocabSetDtos.size, vocabSetDtos.toResolvedDomainSets().size)
 
         val tables = manifest.tables.associate { summary ->
             val dto = json.decodeFromString<GrammarTableDto>(File(root, summary.path).readText())
@@ -116,5 +137,45 @@ class ContentDeserializationTest {
         assertTrue(SemVerComparator.isCompatibleSchema("0.1.0"))
         assertTrue(SemVerComparator.isCompatibleSchema("0.1.9"))
         assertFalse(SemVerComparator.isCompatibleSchema("0.2.0"))
+    }
+
+    @Test
+    fun sharedEntryIds_resolveAcrossSetsAndDeduplicateInGlobalPool() {
+        val dtoA = VocabSetDto(
+            schemaVersion = "0.1.0",
+            id = "vocset_a",
+            title = "Set A",
+            entries = listOf(
+                VocabEntryDto(
+                    id = "voc_a_001",
+                    el = "λογαριασμός",
+                    article = "ο",
+                    de = "Rechnung",
+                    partOfSpeech = "Nomen"
+                )
+            )
+        )
+        val dtoB = VocabSetDto(
+            schemaVersion = "0.1.0",
+            id = "vocset_b",
+            title = "Set B",
+            entries = listOf(
+                VocabEntryDto(
+                    id = "voc_b_001",
+                    el = "καφές",
+                    article = "ο",
+                    de = "Kaffee",
+                    partOfSpeech = "Nomen"
+                )
+            ),
+            sharedEntryIds = listOf("voc_a_001", "voc_b_001", "voc_a_001", "voc_missing_999")
+        )
+
+        val resolved = listOf(dtoA, dtoB).toResolvedDomainSets()
+        assertEquals(listOf("voc_a_001"), resolved[0].entries.map { it.id })
+        assertEquals(listOf("voc_b_001", "voc_a_001"), resolved[1].entries.map { it.id })
+
+        val globalDistinct = resolved.flatMap { it.entries }.distinctBy { it.id }
+        assertEquals(listOf("voc_b_001", "voc_a_001").sorted(), globalDistinct.map { it.id }.sorted())
     }
 }

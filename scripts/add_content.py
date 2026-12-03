@@ -17,18 +17,29 @@ Usage examples:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 import json
 import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    import greek_lexicon  # noqa: E402
+except ImportError:  # pragma: no cover - optional when run standalone without sibling file
+    greek_lexicon = None  # type: ignore[assignment]
+
+ROOT_DIR = SCRIPT_DIR.parent
 CONTENT_DIR = ROOT_DIR / "app" / "src" / "main" / "assets" / "content"
 MANIFEST_PATH = CONTENT_DIR / "manifest.json"
 GLOSSARY_PATH = CONTENT_DIR / "glossary.json"
@@ -37,6 +48,52 @@ SCHEMA_VERSION = "0.1.0"
 VALID_GRAMMAR_CATEGORIES = {"ASPECT", "PASSIVE", "CASES", "CLITICS", "SYNTAX", "OTHER"}
 VALID_TABLE_CATEGORIES = {"VERBS", "NOUNS", "ADJECTIVES", "PRONOUNS", "ARTICLES", "ALPHABET", "OTHER"}
 VALID_EXERCISE_TYPES = {"CLOZE_MC", "SENTENCE_ORDER", "TABLE_DRILL", "CONTRAST_CHOICE"}
+VALID_GREEK_ARTICLES = {"ο", "η", "το", "οι", "τα"}
+ARTICLELESS_POS = {"Verb", "Adjektiv", "Adverb", "Ausdruck", "Konjunktion", "Präposition"}
+VALID_PARTS_OF_SPEECH = {
+    "Nomen",
+    "Verb",
+    "Adjektiv",
+    "Adverb",
+    "Ausdruck",
+    "Pronomen",
+    "Präposition",
+    "Konjunktion",
+    "Zahlwort",
+}
+VOCAB_ENTRY_ALLOWED_KEYS = {
+    "id",
+    "el",
+    "article",
+    "de",
+    "partOfSpeech",
+    "extraForm",
+    "exampleEl",
+    "exampleDe",
+    "audioRef",
+}
+GLOSSARY_ENTRY_ALLOWED_KEYS = {
+    "id",
+    "term",
+    "everydayLabel",
+    "explanationDe",
+    "exampleEl",
+    "exampleDe",
+}
+POS_ALIASES = {
+    "substantiv": "Nomen",
+    "noun": "Nomen",
+    "verb": "Verb",
+    "adjektiv": "Adjektiv",
+    "adjective": "Adjektiv",
+    "adverb": "Adverb",
+    "ausdruck": "Ausdruck",
+    "phrase": "Ausdruck",
+    "pronomen": "Pronomen",
+    "präposition": "Präposition",
+    "konjunktion": "Konjunktion",
+    "zahlwort": "Zahlwort",
+}
 
 PROVIDER_URLS = {
     "omlx": "http://localhost:8000/v1",
@@ -79,10 +136,19 @@ TOKEN_ARTIFACT_RE = re.compile(r"<\|[^|>]*\|>")
 CJK_OR_CYRILLIC_RE = re.compile(r"[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF]")
 GREEK_CHAR_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
 LATIN_CHAR_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]")
+POLYTONIC_GREEK_RE = re.compile(r"[\u1F00-\u1FFF]")
+GRAMMAR_MARKER_IN_DE_RE = re.compile(
+    r"\b(?:Aorist|Konjunktiv|Genitiv|Plural|Präsens|Perfekt|Imperativ|Konj|Gen|Pl)\.?\s*:",
+    re.IGNORECASE,
+)
+FINAL_SIGMA_ERR_RE = re.compile(r"[\u0370-\u03FF]σ(?=$|[\s.,;:!?()«»\"'/])")
+GREEK_WORD_TOKEN_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]+")
+LATIN_WORD_TOKEN_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+")
+MIN_EXAMPLE_WORDS = 3
 
 
 def check_text_hygiene(value: Any, field_label: str, *, greek_field: bool = False) -> list[str]:
-    """Detect LLM token artifacts (<|...|>), CJK/Cyrillic glitches, and mixed Greek+Latin words."""
+    """Detect LLM token artifacts, foreign scripts, mixed Greek+Latin, polytonic, and wrong final sigma."""
     if not isinstance(value, str) or not value:
         return []
     errs: list[str] = []
@@ -91,12 +157,53 @@ def check_text_hygiene(value: Any, field_label: str, *, greek_field: bool = Fals
     if CJK_OR_CYRILLIC_RE.search(value):
         errs.append(f"{field_label}: Enthält ungültige fremde Schriftzeichen in {value!r}.")
     if greek_field:
+        if POLYTONIC_GREEK_RE.search(value):
+            errs.append(
+                f"{field_label}: Enthält polytonische Akzente in {value!r} (erlaubt ist nur monotonisches Neugriechisch)."
+            )
+        if FINAL_SIGMA_ERR_RE.search(value):
+            errs.append(
+                f"{field_label}: Falsches Wortende 'σ' statt Schluss-Sigma 'ς' in {value!r}."
+            )
         for word in re.findall(r"[^\s.,;:!?()«»\"'/-]+", value):
             if GREEK_CHAR_RE.search(word) and LATIN_CHAR_RE.search(word):
                 errs.append(
                     f"{field_label}: Gemischtes Griechisch+Latein im selben Wort ({word!r}) – Tippfehler/Halluzination."
                 )
     return errs
+
+
+def normalize_part_of_speech(raw: str | None) -> tuple[str | None, str | None]:
+    """Normalize partOfSpeech to canonical German labels, returning (value, error)."""
+    text = (raw or "").strip()
+    if not text:
+        return None, None
+    if text in VALID_PARTS_OF_SPEECH or text.startswith("Verb ("):
+        return text, None
+    mapped = POS_ALIASES.get(text.casefold())
+    if mapped:
+        return mapped, None
+    return None, (
+        f"Ungültiges partOfSpeech {text!r}. Erlaubt: {sorted(VALID_PARTS_OF_SPEECH)}"
+    )
+
+
+def strip_leading_german_article(de: str, part_of_speech: str | None) -> str:
+    """Remove leading 'der/die/das ' from German noun translations."""
+    if part_of_speech != "Nomen":
+        return de
+    return re.sub(r"^(?:der|die|das)\s+(?=[A-ZÄÖÜ])", "", de, flags=re.IGNORECASE).strip()
+
+
+LEADING_GREEK_ARTICLE_RE = re.compile(r"^(ο|η|το|οι|τα)\s+(.+)$", re.IGNORECASE)
+
+
+def extract_leading_article(el: str) -> tuple[str | None, str]:
+    """Split a leading Greek article ('ο/η/το/οι/τα ') from `el` if present."""
+    match = LEADING_GREEK_ARTICLE_RE.match(el.strip())
+    if not match:
+        return None, el.strip()
+    return match.group(1).lower(), match.group(2).strip()
 
 
 def strip_duplicate_article(el: str, article: str | None) -> str:
@@ -110,6 +217,15 @@ def strip_duplicate_article(el: str, article: str | None) -> str:
     if el.lower().startswith(prefix.lower()):
         return el[len(prefix):].strip()
     return el
+
+
+def normalize_vocab_key(el: str, article: str | None = None) -> str:
+    """Normalize a Greek vocabulary string for reliable duplicate comparison."""
+    cleaned = strip_duplicate_article(el.strip(), article)
+    if article is None:
+        _, cleaned = extract_leading_article(cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return unicodedata.normalize("NFC", cleaned).casefold()
 
 
 def bump_patch_version(version: str) -> str:
@@ -188,6 +304,163 @@ def load_repo_state(content_dir: Path = CONTENT_DIR) -> dict[str, Any]:
     }
 
 
+def _resolve_vocab_sets(
+    vocab_sets: dict[str, dict[str, Any]],
+) -> tuple[dict[str, tuple[str, dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
+    """Build canonical ID index and per-set resolved entry lists including sharedEntryIds."""
+    canonical_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
+    for set_id, vs in vocab_sets.items():
+        for entry in vs.get("entries", []):
+            eid = (entry.get("id") or "").strip()
+            if eid and eid not in canonical_by_id:
+                canonical_by_id[eid] = (set_id, entry)
+
+    resolved_by_set: dict[str, list[dict[str, Any]]] = {}
+    for set_id, vs in vocab_sets.items():
+        entries = list(vs.get("entries", []))
+        seen_ids = {e.get("id") for e in entries if e.get("id")}
+        for shared_id in vs.get("sharedEntryIds") or []:
+            if shared_id in seen_ids:
+                continue
+            ref = canonical_by_id.get(shared_id)
+            if ref is not None:
+                seen_ids.add(shared_id)
+                resolved_entry = dict(ref[1])
+                resolved_by_set.setdefault(set_id, entries)
+                entries.append(resolved_entry)
+        resolved_by_set[set_id] = entries
+    return canonical_by_id, resolved_by_set
+
+
+def find_vocab_word_in_sets(word: str, content_dir: Path = CONTENT_DIR) -> list[str]:
+    """Return '<set_id>:<entry_id>' (or '<set_id>:shared:<entry_id>') refs where a Greek word exists."""
+    stripped = re.sub(r"^(?:ο|η|το|οι|τα)\s+", "", word.strip(), flags=re.IGNORECASE)
+    target_key = normalize_vocab_key(stripped)
+    if not target_key:
+        return []
+    vocab_sets = load_repo_state(content_dir)["vocab_sets"]
+    canonical_by_id, _ = _resolve_vocab_sets(vocab_sets)
+    hits: list[str] = []
+    for set_id, vs in vocab_sets.items():
+        for entry in vs.get("entries", []):
+            ek = normalize_vocab_key(entry.get("el") or "", entry.get("article"))
+            if ek == target_key:
+                hits.append(f"{set_id}:{entry.get('id', '?')}")
+        own_ids = {e.get("id") for e in vs.get("entries", []) if e.get("id")}
+        for shared_id in vs.get("sharedEntryIds") or []:
+            if shared_id in own_ids:
+                continue
+            ref = canonical_by_id.get(shared_id)
+            if ref is None:
+                continue
+            ek = normalize_vocab_key(ref[1].get("el") or "", ref[1].get("article"))
+            if ek == target_key:
+                hits.append(f"{set_id}:shared:{shared_id}")
+    return hits
+
+
+def _pos_counts(entries: list[dict[str, Any]]) -> dict[str, int]:
+    counts = Counter((e.get("partOfSpeech") or "Wort") for e in entries)
+    return dict(counts.most_common())
+
+
+def build_content_overview(content_dir: Path = CONTENT_DIR) -> dict[str, Any]:
+    """Build a compact, token-efficient summary of all content sets, modules, tables, and totals."""
+    state = load_repo_state(content_dir)
+    manifest = state["manifest"]
+    canonical_by_id, resolved_by_set = _resolve_vocab_sets(state["vocab_sets"])
+    modules_out = [
+        {
+            "id": m["id"],
+            "title": m["title"],
+            "category": m["category"],
+            "conceptIds": [c["id"] for c in state["modules"][m["id"]].get("concepts", [])],
+            "sectionCount": len(state["modules"][m["id"]].get("theorySections", [])),
+            "exerciseCount": len(state["modules"][m["id"]].get("exercises", [])),
+        }
+        for m in manifest.get("modules", [])
+    ]
+    tables_out = [
+        {
+            "id": t["id"],
+            "title": t["title"],
+            "category": t["category"],
+            "columnIds": [c["id"] for c in state["tables"][t["id"]].get("columns", [])],
+            "rowIds": [r["id"] for r in state["tables"][t["id"]].get("rows", [])],
+        }
+        for t in manifest.get("tables", [])
+    ]
+    vocab_out = []
+    for v in manifest.get("vocabSets", []):
+        vs = state["vocab_sets"][v["id"]]
+        entries = resolved_by_set.get(v["id"], vs.get("entries", []))
+        shared_count = len(entries) - len(vs.get("entries", []))
+        item_out: dict[str, Any] = {
+            "id": v["id"],
+            "title": v["title"],
+            "subtitle": vs.get("subtitle"),
+            "entryCount": len(entries),
+            "posCounts": _pos_counts(entries),
+        }
+        if shared_count > 0:
+            item_out["sharedCount"] = shared_count
+        vocab_out.append(item_out)
+    glossary_ids = [e["id"] for e in state["glossary"].get("entries", [])]
+    return {
+        "schemaVersion": manifest.get("schemaVersion"),
+        "contentVersion": manifest.get("contentVersion"),
+        "totals": {
+            "modules": len(modules_out),
+            "exercises": sum(m["exerciseCount"] for m in modules_out),
+            "tables": len(tables_out),
+            "vocabSets": len(vocab_out),
+            "vocabEntries": len(canonical_by_id),
+            "glossaryEntries": len(glossary_ids),
+        },
+        "modules": modules_out,
+        "tables": tables_out,
+        "vocabSets": vocab_out,
+        "glossaryIds": glossary_ids,
+    }
+
+
+def get_vocab_set_overview(
+    set_id: str,
+    *,
+    content_dir: Path = CONTENT_DIR,
+    include_examples: bool = False,
+) -> dict[str, Any]:
+    """Return a compact summary of a vocab set (words list + 2 style samples) or full entries."""
+    vocab_sets = load_repo_state(content_dir)["vocab_sets"]
+    if set_id not in vocab_sets:
+        raise ContentError(
+            f"Unbekannte set_id {set_id!r}. Verfügbar: {sorted(vocab_sets.keys())}"
+        )
+    vs = vocab_sets[set_id]
+    _, resolved_by_set = _resolve_vocab_sets(vocab_sets)
+    entries = resolved_by_set.get(set_id, vs.get("entries", []))
+    canonical_entries = vs.get("entries", [])
+    shared_ids = list(vs.get("sharedEntryIds") or [])
+    base: dict[str, Any] = {
+        "id": set_id,
+        "title": vs.get("title"),
+        "subtitle": vs.get("subtitle"),
+        "entryCount": len(entries),
+        "posCounts": _pos_counts(entries),
+    }
+    if shared_ids:
+        base["sharedEntryIds"] = shared_ids
+    if include_examples:
+        base["entries"] = entries
+        return base
+    base["words"] = [
+        f"{e['article']} {e['el']} ({e['de']})" if e.get("article") else f"{e['el']} ({e['de']})"
+        for e in entries
+    ]
+    base["sampleEntries"] = canonical_entries[-2:] if canonical_entries else entries[-2:]
+    return base
+
+
 def next_unique_id(prefix: str, existing: set[str], start: int = 1) -> str:
     n = start
     while True:
@@ -196,6 +469,35 @@ def next_unique_id(prefix: str, existing: set[str], start: int = 1) -> str:
             existing.add(candidate)
             return candidate
         n += 1
+
+
+def infer_id_prefix_and_start(
+    existing_items: list[dict[str, Any]], fallback_prefix: str
+) -> tuple[str, int]:
+    """Infer the dominant '<prefix>_<NNN>' pattern and next sequence number for a collection."""
+    counts: Counter[str] = Counter()
+    max_nums: dict[str, int] = {}
+    for entry in existing_items:
+        eid = (entry.get("id") or "").strip()
+        match = re.match(r"^(.+)_(\d+)$", eid)
+        if not match:
+            continue
+        prefix, num = match.group(1), int(match.group(2))
+        counts[prefix] += 1
+        if num > max_nums.get(prefix, 0):
+            max_nums[prefix] = num
+    if counts:
+        best_prefix = max(counts, key=lambda p: (counts[p], max_nums[p]))
+        return best_prefix, max_nums[best_prefix] + 1
+    return fallback_prefix, 1
+
+
+def infer_vocab_id_prefix_and_start(
+    existing_entries: list[dict[str, Any]], set_id: str
+) -> tuple[str, int]:
+    """Infer the dominant '<prefix>_<NNN>' pattern and next sequence number for a vocab set."""
+    fallback = f"voc_{slugify(set_id.replace('vocset_', ''), max_len=8)}"
+    return infer_id_prefix_and_start(existing_entries, fallback)
 
 
 # ---------------------------------------------------------------------------
@@ -353,12 +655,32 @@ def get_template(kind: str, module_id: str | None = None) -> Any:
 # Validation & Normalization per content kind
 # ---------------------------------------------------------------------------
 
+def _exercise_dedup_key(ex: dict[str, Any]) -> str:
+    ex_type = ex.get("type") or ""
+    if ex_type == "CLOZE_MC":
+        core = ex.get("sentenceTemplateEl") or ""
+    elif ex_type == "SENTENCE_ORDER":
+        core = " ".join(ex.get("correctOrder") or []) or (ex.get("speakText") or "")
+    elif ex_type == "TABLE_DRILL":
+        blanks = sorted(
+            f"{c.get('rowId')}:{c.get('colId')}" for c in (ex.get("blankCells") or []) if isinstance(c, dict)
+        )
+        core = f"{ex.get('tableRef') or ''}|{','.join(blanks)}"
+    elif ex_type == "CONTRAST_CHOICE":
+        core = ex.get("promptDe") or ""
+    else:
+        core = json.dumps(ex, sort_keys=True, ensure_ascii=False)
+    return unicodedata.normalize("NFC", re.sub(r"\s+", " ", f"{ex_type}::{core}").strip()).casefold()
+
+
 def validate_and_normalize_exercise(
     ex: dict[str, Any],
     valid_concept_ids: set[str],
     tables: dict[str, dict[str, Any]],
     existing_ex_ids: set[str],
     id_prefix: str,
+    *,
+    start: int = 1,
 ) -> tuple[dict[str, Any], list[str]]:
     errors: list[str] = []
     if not isinstance(ex, dict):
@@ -367,7 +689,7 @@ def validate_and_normalize_exercise(
     ex = dict(ex)
     ex_id = (ex.get("id") or "").strip()
     if not ex_id or ex_id in existing_ex_ids:
-        ex_id = next_unique_id(id_prefix, existing_ex_ids)
+        ex_id = next_unique_id(id_prefix, existing_ex_ids, start=start)
     else:
         existing_ex_ids.add(ex_id)
     ex["id"] = ex_id
@@ -388,11 +710,18 @@ def validate_and_normalize_exercise(
     if not (ex.get("explanationDe") or "").strip():
         errors.append(f"{ex_id}: explanationDe fehlt.")
 
+    for field in ("promptDe", "explanationDe", "hintDe", "translationDe"):
+        errors.extend(check_text_hygiene(ex.get(field), f"{ex_id}.{field}"))
+    for field in ("sentenceTemplateEl", "speakText"):
+        errors.extend(check_text_hygiene(ex.get(field), f"{ex_id}.{field}", greek_field=True))
+
     if ex_type == "CLOZE_MC":
         tpl = ex.get("sentenceTemplateEl") or ""
         if "___" not in tpl:
             errors.append(f"{ex_id}: CLOZE_MC benötigt '___' in sentenceTemplateEl.")
         opts = ex.get("options") or []
+        for idx_opt, opt in enumerate(opts if isinstance(opts, list) else []):
+            errors.extend(check_text_hygiene(opt, f"{ex_id}.options[{idx_opt}]", greek_field=True))
         idx = ex.get("correctOptionIndex")
         if not isinstance(opts, list) or len(opts) < 2:
             errors.append(f"{ex_id}: CLOZE_MC benötigt mindestens 2 options.")
@@ -403,6 +732,8 @@ def validate_and_normalize_exercise(
 
     elif ex_type == "SENTENCE_ORDER":
         tokens = ex.get("tokens") or []
+        for idx_tok, tok in enumerate(tokens if isinstance(tokens, list) else []):
+            errors.extend(check_text_hygiene(tok, f"{ex_id}.tokens[{idx_tok}]", greek_field=True))
         correct = ex.get("correctOrder") or []
         if not isinstance(tokens, list) or len(tokens) < 2:
             errors.append(f"{ex_id}: SENTENCE_ORDER benötigt mindestens 2 tokens.")
@@ -450,6 +781,12 @@ def apply_import(
     module_id: str | None = None,
     dry_run: bool = False,
     bump_version: bool = True,
+    check_lexicon: bool = True,
+    allow_unknown_words: bool = False,
+    lexicon_db_path: Path | None = None,
+    strict: bool = False,
+    allow_cross_set_duplicate: bool = True,
+    require_existing_set: bool = False,
 ) -> dict[str, Any]:
     state = load_repo_state(content_dir)
     manifest = state["manifest"]
@@ -471,47 +808,242 @@ def apply_import(
             raise ContentError("Vocab-Payload muss ein JSON-Objekt sein.")
         set_id = (payload.get("id") or "").strip()
         title = (payload.get("title") or "").strip()
-        if not title:
-            errors.append("title fehlt im Vokabel-Set.")
-        if not set_id:
-            set_id = f"vocset_{slugify(title)}"
-        if not set_id.startswith("vocset_"):
-            set_id = f"vocset_{slugify(set_id)}"
+
+        if require_existing_set:
+            if not set_id or set_id not in vocab_sets:
+                raise ContentError(
+                    f"Unbekannte oder fehlende set_id ({set_id!r}). "
+                    f"Verfügbare Sets: {sorted(vocab_sets.keys())}. "
+                    "Setze create_new_set=true nur für ein wirklich neues Thema."
+                )
+            if not title:
+                title = (vocab_sets[set_id].get("title") or "").strip()
+        else:
+            if not title:
+                errors.append("title fehlt im Vokabel-Set.")
+            if not set_id:
+                set_id = f"vocset_{slugify(title)}"
+            if not set_id.startswith("vocset_"):
+                set_id = f"vocset_{slugify(set_id)}"
+
+        if set_id not in vocab_sets and title:
+            norm_title = unicodedata.normalize("NFC", re.sub(r"\s+", " ", title).strip()).casefold()
+            for vid, vs in vocab_sets.items():
+                existing_title = unicodedata.normalize(
+                    "NFC", re.sub(r"\s+", " ", (vs.get("title") or "").strip())
+                ).casefold()
+                if existing_title and existing_title == norm_title:
+                    errors.append(
+                        f"Ein Vokabel-Set mit dem Titel {title!r} existiert bereits (set_id={vid!r}). "
+                        f"Nutze set_id={vid!r}, um es zu erweitern."
+                    )
+                    break
 
         raw_entries = payload.get("entries")
         if not isinstance(raw_entries, list) or not raw_entries:
             errors.append("entries muss eine nicht-leere Liste sein.")
             raw_entries = []
 
-        short_tag = slugify(set_id.replace("vocset_", ""), max_len=8)
+        canonical_by_id, _ = _resolve_vocab_sets(vocab_sets)
+        existing_el_in_target: dict[str, str] = {}
+        if set_id in vocab_sets:
+            for existing_entry in vocab_sets[set_id].get("entries", []):
+                ek = normalize_vocab_key(
+                    existing_entry.get("el") or "",
+                    existing_entry.get("article"),
+                )
+                if ek and ek not in existing_el_in_target:
+                    existing_el_in_target[ek] = existing_entry.get("id", "?")
+            for shared_id in vocab_sets[set_id].get("sharedEntryIds") or []:
+                ref = canonical_by_id.get(shared_id)
+                if ref is None:
+                    continue
+                ek = normalize_vocab_key(ref[1].get("el") or "", ref[1].get("article"))
+                if ek and ek not in existing_el_in_target:
+                    existing_el_in_target[ek] = f"shared:{shared_id}"
+
+        existing_el_other_sets: dict[str, list[str]] = {}
+        for vid, vs in vocab_sets.items():
+            if vid == set_id:
+                continue
+            for existing_entry in vs.get("entries", []):
+                ek = normalize_vocab_key(
+                    existing_entry.get("el") or "",
+                    existing_entry.get("article"),
+                )
+                if ek:
+                    existing_el_other_sets.setdefault(ek, []).append(
+                        f"{vid}:{existing_entry.get('id', '?')}"
+                    )
+
+        id_prefix, next_start = infer_vocab_id_prefix_and_start(
+            vocab_sets.get(set_id, {}).get("entries", []), set_id
+        )
         normalized_entries: list[dict[str, Any]] = []
         seen_el_in_batch: set[str] = set()
+        warnings: list[str] = []
         for i, entry in enumerate(raw_entries):
             if not isinstance(entry, dict):
                 errors.append(f"Eintrag #{i+1} ist kein Objekt.")
                 continue
+            if strict:
+                unknown_keys = sorted(set(entry.keys()) - VOCAB_ENTRY_ALLOWED_KEYS)
+                if unknown_keys:
+                    errors.append(
+                        f"Eintrag #{i+1}: Unbekannte Felder {unknown_keys}. "
+                        "Erlaubte Felder: el, de, partOfSpeech, article, extraForm, exampleEl, exampleDe."
+                    )
+            pos, pos_err = normalize_part_of_speech(entry.get("partOfSpeech"))
+            if pos_err:
+                errors.append(f"Eintrag #{i+1}: {pos_err}")
+
             article = (entry.get("article") or "").strip() or None
-            el = strip_duplicate_article((entry.get("el") or "").strip(), article)
+            if article is not None and article not in VALID_GREEK_ARTICLES:
+                errors.append(
+                    f"Eintrag #{i+1}: Ungültiger Artikel {article!r}. Erlaubt: {sorted(VALID_GREEK_ARTICLES)} oder null."
+                )
+            raw_el = (entry.get("el") or "").strip()
+            if article is not None:
+                el = strip_duplicate_article(raw_el, article)
+            elif pos in (None, "Nomen"):
+                leading_art, bare_el = extract_leading_article(raw_el)
+                if leading_art is not None:
+                    article = leading_art
+                    el = bare_el
+                else:
+                    el = raw_el
+            else:
+                el = raw_el
             de = (entry.get("de") or "").strip()
+
+            extra_form = (entry.get("extraForm") or "").strip() or None
+            example_el = (entry.get("exampleEl") or "").strip() or None
+            example_de = (entry.get("exampleDe") or "").strip() or None
+
             if not el:
                 errors.append(f"Eintrag #{i+1}: 'el' fehlt.")
             if not de:
                 errors.append(f"Eintrag #{i+1}: 'de' fehlt.")
             if el:
-                el_key = el.lower()
+                el_key = normalize_vocab_key(el, article)
                 if el_key in seen_el_in_batch:
-                    errors.append(f"Eintrag #{i+1}: Doppeltes griechisches Wort im Set ({el!r}).")
+                    errors.append(f"Eintrag #{i+1}: Doppeltes griechisches Wort im Batch ({el!r}).")
+                elif el_key in existing_el_in_target:
+                    errors.append(
+                        f"Eintrag #{i+1}: Vokabel {el!r} existiert bereits im Set {set_id!r} "
+                        f"(ID: {existing_el_in_target[el_key]}). Keine Dubletten erlaubt."
+                    )
+                elif el_key in existing_el_other_sets:
+                    refs = ", ".join(existing_el_other_sets[el_key])
+                    if not allow_cross_set_duplicate:
+                        errors.append(
+                            f"Eintrag #{i+1}: Vokabel {el!r} existiert bereits in anderem Set ({refs}). "
+                            f"Wähle ein anderes Wort oder verlinke die bestehende ID mit link_vocab_entries(set_id={set_id!r}, entry_ids=[...])."
+                        )
+                    else:
+                        warnings.append(
+                            f"Eintrag #{i+1}: {el!r} existiert bereits in anderem Set ({refs})."
+                        )
                 seen_el_in_batch.add(el_key)
+
+            # Lookup for optional POS inference & auto-fill of article / extraForm
+            lex_lookup: dict[str, Any] | None = None
+            if check_lexicon and el and greek_lexicon is not None:
+                res_l = greek_lexicon.lookup_word(el, db_path=lexicon_db_path)
+                if res_l.get("available") and res_l.get("found"):
+                    lex_lookup = res_l
+
+            if pos is None and lex_lookup:
+                lemma_matches = [m for m in lex_lookup["matches"] if not m.get("isFormOf")] or lex_lookup["matches"]
+                pos_candidates = list(dict.fromkeys(m["partOfSpeech"] for m in lemma_matches if m.get("partOfSpeech") in VALID_PARTS_OF_SPEECH))
+                if len(pos_candidates) == 1:
+                    pos = pos_candidates[0]
+                elif pos_candidates and not strict:
+                    pos = pos_candidates[0]
+
+            if pos is None:
+                if strict:
+                    errors.append(
+                        f"Eintrag #{i+1}: partOfSpeech fehlt. Erlaubt: {sorted(VALID_PARTS_OF_SPEECH)}."
+                    )
+                    pos = "Nomen"
+                else:
+                    pos = "Wort"
+
+            if lex_lookup:
+                matching_pos = [
+                    m for m in lex_lookup["matches"]
+                    if m.get("partOfSpeech") == pos and not m.get("isFormOf")
+                ] or [m for m in lex_lookup["matches"] if m.get("partOfSpeech") == pos]
+                if pos == "Nomen" and article is None:
+                    art_cands = list(dict.fromkeys(a for m in matching_pos for a in m.get("articles", [])))
+                    if len(art_cands) == 1:
+                        article = art_cands[0]
+                if extra_form is None:
+                    for m in matching_pos:
+                        if m.get("extraForm"):
+                            extra_form = m["extraForm"]
+                            break
+
+            if article is not None:
+                el = strip_duplicate_article(el, article)
+
+            if pos == "Nomen" and article is None and strict:
+                errors.append(f"Eintrag #{i+1}: 'article' ('ο'/'η'/'το') fehlt für Nomen {el!r}.")
+            elif pos in ARTICLELESS_POS and article is not None:
+                errors.append(
+                    f"Eintrag #{i+1}: 'article' muss bei {pos} null/leer sein (erhalten: {article!r})."
+                )
+
+            de = strip_leading_german_article(de, pos)
+
+            if strict:
+                if de and (GREEK_CHAR_RE.search(de) or GRAMMAR_MARKER_IN_DE_RE.search(de)):
+                    errors.append(
+                        f"Eintrag #{i+1}: 'de' darf nur die deutsche Übersetzung enthalten – "
+                        "keine griechischen Wörter oder Grammatikformen (diese gehören in 'extraForm')."
+                    )
+                el_words = GREEK_WORD_TOKEN_RE.findall(example_el or "")
+                if (
+                    not example_el
+                    or len(el_words) < MIN_EXAMPLE_WORDS
+                    or normalize_vocab_key(re.sub(r"[^\w\s]", "", example_el)) == normalize_vocab_key(el)
+                ):
+                    errors.append(
+                        f"Eintrag #{i+1}: Gültiger griechischer Beispielsatz 'exampleEl' mit mindestens "
+                        f"{MIN_EXAMPLE_WORDS} Wörtern erforderlich."
+                    )
+                de_words = LATIN_WORD_TOKEN_RE.findall(example_de or "")
+                if not example_de or len(de_words) < MIN_EXAMPLE_WORDS:
+                    errors.append(
+                        f"Eintrag #{i+1}: Deutsche Übersetzung 'exampleDe' mit mindestens "
+                        f"{MIN_EXAMPLE_WORDS} Wörtern erforderlich."
+                    )
+                if pos in {"Nomen", "Verb", "Adjektiv"} and not extra_form:
+                    errors.append(
+                        f"Eintrag #{i+1}: 'extraForm' (z. B. Genitiv/Plural, Aorist/Konjunktiv oder Adjektiv-Formen) erforderlich."
+                    )
 
             errors.extend(check_text_hygiene(el, f"Eintrag #{i+1}.el", greek_field=True))
             errors.extend(check_text_hygiene(de, f"Eintrag #{i+1}.de"))
-            errors.extend(check_text_hygiene(entry.get("extraForm"), f"Eintrag #{i+1}.extraForm", greek_field=True))
-            errors.extend(check_text_hygiene(entry.get("exampleEl"), f"Eintrag #{i+1}.exampleEl", greek_field=True))
-            errors.extend(check_text_hygiene(entry.get("exampleDe"), f"Eintrag #{i+1}.exampleDe"))
+            errors.extend(check_text_hygiene(extra_form, f"Eintrag #{i+1}.extraForm", greek_field=True))
+            errors.extend(check_text_hygiene(example_el, f"Eintrag #{i+1}.exampleEl", greek_field=True))
+            errors.extend(check_text_hygiene(example_de, f"Eintrag #{i+1}.exampleDe"))
+
+            if check_lexicon and el and greek_lexicon is not None:
+                lex_errs, lex_warns = greek_lexicon.validate_vocab_entry(
+                    el,
+                    article,
+                    part_of_speech=pos,
+                    db_path=lexicon_db_path,
+                    allow_unknown_words=allow_unknown_words,
+                )
+                errors.extend(f"Eintrag #{i+1}: {msg}" for msg in lex_errs)
+                warnings.extend(f"Eintrag #{i+1}: {msg}" for msg in lex_warns)
 
             eid = (entry.get("id") or "").strip()
             if not eid or eid in existing_vocab_ids:
-                eid = next_unique_id(f"voc_{short_tag}", existing_vocab_ids)
+                eid = next_unique_id(id_prefix, existing_vocab_ids, start=next_start)
             else:
                 existing_vocab_ids.add(eid)
             norm = {
@@ -519,10 +1051,10 @@ def apply_import(
                 "el": el,
                 "article": article,
                 "de": de,
-                "partOfSpeech": (entry.get("partOfSpeech") or "Wort").strip(),
-                "extraForm": entry.get("extraForm") or None,
-                "exampleEl": entry.get("exampleEl") or None,
-                "exampleDe": entry.get("exampleDe") or None,
+                "partOfSpeech": pos,
+                "extraForm": extra_form,
+                "exampleEl": example_el,
+                "exampleDe": example_de,
             }
             if entry.get("audioRef"):
                 norm["audioRef"] = entry["audioRef"]
@@ -530,6 +1062,10 @@ def apply_import(
 
         if errors:
             raise ContentError(errors)
+
+        if warnings:
+            summary["warnings"] = warnings
+        summary["createdEntries"] = normalized_entries
 
         rel_path = f"vocab/{set_id}.json"
         target_path = content_dir / rel_path
@@ -577,14 +1113,23 @@ def apply_import(
 
         mod = dict(modules[target_mod_id])
         valid_concepts = {c["id"] for c in mod.get("concepts", [])}
-        id_prefix = f"ex_{slugify(target_mod_id.replace('mod_', ''), max_len=12)}"
+        fallback_ex_prefix = f"ex_{slugify(target_mod_id.replace('mod_', ''), max_len=12)}"
+        id_prefix, next_ex_start = infer_id_prefix_and_start(mod.get("exercises", []), fallback_ex_prefix)
+
+        existing_ex_keys = {_exercise_dedup_key(ex) for ex in mod.get("exercises", []) if isinstance(ex, dict)}
+        seen_ex_in_batch: set[str] = set()
 
         new_exercises = []
-        for ex in raw_exercises:
+        for idx_ex, ex in enumerate(raw_exercises):
             norm_ex, ex_errs = validate_and_normalize_exercise(
-                ex, valid_concepts, tables, existing_ex_ids, id_prefix
+                ex, valid_concepts, tables, existing_ex_ids, id_prefix, start=next_ex_start
             )
             errors.extend(ex_errs)
+            if isinstance(ex, dict):
+                ex_key = _exercise_dedup_key(norm_ex)
+                if ex_key in existing_ex_keys or ex_key in seen_ex_in_batch:
+                    errors.append(f"Übung #{idx_ex+1}: Doppelte Übung im Modul {target_mod_id!r}.")
+                seen_ex_in_batch.add(ex_key)
             new_exercises.append(norm_ex)
 
         if errors:
@@ -593,8 +1138,10 @@ def apply_import(
         mod["exercises"] = list(mod.get("exercises", [])) + new_exercises
         mod_entry = next(m for m in manifest["modules"] if m["id"] == target_mod_id)
         writes.append((content_dir / mod_entry["path"], mod))
+        created_ex_ids = [e["id"] for e in new_exercises]
+        summary["createdIds"] = created_ex_ids
         summary["changes"].append(
-            f"Erweitert: {mod_entry['path']} (+{len(new_exercises)} Übungen: {[e['id'] for e in new_exercises]})"
+            f"Erweitert: {mod_entry['path']} (+{len(new_exercises)} Übungen: {created_ex_ids})"
         )
 
     elif kind == "glossary":
@@ -608,20 +1155,52 @@ def apply_import(
         if not isinstance(raw_entries, list) or not raw_entries:
             raise ContentError("Keine Glossar-Einträge gefunden.")
 
+        existing_terms = {
+            unicodedata.normalize("NFC", re.sub(r"\s+", " ", (e.get("term") or "").strip())).casefold(): e.get("id", "?")
+            for e in glossary.get("entries", [])
+            if e.get("term")
+        }
+        seen_terms_in_batch: set[str] = set()
+
         new_entries = []
         for i, item in enumerate(raw_entries):
             if not isinstance(item, dict):
                 errors.append(f"Eintrag #{i+1} ist kein Objekt.")
                 continue
+            if strict:
+                unknown_keys = sorted(set(item.keys()) - GLOSSARY_ENTRY_ALLOWED_KEYS)
+                if unknown_keys:
+                    errors.append(
+                        f"Eintrag #{i+1}: Unbekannte Felder {unknown_keys}. "
+                        "Erlaubte Felder: term, everydayLabel, explanationDe, exampleEl, exampleDe."
+                    )
             term = (item.get("term") or "").strip()
             label = (item.get("everydayLabel") or "").strip()
             expl = (item.get("explanationDe") or "").strip()
+            ex_el = (item.get("exampleEl") or "").strip() or None
+            ex_de = (item.get("exampleDe") or "").strip() or None
             if not term:
                 errors.append(f"Eintrag #{i+1}: 'term' fehlt.")
+            else:
+                term_key = unicodedata.normalize("NFC", re.sub(r"\s+", " ", term)).casefold()
+                if term_key in seen_terms_in_batch:
+                    errors.append(f"Eintrag #{i+1}: Doppelter Glossar-Begriff im Batch ({term!r}).")
+                elif term_key in existing_terms:
+                    errors.append(
+                        f"Eintrag #{i+1}: Begriff {term!r} existiert bereits im Glossar "
+                        f"(ID: {existing_terms[term_key]})."
+                    )
+                seen_terms_in_batch.add(term_key)
             if not label:
                 errors.append(f"Eintrag #{i+1}: 'everydayLabel' fehlt.")
             if not expl:
                 errors.append(f"Eintrag #{i+1}: 'explanationDe' fehlt.")
+            errors.extend(check_text_hygiene(term, f"Eintrag #{i+1}.term"))
+            errors.extend(check_text_hygiene(label, f"Eintrag #{i+1}.everydayLabel"))
+            errors.extend(check_text_hygiene(expl, f"Eintrag #{i+1}.explanationDe"))
+            errors.extend(check_text_hygiene(ex_el, f"Eintrag #{i+1}.exampleEl", greek_field=True))
+            errors.extend(check_text_hygiene(ex_de, f"Eintrag #{i+1}.exampleDe"))
+
             gid = (item.get("id") or "").strip()
             if not gid:
                 gid = f"glos_{slugify(term)}"
@@ -634,8 +1213,8 @@ def apply_import(
                 "term": term,
                 "everydayLabel": label,
                 "explanationDe": expl,
-                "exampleEl": item.get("exampleEl") or None,
-                "exampleDe": item.get("exampleDe") or None,
+                "exampleEl": ex_el,
+                "exampleDe": ex_de,
             })
 
         if errors:
@@ -645,6 +1224,7 @@ def apply_import(
         updated_glossary["schemaVersion"] = SCHEMA_VERSION
         updated_glossary["entries"] = list(glossary.get("entries", [])) + new_entries
         writes.append((content_dir / "glossary.json", updated_glossary))
+        summary["createdIds"] = [e["id"] for e in new_entries]
         summary["changes"].append(f"Erweitert: glossary.json (+{len(new_entries)} Begriffe)")
 
     elif kind == "table":
@@ -655,6 +1235,13 @@ def apply_import(
         cat = (payload.get("category") or "").strip().upper()
         if not title:
             errors.append("title fehlt in der Tabelle.")
+        else:
+            norm_title = unicodedata.normalize("NFC", re.sub(r"\s+", " ", title)).casefold()
+            for existing_tid, existing_tbl in tables.items():
+                et = unicodedata.normalize("NFC", re.sub(r"\s+", " ", (existing_tbl.get("title") or "").strip())).casefold()
+                if et and et == norm_title:
+                    errors.append(f"Eine Tabelle mit Titel {title!r} existiert bereits (ID: {existing_tid!r}).")
+                    break
         if not tid:
             tid = f"tbl_{slugify(title)}"
         if not tid.startswith("tbl_"):
@@ -671,15 +1258,26 @@ def apply_import(
         if not rows:
             errors.append("Tabelle benötigt mindestens 1 Zeile in 'rows'.")
 
+        errors.extend(check_text_hygiene(title, "table.title"))
+        errors.extend(check_text_hygiene(payload.get("subtitle"), "table.subtitle"))
+        errors.extend(check_text_hygiene(payload.get("lemma"), "table.lemma"))
+        for note in payload.get("compactNotes") or []:
+            errors.extend(check_text_hygiene(note, "table.compactNotes"))
+        for note in payload.get("deepDiveNotes") or []:
+            errors.extend(check_text_hygiene(note, "table.deepDiveNotes"))
+
         col_ids = {c.get("id") for c in cols if isinstance(c, dict)}
         for r in rows:
             if not isinstance(r, dict) or not r.get("id"):
                 errors.append("Jede Tabellenzeile benötigt eine 'id'.")
                 continue
             cells = r.get("cells") or {}
-            for cid in cells:
+            for cid, cell in cells.items():
                 if cid not in col_ids:
                     errors.append(f"Zeile {r['id']}: unbekannte Spalten-ID {cid!r}.")
+                elif isinstance(cell, dict):
+                    errors.extend(check_text_hygiene(cell.get("text"), f"table.{r['id']}.{cid}.text", greek_field=True))
+                    errors.extend(check_text_hygiene(cell.get("textDe"), f"table.{r['id']}.{cid}.textDe"))
 
         if errors:
             raise ContentError(errors)
@@ -707,6 +1305,7 @@ def apply_import(
             "title": title,
             "tags": tags,
         })
+        summary["createdIds"] = [tid]
         summary["changes"].append(f"Neu: {rel_path} ({len(rows)} Zeilen × {len(cols)} Spalten)")
 
     elif kind == "module":
@@ -718,12 +1317,22 @@ def apply_import(
         cat = (payload.get("category") or "").strip().upper()
         if not title:
             errors.append("title fehlt im Modul.")
+        else:
+            norm_title = unicodedata.normalize("NFC", re.sub(r"\s+", " ", title)).casefold()
+            for existing_mid, existing_mod in modules.items():
+                em = unicodedata.normalize("NFC", re.sub(r"\s+", " ", (existing_mod.get("title") or "").strip())).casefold()
+                if em and em == norm_title:
+                    errors.append(f"Ein Modul mit Titel {title!r} existiert bereits (ID: {existing_mid!r}).")
+                    break
         if not mid:
             mid = f"mod_{cat.lower() if cat in VALID_GRAMMAR_CATEGORIES else 'other'}_{len(modules) + 1:02d}"
         if mid in modules:
             errors.append(f"Modul {mid!r} existiert bereits. Zum Ergänzen von Übungen nutze 'import exercises'.")
         if cat not in VALID_GRAMMAR_CATEGORIES:
             errors.append(f"Ungültige category {cat!r}. Erlaubt: {sorted(VALID_GRAMMAR_CATEGORIES)}")
+
+        errors.extend(check_text_hygiene(title, "module.title"))
+        errors.extend(check_text_hygiene(subtitle, "module.subtitle"))
 
         concepts = payload.get("concepts") or []
         sections = payload.get("theorySections") or []
@@ -743,6 +1352,17 @@ def apply_import(
             for tref in sec.get("tableRefs", []):
                 if tref not in tables:
                     errors.append(f"Section {sec.get('id')}: unbekannte tableRef {tref!r}.")
+            for ex_item in sec.get("examples", []) if isinstance(sec, dict) else []:
+                if isinstance(ex_item, dict):
+                    errors.extend(check_text_hygiene(ex_item.get("el"), f"Section {sec.get('id')}.example.el", greek_field=True))
+                    errors.extend(check_text_hygiene(ex_item.get("de"), f"Section {sec.get('id')}.example.de"))
+
+        dlg = payload.get("dialogue")
+        if isinstance(dlg, dict):
+            for line in dlg.get("lines") or []:
+                if isinstance(line, dict):
+                    errors.extend(check_text_hygiene(line.get("el"), "module.dialogue.el", greek_field=True))
+                    errors.extend(check_text_hygiene(line.get("de"), "module.dialogue.de"))
 
         id_prefix = f"ex_{slugify(mid.replace('mod_', ''), max_len=12)}"
         norm_exercises = []
@@ -770,8 +1390,8 @@ def apply_import(
             "theorySections": sections,
             "exercises": norm_exercises,
         }
-        if payload.get("dialogue"):
-            mod_doc["dialogue"] = payload["dialogue"]
+        if dlg:
+            mod_doc["dialogue"] = dlg
 
         rel_path = f"modules/{mid}.json"
         writes.append((content_dir / rel_path, mod_doc))
@@ -785,6 +1405,7 @@ def apply_import(
             "estimatedMinutes": est_min,
             "recommendedPrerequisites": prereqs,
         })
+        summary["createdIds"] = [mid]
         summary["changes"].append(
             f"Neu: {rel_path} ({len(sections)} Substories, {len(norm_exercises)} Übungen)"
         )
@@ -805,6 +1426,120 @@ def apply_import(
             write_json(path, doc)
 
     return summary
+
+
+def link_vocab_entries(
+    set_id: str,
+    entry_ids: list[str],
+    *,
+    content_dir: Path = CONTENT_DIR,
+    dry_run: bool = False,
+    bump_version: bool = True,
+) -> dict[str, Any]:
+    """Link existing canonical vocab entry IDs from other sets via sharedEntryIds."""
+    state = load_repo_state(content_dir)
+    manifest = state["manifest"]
+    vocab_sets = state["vocab_sets"]
+
+    clean_set_id = (set_id or "").strip()
+    if not clean_set_id or clean_set_id not in vocab_sets:
+        raise ContentError(
+            f"Unbekannte oder fehlende set_id ({clean_set_id!r}). "
+            f"Verfügbare Sets: {sorted(vocab_sets.keys())}."
+        )
+    if not isinstance(entry_ids, list) or not entry_ids:
+        raise ContentError("entry_ids muss eine nicht-leere Liste von Eintrags-IDs sein.")
+
+    canonical_by_id, _ = _resolve_vocab_sets(vocab_sets)
+    target_set = dict(vocab_sets[clean_set_id])
+    own_entries = list(target_set.get("entries", []))
+    own_ids = {e.get("id") for e in own_entries if e.get("id")}
+    existing_shared = list(target_set.get("sharedEntryIds") or [])
+    existing_shared_set = set(existing_shared)
+
+    existing_el_keys: set[str] = set()
+    for e in own_entries:
+        ek = normalize_vocab_key(e.get("el") or "", e.get("article"))
+        if ek:
+            existing_el_keys.add(ek)
+    for sid in existing_shared:
+        ref = canonical_by_id.get(sid)
+        if ref is not None:
+            ek = normalize_vocab_key(ref[1].get("el") or "", ref[1].get("article"))
+            if ek:
+                existing_el_keys.add(ek)
+
+    errors: list[str] = []
+    linked_ids: list[str] = []
+    linked_words: list[str] = []
+    seen_batch_ids: set[str] = set()
+    seen_batch_el_keys: set[str] = set()
+
+    for idx, raw_id in enumerate(entry_ids):
+        if not isinstance(raw_id, str) or not raw_id.strip():
+            errors.append(f"ID #{idx+1}: Ungültige oder leere Eintrags-ID.")
+            continue
+        eid = raw_id.strip()
+        if eid in seen_batch_ids:
+            errors.append(f"ID #{idx+1}: Doppelte ID im Batch ({eid!r}).")
+            continue
+        seen_batch_ids.add(eid)
+
+        if eid not in canonical_by_id:
+            errors.append(f"ID #{idx+1}: Unbekannte Eintrags-ID {eid!r}.")
+            continue
+        if eid in own_ids:
+            errors.append(f"ID #{idx+1}: {eid!r} gehört bereits direkt zum Set {clean_set_id!r}.")
+            continue
+        if eid in existing_shared_set:
+            errors.append(f"ID #{idx+1}: {eid!r} ist bereits in {clean_set_id!r} verlinkt.")
+            continue
+
+        _, ref_entry = canonical_by_id[eid]
+        ek = normalize_vocab_key(ref_entry.get("el") or "", ref_entry.get("article"))
+        if ek and (ek in existing_el_keys or ek in seen_batch_el_keys):
+            errors.append(
+                f"ID #{idx+1}: Wort {ref_entry.get('el')!r} ({eid}) existiert bereits im Set {clean_set_id!r}."
+            )
+            continue
+        if ek:
+            seen_batch_el_keys.add(ek)
+
+        linked_ids.append(eid)
+        label = (
+            f"{ref_entry['article']} {ref_entry['el']} ({eid})"
+            if ref_entry.get("article")
+            else f"{ref_entry['el']} ({eid})"
+        )
+        linked_words.append(label)
+
+    if errors:
+        raise ContentError(errors)
+
+    target_set["sharedEntryIds"] = existing_shared + linked_ids
+    old_ver = manifest.get("contentVersion", "0.1.0")
+    new_ver = bump_patch_version(old_ver) if bump_version else old_ver
+    manifest["contentVersion"] = new_ver
+    manifest["updatedAt"] = utc_now_iso()
+
+    rel_path = next(
+        (v["path"] for v in manifest.get("vocabSets", []) if v.get("id") == clean_set_id),
+        f"vocab/{clean_set_id}.json",
+    )
+    if not dry_run:
+        write_json(content_dir / rel_path, target_set)
+        write_json(content_dir / "manifest.json", manifest)
+
+    return {
+        "kind": "vocab_link",
+        "dryRun": dry_run,
+        "setId": clean_set_id,
+        "linkedIds": linked_ids,
+        "linkedWords": linked_words,
+        "contentVersion": new_ver,
+        "previousContentVersion": old_ver,
+        "changes": [f"Verlinkt in {rel_path} (+{len(linked_ids)} sharedEntryIds)"],
+    }
 
 
 # ---------------------------------------------------------------------------

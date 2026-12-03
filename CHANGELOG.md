@@ -3,6 +3,23 @@
 All notable changes to **greek4geeks** are documented in this file.
 Versioning starts at `0.1.0` and stays in `0.1.x` as long as no public interfaces or JSON content schemas break.
 
+## [0.1.8] - 2026-12-03 — Set-übergreifende Vokabeln (`sharedEntryIds`), neue Inhalte & strikter MCP-Server
+
+### Neu: Set-übergreifende Vokabel-Verknüpfung (`sharedEntryIds`)
+- **Geteilte Einträge ohne doppelten FSRS-Fortschritt:** `VocabSetDto` unterstützt jetzt optional `sharedEntryIds`, sodass kanonische Vokabeln in mehreren Themen-Sets erscheinen können, dabei aber eine einzige `id` und denselben FSRS-Lernstand teilen.
+- **Globale Deduplizierung:** `VocabScreen` (`allEntries` für Gesamtstatistik, fällige Karten und Multiple-Choice-Distraktoren) sowie `SpecialTrainerGenerator` (Artikel-Blitz) deduplizieren über `.distinctBy { it.id }`.
+- **Erweiterte Integritätstests:** `ContentDeserializationTest` prüft jetzt zusätzlich gültige, eindeutige und nicht-selbstreferenzierende `sharedEntryIds` sowie fehlende Doppel-Artikel-Präfixe in `el`.
+
+### Erweiterte Lerninhalte (`contentVersion: 0.1.24`, 568 Vokabeln in 12 Sets)
+- **Neues Themen-Set *Haus & Wohnen* (`vocset_haus_wohnen`, 10 Vokabeln):** `ντουλάπα`, `λάμπα`, `καθρέφτης`, `χαλί`, `ράφι`, `καναπές`, `κουρτίνα`, `βεράντα`, `τοίχος`, `δάπεδο`.
+- **Erweitertes Set *Alltag & Café* (`vocset_everyday`, +8 Vokabeln auf 58):** `σερβιτόρος`, `παραγγελία`, `ταμείο`, `φτιάχνω`, `γεύομαι`, `χορταίνω`, `πρωινός`, `γευστικός`.
+
+### Content-Pipeline & lokaler MCP-Server (`scripts/`)
+- **Lokales Kaikki.org-Neugriechisch-Wörterbuch (`scripts/greek_lexicon.py`):** Offline-SQLite-Validierung für Schreibweise, Tonos, Artikel/Genus und automatische Ergänzung von `article` und `extraForm`.
+- **Strikte MCP-Schemas & neue Tools:** Typisierte Pydantic-Eingaben (`extra="forbid"`), serverseitige ID-Vergabe, Batch-Limit (`maxItems: 10`), Mindestlänge von 3 Wörtern für Beispielsätze, Entfernung von Bypass-Flags sowie `get_vocab_set`, `lookup_greek_word` und `link_vocab_entries`.
+
+---
+
 ## [0.1.7] - 2026-11-30 — Bugfix: Alphabet-Aussprache (TTS)
 
 ### Bugfixes (`contentVersion: 0.1.17`)

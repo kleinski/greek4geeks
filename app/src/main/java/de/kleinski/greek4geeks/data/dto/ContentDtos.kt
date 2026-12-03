@@ -68,7 +68,8 @@ data class VocabSetDto(
     val id: String,
     val title: String,
     val subtitle: String = "",
-    val entries: List<VocabEntryDto>
+    val entries: List<VocabEntryDto> = emptyList(),
+    val sharedEntryIds: List<String> = emptyList()
 )
 
 @Serializable
@@ -400,6 +401,28 @@ fun VocabSetDto.toDomain() = VocabSet(
         )
     }
 )
+
+fun List<VocabSetDto>.toResolvedDomainSets(): List<VocabSet> {
+    val canonicalById = mutableMapOf<String, VocabEntry>()
+    val baseSets = map { dto ->
+        val domain = dto.toDomain()
+        domain.entries.forEach { entry ->
+            canonicalById.putIfAbsent(entry.id, entry)
+        }
+        dto to domain
+    }
+    return baseSets.map { (dto, domain) ->
+        if (dto.sharedEntryIds.isEmpty()) {
+            domain
+        } else {
+            val seenIds = domain.entries.map { it.id }.toMutableSet()
+            val sharedEntries = dto.sharedEntryIds.mapNotNull { entryId ->
+                if (seenIds.add(entryId)) canonicalById[entryId] else null
+            }
+            domain.copy(entries = domain.entries + sharedEntries)
+        }
+    }
+}
 
 fun GrammarModuleDto.toDomain() = GrammarModule(
     id = id,

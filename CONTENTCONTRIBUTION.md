@@ -52,7 +52,7 @@ pi mcp add greek4geeks-content --exposure direct --cwd "$(pwd)" -- uv run "$(pwd
 }
 ```
 
-Bereitgestellte MCP-Tools: `inspect_content`, `get_content_template`, `add_vocab_set`, `add_exercises`, `add_glossary_entries`, `add_table`, `add_module` und `run_content_tests`.
+Bereitgestellte MCP-Tools: `inspect_content`, `get_vocab_set`, `get_content_template`, `lookup_greek_word`, `add_vocab_set`, `link_vocab_entries`, `add_exercises`, `add_glossary_entries`, `add_table`, `add_module` und `run_content_tests`.
 
 ---
 
@@ -326,27 +326,28 @@ Erstelle ein neues Vokabel-Set für greek4geeks zum Thema: [THEMA] (genau 25 Ein
 Arbeite strikt in dieser Reihenfolge:
 
 1. Bestand prüfen:
-   - Rufe zuerst `inspect_content()` und `get_content_template(kind="vocab_set")` auf.
-   - Prüfe, dass weder die Set-ID (`vocset_<thema>`, nur Kleinbuchstaben/Unterstriche, kein Sprach-Zusatz wie `_deutsch`) noch einzelne Vokabeln bereits doppelt vorkommen.
+   - Rufe zuerst `inspect_content()` und `get_content_template(kind="vocab")` auf (bei bestehenden Sets zusätzlich `get_vocab_set(set_id)` statt großer Rohdateien).
+   - Prüfe jedes gewünschte griechische Wort vorab mit `lookup_greek_word()`.
+   - Wenn `inSets` vorhanden ist, das Wort **nicht** duplizieren: wähle entweder ein neues Wort oder verlinke die bestehende kanonische ID anschließend gezielt über `link_vocab_entries(set_id=..., entry_ids=[...])` (`sharedEntryIds` mit geteilter FSRS-Karte).
    - Titel kurz und klar auf Deutsch ohne Sprachzusatz (z. B. „Musik“, nicht „Musik (Deutsch)“).
 
 2. Vokabeln entwerfen & selbst prüfen (BEVOR du `add_vocab_set` aufrufst):
    - Verwende ausschließlich gebräuchliches, modernes Alltags-Neugriechisch (Dimotiki) mit monotonischem Tonos (ά, έ, ή, ί, ό, ύ, ώ) und Schluss-Sigma (ς).
-   - KEINE geratenen, seltenen oder altgriechischen Wörter. Wenn du dir bei einem Wort unsicher bist, wähle ein häufigeres, sicheres Alltagswort zum Thema.
-   - Prüfe vor dem Speichern jeden einzelnen der 25 Einträge gegen diese Checkliste:
-     a) Keine doppelten `id`s und keine doppelten griechischen Wörter (`el`).
-     b) Artikel passt exakt zum Genus/zur Endung (`ο` Mask., `η` Fem., `το` Neutr., `τα` Pl.).
-     c) `partOfSpeech` sauber und einheitlich setzen (`"Nomen"`, `"Verb"`, `"Adjektiv"`, `"Adverb"` – niemals generisch `"Wort"`).
-     d) Korrekter Tonos (inkl. Genitiv-Akzentverschiebung wie `ο αστράγαλος → του αστραγάλου` und Zweitakzent bei Enklitika wie `το πρόσωπό μου`, `το γόνατό μου`).
-     e) KEIN Feld darf `null` oder leer sein:
-        - `extraForm`: immer Genitiv + Plural (z. B. `"Gen.: του σπιτιού · Pl.: τα σπίτια"`) bzw. bei Verben Aorist-Stamm. Bei unzählbaren Begriffen (Singularetantum wie `η ακοή`, `η ζωντανή μουσική`) nur den Genitiv angeben – keine künstlichen Plurale erfinden.
-        - `exampleEl` & `exampleDe`: vollständiger, natürlicher Alltagssatz (keine Fragmente, keine Tautologien wie „Der Sänger singt.“ und keine generischen Sätze wie „X ist wichtig.“).
+   - KEINE geratenen, seltenen oder altgriechischen Wörter; nimm `partOfSpeech`, `article` und `extraForm` direkt aus `lookup_greek_word()`.
+   - Prüfe vor dem Speichern jeden Eintrag gegen diese Checkliste:
+     a) Keine `id` mitschicken (wird automatisch vom Server vergeben) und keine doppelten griechischen Wörter (`el`).
+     b) `article` nur bei `Nomen` (`ο`, `η`, `το`, `οι`, `τα`), bei allen anderen Wortarten weglassen/`null`.
+     c) `partOfSpeech` exakt aus `lookup_greek_word()` übernehmen (`"Nomen"`, `"Verb"`, `"Adjektiv"`, `"Adverb"`, `"Ausdruck"`, `"Pronomen"`, `"Präposition"`, `"Konjunktion"`, `"Zahlwort"`).
+     d) Im Feld `de` ausschließlich die deutsche Übersetzung ohne deutschen Artikel und ohne Grammatik-Zusätze (Grammatik gehört nur in `extraForm`).
+     e) KEIN Pflichtfeld darf `null` oder leer sein:
+        - `extraForm`: immer Genitiv + Plural (z. B. `"Gen.: του σπιτιού · Pl.: τα σπίτια"`) bzw. bei Verben Aorist/Konjunktiv (`Aorist: ... · Konj.: ...`). Bei unzählbaren Begriffen (Singularetantum wie `η ακοή`) nur den Genitiv angeben – keine künstlichen Plurale erfinden.
+        - `exampleEl` & `exampleDe`: vollständiger, natürlicher Alltagssatz mit **mindestens 3 Wörtern je Satz** (keine Fragmente, keine Tautologien wie „Der Sänger singt.“).
      f) Wortbedeutung auf Deutsch und alle Wörter im Beispielsatz exakt gegenprüfen (keine Bedeutungsverwechslungen wie νύχι ≠ νύχτα, κόκαλο ≠ καρπός, κελάηδισμα = Vogelgezwitscher ≠ Gesang, ραβδιά = Stockschlag ≠ μπαγκέτα/Taktstock).
-   - **Web-Gegenprüfung (Pflicht bei Webzugriff):** Prüfe jeden griechischen Begriff (Schreibweise, Tonos, Artikel/Genus, Genitiv/Plural und Alltagsbedeutung) über die Websuche gegen ein verlässliches Wörterbuch (z. B. Wiktionary, Glosbe, Lexigram oder dict.cc), bevor du das Set speicherst. Übernimm keinen Begriff ungeprüft aus dem Gedächtnis.
 
-3. Trockenlauf & Speichern:
-   - Rufe zuerst `add_vocab_set(..., dry_run=true)` auf.
-   - Nur wenn der Dry-Run fehlerfrei ist, rufe `add_vocab_set(..., dry_run=false)` auf.
+3. Trockenlauf & Speichern (max. 10 Einträge pro Aufruf):
+   - `add_vocab_set` akzeptiert maximal 10 Einträge pro Call. Teile 25 Wörter also in 3 Batches (10 + 10 + 5): erster Batch mit `create_new_set=true`, weitere Batches mit `create_new_set=false` und derselben `set_id`.
+   - Rufe pro Batch bei Bedarf zuerst `add_vocab_set(..., dry_run=true)` auf; wenn der Dry-Run fehlerfrei ist, einmalig `dry_run=false`.
+   - Verknüpfe thematisch passende Wörter aus anderen Sets abschließend mit `link_vocab_entries()`.
 
 4. Validierung & Abschlussbericht:
    - Führe `run_content_tests()` aus (bei Änderungen an bestehenden JSONs ggf. `./gradlew :app:testDebugUnitTest --rerun`).

@@ -256,6 +256,7 @@ class SpecialTrainerGenerator(
     private fun generateArticleBlitzCards(vocabSets: List<VocabSet>, count: Int): List<QuickDrillCard> {
         val nouns = vocabSets
             .flatMap { it.entries }
+            .distinctBy { it.id }
             .filter { it.article in listOf("ο", "η", "το") }
             .shuffled(random)
             .take(count)

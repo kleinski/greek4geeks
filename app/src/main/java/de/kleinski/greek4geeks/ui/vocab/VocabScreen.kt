@@ -58,7 +58,7 @@ fun VocabScreen(
 ) {
     var selectedMode by remember { mutableStateOf(VocabPracticeMode.MULTIPLE_CHOICE) }
 
-    val allEntries = remember(vocabSets) { vocabSets.flatMap { it.entries } }
+    val allEntries = remember(vocabSets) { vocabSets.flatMap { it.entries }.distinctBy { it.id } }
     val vocabCardsById = remember(allCards) {
         allCards.filter { it.itemType == SrsItemType.VOCAB }.associateBy { it.itemId }
     }

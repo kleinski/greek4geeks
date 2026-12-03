@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.17",
-  "updatedAt": "2026-11-30T19:06:00Z",
+  "contentVersion": "0.1.24",
+  "updatedAt": "2026-12-02T17:56:02Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -276,6 +276,11 @@
       "id": "vocset_sport",
       "path": "vocab/vocset_sport.json",
       "title": "Sport"
+    },
+    {
+      "id": "vocset_haus_wohnen",
+      "path": "vocab/vocset_haus_wohnen.json",
+      "title": "Haus & Wohnen"
     }
   ]
 }

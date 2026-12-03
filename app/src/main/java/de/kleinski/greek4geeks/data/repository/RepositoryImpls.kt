@@ -1,6 +1,7 @@
 package de.kleinski.greek4geeks.data.repository
 
 import de.kleinski.greek4geeks.data.dto.toDomain
+import de.kleinski.greek4geeks.data.dto.toResolvedDomainSets
 import de.kleinski.greek4geeks.data.local.db.ModuleProgressEntity
 import de.kleinski.greek4geeks.data.local.db.ProgressDao
 import de.kleinski.greek4geeks.data.local.db.ReviewLogEntity
@@ -79,8 +80,8 @@ class ContentRepositoryImpl(
         val manifest = getManifest()
         return cacheMutex.withLock {
             cachedVocabSets ?: manifest.vocabSets.mapNotNull { summary ->
-                runCatching { syncManager.readActiveVocabSet(summary.path).toDomain() }.getOrNull()
-            }.also { cachedVocabSets = it }
+                runCatching { syncManager.readActiveVocabSet(summary.path) }.getOrNull()
+            }.toResolvedDomainSets().also { cachedVocabSets = it }
         }
     }
 
