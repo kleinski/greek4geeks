@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_stadt_gesellschaft",
+  "title": "Stadt & Gesellschaft",
+  "subtitle": "Stadtleben, Gebäude und Behörden",
+  "entries": [
+    {
+      "id": "voc_stadt_ge_001",
+      "el": "οδός",
+      "article": "η",
+      "de": "Straße, Weg",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της οδού · Pl.: οι οδοί",
+      "exampleEl": "Η οδός είναι πλατιά.",
+      "exampleDe": "Die Straße ist breit."
+    },
+    {
+      "id": "voc_stadt_ge_002",
+      "el": "κατάστημα",
+      "article": "το",
+      "de": "Geschäft, Laden",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του καταστήματος · Pl.: τα καταστήματα",
+      "exampleEl": "Το κατάστημα είναι μεγάλο.",
+      "exampleDe": "Das Geschäft ist groß."
+    },
+    {
+      "id": "voc_stadt_ge_003",
+      "el": "κτίριο",
+      "article": "το",
+      "de": "Gebäude",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του κτιρίου · Pl.: τα κτίρια",
+      "exampleEl": "Το κτίριο είναι παλιό.",
+      "exampleDe": "Das Gebäude ist alt."
+    },
+    {
+      "id": "voc_stadt_ge_004",
+      "el": "αστυνομία",
+      "article": "η",
+      "de": "Polizei",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αστυνομίας · Pl.: οι αστυνομίες",
+      "exampleEl": "Πού είναι η αστυνομία;",
+      "exampleDe": "Wo ist die Polizei?"
+    },
+    {
+      "id": "voc_stadt_ge_005",
+      "el": "ταχυδρομείο",
+      "article": "το",
+      "de": "Postamt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ταχυδρομείου · Pl.: τα ταχυδρομεία",
+      "exampleEl": "Το ταχυδρομείο είναι εκεί.",
+      "exampleDe": "Das Postamt ist dort."
+    },
+    {
+      "id": "voc_stadt_ge_006",
+      "el": "δημαρχείο",
+      "article": "το",
+      "de": "Rathaus",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δημαρχείου · Pl.: τα δημαρχεία",
+      "exampleEl": "Το δημαρχείο είναι όμορφο.",
+      "exampleDe": "Das Rathaus ist schön."
+    },
+    {
+      "id": "voc_stadt_ge_007",
+      "el": "περίοδος",
+      "article": "η",
+      "de": "Zeitraum, Periode",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της περιόδου · Pl.: οι περίοδοι",
+      "exampleEl": "Αυτή η περίοδος είναι πολύ σημαντική.",
+      "exampleDe": "Dieser Zeitraum ist sehr wichtig."
+    },
+    {
+      "id": "voc_stadt_ge_008",
+      "el": "ανακαίνιση",
+      "article": "η",
+      "de": "Renovierung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ανακαίνισης · Pl.: οι ανακαινίσεις",
+      "exampleEl": "Η ανακαίνιση διαρκεί δύο μήνες.",
+      "exampleDe": "Die Renovierung dauert zwei Monate."
+    },
+    {
+      "id": "voc_stadt_ge_009",
+      "el": "σήμα",
+      "article": "το",
+      "de": "Logo, Zeichen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σήματος · Pl.: τα σήματα",
+      "exampleEl": "Το σήμα είναι νέο.",
+      "exampleDe": "Das Logo ist neu."
+    },
+    {
+      "id": "voc_stadt_ge_010",
+      "el": "σινιάλο",
+      "article": "το",
+      "de": "Signal, Zeichen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σινιάλου · Pl.: τα σινιάλα",
+      "exampleEl": "Δίνω ένα σινιάλο.",
+      "exampleDe": "Ich gebe ein Signal."
+    },
+    {
+      "id": "voc_stadt_ge_011",
+      "el": "φάρμακο",
+      "article": "το",
+      "de": "Medizin, Arznei",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του φαρμάκου · Pl.: τα φάρμακα",
+      "exampleEl": "Το φάρμακο βοηθά.",
+      "exampleDe": "Das Medikament hilft."
+    },
+    {
+      "id": "voc_stadt_ge_012",
+      "el": "γραφείο",
+      "article": "το",
+      "de": "Büro, Schreibtisch",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γραφείου · Pl.: τα γραφεία",
+      "exampleEl": "Έχω ένα νέο γραφείο στο κέντρο.",
+      "exampleDe": "Ich habe ein neues Büro im Zentrum."
+    },
+    {
+      "id": "voc_stadt_ge_013",
+      "el": "σιντριβάνι",
+      "article": "το",
+      "de": "Springbrunnen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σιντριβανιού · Pl.: τα σιντριβάνια",
+      "exampleEl": "Το σιντριβάνι είναι μεγάλο.",
+      "exampleDe": "Der Springbrunnen ist groß."
+    },
+    {
+      "id": "voc_stadt_ge_014",
+      "el": "εκκλησία",
+      "article": "η",
+      "de": "Kirche",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της εκκλησίας · Pl.: οι εκκλησίες",
+      "exampleEl": "Πηγαίνουμε στην εκκλησία.",
+      "exampleDe": "Wir gehen zur Kirche."
+    },
+    {
+      "id": "voc_stadt_ge_015",
+      "el": "βιβλιοθήκη",
+      "article": "η",
+      "de": "Bibliothek, Bücherregal",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βιβλιοθήκης · Pl.: οι βιβλιοθήκες",
+      "exampleEl": "Πηγαίνω στη βιβλιοθήκη.",
+      "exampleDe": "Ich gehe in die Bibliothek."
+    },
+    {
+      "id": "voc_stadt_ge_016",
+      "el": "γκαλερί",
+      "article": "η",
+      "de": "Galerie",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γκαλερί · Pl.: οι γκαλερί",
+      "exampleEl": "Η γκαλερί είναι μοντέρνα.",
+      "exampleDe": "Die Galerie ist modern."
+    },
+    {
+      "id": "voc_stadt_ge_017",
+      "el": "θέατρο",
+      "article": "το",
+      "de": "Theater",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θεάτρου · Pl.: τα θέατρα",
+      "exampleEl": "Το θέατρο είναι όμορφο.",
+      "exampleDe": "Das Theater ist schön."
+    },
+    {
+      "id": "voc_stadt_ge_018",
+      "el": "ζωγραφική",
+      "article": "η",
+      "de": "Malerei, Kunst des Malens",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ζωγραφικής",
+      "exampleEl": "Η ζωγραφική είναι μια τέχνη.",
+      "exampleDe": "Die Malerei ist eine Kunst."
+    },
+    {
+      "id": "voc_stadt_ge_019",
+      "el": "σινεμά",
+      "article": "το",
+      "de": "Kino",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σινεμά · Pl.: τα σινεμά",
+      "exampleEl": "Πηγαίνουμε στο σινεμά.",
+      "exampleDe": "Wir gehen ins Kino."
+    },
+    {
+      "id": "voc_stadt_ge_020",
+      "el": "τέχνη",
+      "article": "η",
+      "de": "Kunst",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της τέχνης · Pl.: οι τέχνες",
+      "exampleEl": "Η τέχνη είναι σημαντική.",
+      "exampleDe": "Kunst ist wichtig."
+    },
+    {
+      "id": "voc_stadt_ge_021",
+      "el": "υπάλληλος",
+      "article": "ο",
+      "de": "Angestellter, Mitarbeiter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του υπαλλήλου · Pl.: οι υπάλληλοι",
+      "exampleEl": "Ο υπάλληλος εργάζεται.",
+      "exampleDe": "Der Angestellte arbeitet."
+    },
+    {
+      "id": "voc_stadt_ge_022",
+      "el": "αστυνομικός",
+      "article": "ο",
+      "de": "Polizist",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αστυνομικού · Pl.: οι αστυνομικοί",
+      "exampleEl": "Ο αστυνομικός έρχεται.",
+      "exampleDe": "Der Polizist kommt."
+    },
+    {
+      "id": "voc_stadt_ge_023",
+      "el": "οδηγός",
+      "article": "ο",
+      "de": "Fahrer, Führer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του οδηγού · Pl.: οι οδηγοί",
+      "exampleEl": "Ο οδηγός του λεωφορείου είναι ευγενικός.",
+      "exampleDe": "Der Busfahrer ist freundlich."
+    },
+    {
+      "id": "voc_stadt_ge_024",
+      "el": "διοίκηση",
+      "article": "η",
+      "de": "Verwaltung, Leitung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της διοίκησης · Pl.: οι διοικήσεις",
+      "exampleEl": "Η διοίκηση είναι σημαντική.",
+      "exampleDe": "Die Verwaltung ist wichtig."
+    },
+    {
+      "id": "voc_stadt_ge_025",
+      "el": "εργαστήριο",
+      "article": "το",
+      "de": "Labor, Werkstatt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του εργαστηρίου · Pl.: τα εργαστήρια",
+      "exampleEl": "Το εργαστήριο είναι καθαρό.",
+      "exampleDe": "Das Labor ist sauber."
+    },
+    {
+      "id": "voc_stadt_ge_026",
+      "el": "πελάτης",
+      "article": "ο",
+      "de": "Kunde, Gast",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πελάτη · Pl.: οι πελάτες",
+      "exampleEl": "Ο πελάτης πληρώνει.",
+      "exampleDe": "Der Kunde zahlt."
+    },
+    {
+      "id": "voc_stadt_ge_027",
+      "el": "διευθυντής",
+      "article": "ο",
+      "de": "Manager, Direktor",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διευθυντή · Pl.: οι διευθυντές",
+      "exampleEl": "Ο διευθυντής έρχεται.",
+      "exampleDe": "Der Direktor kommt."
+    },
+    {
+      "id": "voc_stadt_ge_028",
+      "el": "γιατρός",
+      "article": "ο",
+      "de": "Arzt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γιατρού · Pl.: οι γιατροί",
+      "exampleEl": "Ο γιατρός βοηθάει τους ασθενείς.",
+      "exampleDe": "Der Arzt hilft den Patienten."
+    },
+    {
+      "id": "voc_stadt_ge_029",
+      "el": "πωλητής",
+      "article": "ο",
+      "de": "Verkäufer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πωλητή · Pl.: οι πωλητές",
+      "exampleEl": "Ο πωλητής πουλάει φρέσκα φρούτα.",
+      "exampleDe": "Der Verkäufer verkauft frisches Obst."
+    },
+    {
+      "id": "voc_stadt_ge_030",
+      "el": "ιδιοκτήτης",
+      "article": "ο",
+      "de": "Besitzer, Eigentümer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ιδιοκτήτη · Pl.: οι ιδιοκτήτες",
+      "exampleEl": "Ο ιδιοκτήτης είναι εδώ.",
+      "exampleDe": "Der Besitzer ist hier."
+    },
+    {
+      "id": "voc_stadt_ge_031",
+      "el": "ζαχαροπλάστης",
+      "article": "ο",
+      "de": "Konditor",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ζαχαροπλάστη · Pl.: οι ζαχαροπλάστες",
+      "exampleEl": "Ο ζαχαροπλάστης φτιάχνει νόστιμα γλυκά.",
+      "exampleDe": "Der Konditor macht leckere Süßigkeiten."
+    },
+    {
+      "id": "voc_stadt_ge_032",
+      "el": "συγγραφέας",
+      "article": "ο",
+      "de": "Autor, Schriftsteller",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συγγραφέα · Pl.: οι συγγραφείς",
+      "exampleEl": "Ο συγγραφέας γράφει.",
+      "exampleDe": "Der Autor schreibt."
+    },
+    {
+      "id": "voc_stadt_ge_033",
+      "el": "πρόεδρος",
+      "article": "ο",
+      "de": "Präsident",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του προέδρου · Pl.: οι πρόεδροι",
+      "exampleEl": "Ο πρόεδρος μιλάει.",
+      "exampleDe": "Der Präsident spricht."
+    },
+    {
+      "id": "voc_stadt_ge_034",
+      "el": "δικηγόρος",
+      "article": "ο",
+      "de": "Anwalt, Rechtsanwalt",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δικηγόρου · Pl.: οι δικηγόροι",
+      "exampleEl": "Ο δικηγόρος ξέρει καλά τους νόμους.",
+      "exampleDe": "Der Anwalt kennt die Gesetze gut."
+    },
+    {
+      "id": "voc_stadt_ge_035",
+      "el": "μαθητής",
+      "article": "ο",
+      "de": "Schüler",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μαθητή · Pl.: οι μαθητές",
+      "exampleEl": "Ο μαθητής μαθαίνει ελληνικά στο σχολείο.",
+      "exampleDe": "Der Schüler lernt Griechisch in der Schule."
+    },
+    {
+      "id": "voc_stadt_ge_036",
+      "el": "δάσκαλος",
+      "article": "ο",
+      "de": "Lehrer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του δασκάλου · Pl.: οι δάσκαλοι",
+      "exampleEl": "Ο δάσκαλος εξηγεί το νέο μάθημα.",
+      "exampleDe": "Der Lehrer erklärt die neue Lektion."
+    }
+  ],
+  "sharedEntryIds": [
+    "voc_tr_040",
+    "voc_tr_014"
+  ]
+}

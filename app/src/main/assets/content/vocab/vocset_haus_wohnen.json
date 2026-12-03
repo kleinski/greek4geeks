@@ -103,6 +103,81 @@
       "extraForm": "Gen.: του δαπέδου · Pl.: τα δάπεδα",
       "exampleEl": "Το δάπεδο είναι από ξύλο.",
       "exampleDe": "Der Boden ist aus Holz."
+    },
+    {
+      "id": "voc_haus_woh_011",
+      "el": "πιάτο",
+      "article": "το",
+      "de": "Teller",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πιάτου · Pl.: τα πιάτα",
+      "exampleEl": "Το πιάτο είναι καθαρό.",
+      "exampleDe": "Der Teller ist sauber."
+    },
+    {
+      "id": "voc_haus_woh_012",
+      "el": "πιρούνι",
+      "article": "το",
+      "de": "Gabel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πιρουνιού · Pl.: τα πιρούνια",
+      "exampleEl": "Χρειάζομαι ένα πιρούνι.",
+      "exampleDe": "Ich brauche eine Gabel."
+    },
+    {
+      "id": "voc_haus_woh_013",
+      "el": "μαχαίρι",
+      "article": "το",
+      "de": "Messer",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μαχαιριού · Pl.: τα μαχαίρια",
+      "exampleEl": "Το μαχαίρι είναι πολύ κοφτερό.",
+      "exampleDe": "Das Messer ist sehr scharf."
+    },
+    {
+      "id": "voc_haus_woh_014",
+      "el": "σκούπα",
+      "article": "η",
+      "de": "Besen/Staubsauger",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σκούπας · Pl.: οι σκούπες",
+      "exampleEl": "Η σκούπα είναι εδώ.",
+      "exampleDe": "Der Besen ist hier."
+    },
+    {
+      "id": "voc_haus_woh_015",
+      "el": "σίδερο",
+      "article": "το",
+      "de": "Bügeleisen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σίδερου · Pl.: τα σίδερα",
+      "exampleEl": "Το σίδερο είναι πολύ καυτό.",
+      "exampleDe": "Das Bügeleisen ist sehr heiß."
+    },
+    {
+      "id": "voc_haus_woh_016",
+      "el": "σφουγγάρι",
+      "article": "το",
+      "de": "Schwamm",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του σφουγγαριού · Pl.: τα σφουγγάρια",
+      "exampleEl": "Το σφουγγάρι είναι μαλακό.",
+      "exampleDe": "Der Schwamm ist weich."
+    },
+    {
+      "id": "voc_haus_woh_017",
+      "el": "πανί",
+      "article": "το",
+      "de": "Tuch/Lappen",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πανιού · Pl.: τα πανιά",
+      "exampleEl": "Το πανί είναι βρεγμένο.",
+      "exampleDe": "Das Tuch ist nass."
     }
+  ],
+  "sharedEntryIds": [
+    "voc_ev_004",
+    "voc_ev_030",
+    "voc_ev_032"
   ]
 }

@@ -52,7 +52,7 @@ pi mcp add greek4geeks-content --exposure direct --cwd "$(pwd)" -- uv run "$(pwd
 }
 ```
 
-Bereitgestellte MCP-Tools: `inspect_content`, `get_vocab_set`, `get_content_template`, `lookup_greek_word`, `add_vocab_set`, `link_vocab_entries`, `add_exercises`, `add_glossary_entries`, `add_table`, `add_module` und `run_content_tests`.
+Bereitgestellte MCP-Tools: `inspect_content`, `get_vocab_set`, `get_content_template`, `lookup_greek_word`, `lookup_greek_words`, `add_vocab_set`, `link_vocab_entries`, `add_exercises`, `add_glossary_entries`, `add_table`, `add_module` und `run_content_tests`.
 
 ---
 

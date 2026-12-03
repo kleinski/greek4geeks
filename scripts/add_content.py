@@ -133,7 +133,6 @@ def slugify(text: str, max_len: int = 24) -> str:
 
 
 TOKEN_ARTIFACT_RE = re.compile(r"<\|[^|>]*\|>")
-CJK_OR_CYRILLIC_RE = re.compile(r"[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF]")
 GREEK_CHAR_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
 LATIN_CHAR_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]")
 POLYTONIC_GREEK_RE = re.compile(r"[\u1F00-\u1FFF]")
@@ -147,6 +146,19 @@ LATIN_WORD_TOKEN_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+")
 MIN_EXAMPLE_WORDS = 3
 
 
+def find_disallowed_script_chars(text: str) -> list[str]:
+    """Return letters or script-specific marks outside Latin and Greek (strict whitelist)."""
+    bad: list[str] = []
+    for ch in text:
+        cat = unicodedata.category(ch)
+        if cat.startswith("L") or cat.startswith("M"):
+            name = unicodedata.name(ch, "")
+            if "LATIN" not in name and "GREEK" not in name and not name.startswith("COMBINING "):
+                if ch not in bad:
+                    bad.append(ch)
+    return bad
+
+
 def check_text_hygiene(value: Any, field_label: str, *, greek_field: bool = False) -> list[str]:
     """Detect LLM token artifacts, foreign scripts, mixed Greek+Latin, polytonic, and wrong final sigma."""
     if not isinstance(value, str) or not value:
@@ -154,8 +166,13 @@ def check_text_hygiene(value: Any, field_label: str, *, greek_field: bool = Fals
     errs: list[str] = []
     if TOKEN_ARTIFACT_RE.search(value):
         errs.append(f"{field_label}: Enthält LLM-Token-Artefakt (<|...|>) in {value!r}.")
-    if CJK_OR_CYRILLIC_RE.search(value):
-        errs.append(f"{field_label}: Enthält ungültige fremde Schriftzeichen in {value!r}.")
+    disallowed = find_disallowed_script_chars(value)
+    if disallowed:
+        sample = "".join(disallowed[:6])
+        errs.append(
+            f"{field_label}: Enthält nicht erlaubte Fremdschriftzeichen ({sample!r}) in {value!r} "
+            "(erlaubt sind ausschließlich Lateinisch und monotonisches Griechisch)."
+        )
     if greek_field:
         if POLYTONIC_GREEK_RE.search(value):
             errs.append(
@@ -357,6 +374,143 @@ def find_vocab_word_in_sets(word: str, content_dir: Path = CONTENT_DIR) -> list[
             if ek == target_key:
                 hits.append(f"{set_id}:shared:{shared_id}")
     return hits
+
+
+def _pick_default_article(articles: list[str]) -> str | None:
+    """Return a single default Greek article when unambiguous or common-gender ('ο'/'η')."""
+    uniq = list(dict.fromkeys(a for a in articles if a in VALID_GREEK_ARTICLES))
+    if len(uniq) == 1:
+        return uniq[0]
+    if set(uniq) == {"ο", "η"}:
+        return "ο"
+    return None
+
+
+def classify_vocab_candidates(
+    words: list[str],
+    *,
+    target_set_id: str | None = None,
+    content_dir: Path = CONTENT_DIR,
+    db_path: Path | None = None,
+) -> dict[str, Any]:
+    """Batch-check 1–10 Greek candidate words and split into validNew, linkable, and rejected."""
+    if not isinstance(words, list) or not words or not all(isinstance(w, str) for w in words):
+        raise ContentError("words muss eine nicht-leere Liste aus griechischen Wörtern sein.")
+
+    clean_target = (target_set_id or "").strip() or None
+    vocab_sets = load_repo_state(content_dir)["vocab_sets"]
+    canonical_by_id, resolved_by_set = _resolve_vocab_sets(vocab_sets)
+
+    in_target_keys: set[str] = set()
+    if clean_target and clean_target in resolved_by_set:
+        for entry in resolved_by_set[clean_target]:
+            ek = normalize_vocab_key(entry.get("el") or "", entry.get("article"))
+            if ek:
+                in_target_keys.add(ek)
+
+    other_sets_by_key: dict[str, list[dict[str, str]]] = {}
+    for eid, (sid, entry) in canonical_by_id.items():
+        if clean_target and sid == clean_target:
+            continue
+        ek = normalize_vocab_key(entry.get("el") or "", entry.get("article"))
+        if ek:
+            other_sets_by_key.setdefault(ek, []).append(
+                {
+                    "setId": sid,
+                    "entryId": eid,
+                    "el": entry.get("el") or "",
+                    "de": entry.get("de") or "",
+                }
+            )
+
+    valid_new: list[dict[str, Any]] = []
+    linkable: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+
+    for raw_word in words:
+        raw_clean = raw_word.strip()
+        if not raw_clean:
+            rejected.append({"word": raw_word, "reason": "Leerer Eintrag."})
+            continue
+
+        _, bare_word = extract_leading_article(raw_clean)
+        hyg_errs = check_text_hygiene(bare_word, "word", greek_field=True)
+        if hyg_errs:
+            rejected.append({"word": raw_clean, "reason": "; ".join(hyg_errs)})
+            continue
+
+        key = normalize_vocab_key(bare_word)
+        if key in seen_keys:
+            rejected.append({"word": bare_word, "reason": "Doppelt in dieser Anfrage."})
+            continue
+        seen_keys.add(key)
+
+        if clean_target and key in in_target_keys:
+            rejected.append(
+                {"word": bare_word, "reason": f"Existiert bereits im Ziel-Set {clean_target!r}."}
+            )
+            continue
+
+        if key in other_sets_by_key:
+            existing_refs = other_sets_by_key[key]
+            linkable.append(
+                {
+                    "el": existing_refs[0]["el"],
+                    "linkEntryId": existing_refs[0]["entryId"],
+                    "existing": existing_refs,
+                }
+            )
+            continue
+
+        if greek_lexicon is None:
+            raise ContentError("Lokales Wörterbuch nicht verfügbar.")
+        res = greek_lexicon.lookup_word(bare_word, db_path=db_path)
+        if not res.get("available"):
+            raise ContentError(res.get("error") or "Lokales Wörterbuch nicht verfügbar.")
+
+        if not res.get("found"):
+            rej: dict[str, Any] = {
+                "word": bare_word,
+                "reason": "Nicht im Neugriechisch-Wörterbuch gefunden.",
+            }
+            if res.get("suggestions"):
+                rej["suggestions"] = res["suggestions"]
+            rejected.append(rej)
+            continue
+
+        matches = res.get("matches") or []
+        best = next((m for m in matches if not m.get("isFormOf")), matches[0])
+        item: dict[str, Any] = {
+            "el": best["word"],
+            "partOfSpeech": best["partOfSpeech"],
+        }
+        articles = best.get("articles") or []
+        default_art = _pick_default_article(articles)
+        if default_art:
+            item["article"] = default_art
+        elif articles:
+            item["article"] = articles[0]
+        if best.get("extraForm"):
+            item["extraForm"] = best["extraForm"]
+        if best.get("glosses"):
+            item["glosses"] = best["glosses"]
+        valid_new.append(item)
+
+    return {
+        "ok": True,
+        "targetSetId": clean_target,
+        "validNew": valid_new,
+        "linkable": linkable,
+        "rejected": rejected,
+        "counts": {
+            "requested": len(words),
+            "validNew": len(valid_new),
+            "linkable": len(linkable),
+            "rejected": len(rejected),
+            "replacementNeeded": len(rejected),
+        },
+    }
 
 
 def _pos_counts(entries: list[dict[str, Any]]) -> dict[str, int]:
@@ -977,13 +1131,15 @@ def apply_import(
                 ] or [m for m in lex_lookup["matches"] if m.get("partOfSpeech") == pos]
                 if pos == "Nomen" and article is None:
                     art_cands = list(dict.fromkeys(a for m in matching_pos for a in m.get("articles", [])))
-                    if len(art_cands) == 1:
-                        article = art_cands[0]
-                if extra_form is None:
-                    for m in matching_pos:
-                        if m.get("extraForm"):
-                            extra_form = m["extraForm"]
-                            break
+                    auto_art = _pick_default_article(art_cands)
+                    if auto_art is not None:
+                        article = auto_art
+                lex_extra_form = next(
+                    (m["extraForm"] for m in matching_pos if m.get("extraForm")),
+                    None,
+                )
+                if lex_extra_form and (strict or extra_form is None):
+                    extra_form = lex_extra_form
 
             if article is not None:
                 el = strip_duplicate_article(el, article)

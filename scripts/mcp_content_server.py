@@ -43,9 +43,9 @@ mcp = _ServerClass(
     instructions=(
         "Verwalte Lerninhalte für greek4geeks (Deutsch → Neugriechisch) strikt über diese Tools. "
         "Ablauf: 1) inspect_content() für Gesamtstatistik/Sets und ggf. get_vocab_set(set_id) statt großer Rohdateien; "
-        "2) Wörter mit lookup_greek_word() prüfen – liefert partOfSpeech sowie inSets, falls das Wort schon existiert "
-        "(passt ein vorhandenes Wort thematisch auch ins Ziel-Set, verlinke seine ID per link_vocab_entries statt es zu duplizieren); "
-        "3) add_vocab_set mit maximal 10 Einträgen pro Aufruf nutzen (Server vergibt IDs & füllt fehlende Artikel/extraForm); "
+        "2) Bis zu 10 Wortkandidaten gesammelt über lookup_greek_words(words, target_set_id) in einem Aufruf prüfen "
+        "(sortiert automatisch in validNew, linkable und rejected; maximal 1 Nachzieh-Runde für counts.replacementNeeded); "
+        "3) Danach erst schreiben: einmalig add_vocab_set (max. 10 validNew-Einträge) und ggf. einmalig link_vocab_entries; "
         "4) run_content_tests() ausführen."
     ),
 )
@@ -183,6 +183,27 @@ def lookup_greek_word(word: str) -> dict[str, Any]:
     if in_sets:
         res["inSets"] = in_sets
     return res
+
+
+@mcp.tool()
+def lookup_greek_words(
+    words: Annotated[
+        list[str],
+        Field(
+            min_length=1,
+            max_length=10,
+            description="1 bis 10 griechische Wortkandidaten für die Batch-Prüfung.",
+        ),
+    ],
+    target_set_id: str | None = None,
+) -> dict[str, Any]:
+    """Prüft 1–10 griechische Wörter in einem Aufruf gegen Wörterbuch & bestehende Sets und sortiert sie direkt in validNew (neu anlegbar), linkable (per link_vocab_entries verknüpfbar) und rejected (inkl. counts.replacementNeeded)."""
+    try:
+        return ac.classify_vocab_candidates(words, target_set_id=target_set_id)
+    except ac.ContentError as exc:
+        return {"ok": False, "errors": exc.errors}
+    except Exception as exc:  # pragma: no cover - safety net for MCP transport
+        return {"ok": False, "errors": [f"Unerwarteter Fehler: {exc}"]}
 
 
 @mcp.tool()

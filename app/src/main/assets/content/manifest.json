@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.24",
-  "updatedAt": "2026-12-02T17:56:02Z",
+  "contentVersion": "0.1.32",
+  "updatedAt": "2026-12-03T18:19:46Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -281,6 +281,11 @@
       "id": "vocset_haus_wohnen",
       "path": "vocab/vocset_haus_wohnen.json",
       "title": "Haus & Wohnen"
+    },
+    {
+      "id": "vocset_stadt_gesellschaft",
+      "path": "vocab/vocset_stadt_gesellschaft.json",
+      "title": "Stadt & Gesellschaft"
     }
   ]
 }

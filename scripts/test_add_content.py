@@ -111,7 +111,7 @@ class AddContentTests(unittest.TestCase):
         joined = "\n".join(ctx.exception.errors)
         self.assertIn("Gemischtes Griechisch+Latein", joined)
         self.assertIn("LLM-Token-Artefakt", joined)
-        self.assertIn("fremde Schriftzeichen", joined)
+        self.assertIn("Fremdschriftzeichen", joined)
 
     def test_vocab_rejects_duplicate_in_existing_set(self) -> None:
         dup = {
@@ -231,6 +231,28 @@ class AddContentTests(unittest.TestCase):
                     {"form": "γράψω", "tags": ["active", "dependent", "first-person", "perfective", "singular"]},
                 ],
                 "senses": [{"glosses": ["to write"]}],
+            },
+            {
+                "lang_code": "el",
+                "word": "τηλεσκόπιο",
+                "pos": "noun",
+                "head_templates": [{"name": "head", "args": {"1": "el", "2": "nouns", "g": "n"}}],
+                "forms": [
+                    {"form": "τηλεσκοπίου", "tags": ["genitive", "singular"]},
+                    {"form": "τηλεσκόπια", "tags": ["nominative", "plural"]},
+                ],
+                "senses": [{"glosses": ["telescope"]}],
+            },
+            {
+                "lang_code": "el",
+                "word": "σύζυγος",
+                "pos": "noun",
+                "head_templates": [{"name": "head", "args": {"1": "el", "2": "nouns", "g": "mf"}}],
+                "forms": [
+                    {"form": "συζύγου", "tags": ["genitive", "singular"]},
+                    {"form": "σύζυγοι", "tags": ["nominative", "plural"]},
+                ],
+                "senses": [{"glosses": ["spouse"]}],
             },
         ]
         with gzip.open(gz_path, "wt", encoding="utf-8") as fh:
@@ -432,6 +454,33 @@ class AddContentTests(unittest.TestCase):
         self.assertEqual(created["de"], "Rechnung")
         self.assertIn("του λογαριασμού", created["extraForm"])
 
+        # Common-gender ('m/f') noun without explicit article auto-fills 'ο' and overrides misspelled extraForm in strict mode
+        res_mf = ac.apply_import(
+            "vocab",
+            {
+                "id": "vocset_everyday",
+                "entries": [
+                    {
+                        "el": "σύζυγος",
+                        "de": "Ehepartner",
+                        "partOfSpeech": "Nomen",
+                        "extraForm": "Gen.: του συζυγού · Pl.: οι σύζυγοι",
+                        "exampleEl": "Ο σύζυγός μου είναι εκεί.",
+                        "exampleDe": "Mein Ehepartner ist dort.",
+                    }
+                ],
+            },
+            content_dir=self.content_dir,
+            lexicon_db_path=db_path,
+            strict=True,
+            require_existing_set=True,
+        )
+        self.assertEqual(res_mf["createdEntries"][0]["article"], "ο")
+        self.assertEqual(
+            res_mf["createdEntries"][0]["extraForm"],
+            "Gen.: του συζύγου · Pl.: οι σύζυγοι",
+        )
+
         # Rejects cross-set duplicate when allow_cross_set_duplicate=False
         with self.assertRaises(ac.ContentError) as ctx_cross:
             ac.apply_import(
@@ -579,7 +628,10 @@ class AddContentTests(unittest.TestCase):
         overview = ac.build_content_overview(self.content_dir)
         totals = overview["totals"]
         self.assertEqual(totals["vocabSets"], len(overview["vocabSets"]))
-        self.assertEqual(totals["vocabEntries"], sum(v["entryCount"] for v in overview["vocabSets"]))
+        self.assertEqual(
+            totals["vocabEntries"],
+            sum(v["entryCount"] - v.get("sharedCount", 0) for v in overview["vocabSets"]),
+        )
         self.assertEqual(totals["modules"], len(overview["modules"]))
         self.assertEqual(totals["exercises"], sum(m["exerciseCount"] for m in overview["modules"]))
         self.assertEqual(totals["tables"], len(overview["tables"]))
@@ -741,6 +793,14 @@ class AddContentTests(unittest.TestCase):
         link_props = set(link_schema.get("properties", {}).keys())
         self.assertTrue({"set_id", "entry_ids"}.issubset(link_props))
 
+        self.assertIn("lookup_greek_words", tools)
+        batch_tool = tools["lookup_greek_words"]
+        batch_schema = getattr(batch_tool, "input_schema", None) or batch_tool.inputSchema
+        batch_props = batch_schema.get("properties", {})
+        self.assertIn("target_set_id", batch_props)
+        self.assertEqual(batch_props["words"].get("minItems"), 1)
+        self.assertEqual(batch_props["words"].get("maxItems"), 10)
+
         glos_tool = tools["add_glossary_entries"]
         glos_schema = getattr(glos_tool, "input_schema", None) or glos_tool.inputSchema
         glos_defs = glos_schema.get("$defs", {}).get("GlossaryEntryInput", {})
@@ -894,6 +954,56 @@ class AddContentTests(unittest.TestCase):
                 allow_cross_set_duplicate=True,
             )
         self.assertIn("Keine Dubletten erlaubt", "\n".join(ctx_dup.exception.errors))
+
+    def test_script_whitelist_rejects_foreign_scripts_and_allows_latin_greek(self) -> None:
+        for bad in ("η πλυν مشینوں", "привет", "你好", "नमस्ते"):
+            errs = ac.check_text_hygiene(bad, "el", greek_field=False)
+            self.assertTrue(
+                any("Fremdschriftzeichen" in e for e in errs),
+                f"Expected foreign script error for {bad!r}, got {errs}",
+            )
+
+        self.assertEqual(ac.check_text_hygiene("Straße, Öl, Überprüfung", "de"), [])
+        self.assertEqual(
+            ac.check_text_hygiene("Φτιάχνω έναν καφέ κάθε πρωί.", "exampleEl", greek_field=True),
+            [],
+        )
+
+    def test_classify_vocab_candidates_splits_new_linkable_and_rejected(self) -> None:
+        db_path = self._build_fixture_lexicon()
+        res = ac.classify_vocab_candidates(
+            [
+                "βιβλίο",
+                "ο λογαριασμός",
+                "τηλεσκόπιο",
+                "σύζυγος",
+                "βιβλιο",
+                "η πλυν مشینوں",
+                "τηλεσκόπιο",
+            ],
+            target_set_id="vocset_everyday",
+            content_dir=self.content_dir,
+            db_path=db_path,
+        )
+        self.assertTrue(res["ok"])
+        self.assertEqual(len(res["validNew"]), 2)
+        self.assertEqual(res["validNew"][0]["el"], "τηλεσκόπιο")
+        self.assertEqual(res["validNew"][0]["partOfSpeech"], "Nomen")
+        self.assertEqual(res["validNew"][0]["article"], "το")
+        self.assertEqual(res["validNew"][1]["el"], "σύζυγος")
+        self.assertEqual(res["validNew"][1]["article"], "ο")
+
+        self.assertEqual(len(res["linkable"]), 1)
+        self.assertEqual(res["linkable"][0]["el"], "λογαριασμός")
+        self.assertTrue(res["linkable"][0]["linkEntryId"].startswith("voc_"))
+
+        self.assertEqual(len(res["rejected"]), 4)
+        self.assertEqual(res["counts"]["validNew"], 2)
+        self.assertEqual(res["counts"]["linkable"], 1)
+        self.assertEqual(res["counts"]["rejected"], 4)
+        self.assertEqual(res["counts"]["replacementNeeded"], 4)
+        typo = next(r for r in res["rejected"] if r["word"] == "βιβλιο")
+        self.assertIn("βιβλίο", typo["suggestions"])
 
 
 if __name__ == "__main__":
