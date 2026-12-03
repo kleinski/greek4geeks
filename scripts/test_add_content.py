@@ -245,14 +245,14 @@ class AddContentTests(unittest.TestCase):
             },
             {
                 "lang_code": "el",
-                "word": "σύζυγος",
+                "word": "αστρονόμος",
                 "pos": "noun",
                 "head_templates": [{"name": "head", "args": {"1": "el", "2": "nouns", "g": "mf"}}],
                 "forms": [
-                    {"form": "συζύγου", "tags": ["genitive", "singular"]},
-                    {"form": "σύζυγοι", "tags": ["nominative", "plural"]},
+                    {"form": "αστρονόμου", "tags": ["genitive", "singular"]},
+                    {"form": "αστρονόμοι", "tags": ["nominative", "plural"]},
                 ],
-                "senses": [{"glosses": ["spouse"]}],
+                "senses": [{"glosses": ["astronomer"]}],
             },
         ]
         with gzip.open(gz_path, "wt", encoding="utf-8") as fh:
@@ -461,12 +461,12 @@ class AddContentTests(unittest.TestCase):
                 "id": "vocset_everyday",
                 "entries": [
                     {
-                        "el": "σύζυγος",
-                        "de": "Ehepartner",
+                        "el": "αστρονόμος",
+                        "de": "Astronom",
                         "partOfSpeech": "Nomen",
-                        "extraForm": "Gen.: του συζυγού · Pl.: οι σύζυγοι",
-                        "exampleEl": "Ο σύζυγός μου είναι εκεί.",
-                        "exampleDe": "Mein Ehepartner ist dort.",
+                        "extraForm": "Gen.: του αστρονομού · Pl.: οι αστρονόμοι",
+                        "exampleEl": "Ο αστρονόμος παρατηρεί τα αστέρια.",
+                        "exampleDe": "Der Astronom beobachtet die Sterne.",
                     }
                 ],
             },
@@ -478,7 +478,7 @@ class AddContentTests(unittest.TestCase):
         self.assertEqual(res_mf["createdEntries"][0]["article"], "ο")
         self.assertEqual(
             res_mf["createdEntries"][0]["extraForm"],
-            "Gen.: του συζύγου · Pl.: οι σύζυγοι",
+            "Gen.: του αστρονόμου · Pl.: οι αστρονόμοι",
         )
 
         # Rejects cross-set duplicate when allow_cross_set_duplicate=False
@@ -976,7 +976,7 @@ class AddContentTests(unittest.TestCase):
                 "βιβλίο",
                 "ο λογαριασμός",
                 "τηλεσκόπιο",
-                "σύζυγος",
+                "αστρονόμος",
                 "βιβλιο",
                 "η πλυν مشینوں",
                 "τηλεσκόπιο",
@@ -990,7 +990,7 @@ class AddContentTests(unittest.TestCase):
         self.assertEqual(res["validNew"][0]["el"], "τηλεσκόπιο")
         self.assertEqual(res["validNew"][0]["partOfSpeech"], "Nomen")
         self.assertEqual(res["validNew"][0]["article"], "το")
-        self.assertEqual(res["validNew"][1]["el"], "σύζυγος")
+        self.assertEqual(res["validNew"][1]["el"], "αστρονόμος")
         self.assertEqual(res["validNew"][1]["article"], "ο")
 
         self.assertEqual(len(res["linkable"]), 1)

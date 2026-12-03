@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "vocset_familie_beziehungen",
+  "title": "Familie & Beziehungen",
+  "subtitle": "Familie, Verwandte und Beziehungen",
+  "entries": [
+    {
+      "id": "voc_familie_001",
+      "el": "μωρό",
+      "article": "το",
+      "de": "Baby",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του μωρού · Pl.: τα μωρά",
+      "exampleEl": "Το μωρό κοιμάται.",
+      "exampleDe": "Das Baby schläft."
+    },
+    {
+      "id": "voc_familie_002",
+      "el": "γονείς",
+      "article": "οι",
+      "de": "Eltern",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen. Pl.: των γονέων · Sg.: ο γονέας",
+      "exampleEl": "Οι γονείς μου είναι εδώ.",
+      "exampleDe": "Meine Eltern sind hier."
+    },
+    {
+      "id": "voc_familie_003",
+      "el": "πατέρας",
+      "article": "ο",
+      "de": "Vater",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πατέρα · Pl.: οι πατέρες",
+      "exampleEl": "Ο πατέρας μου είναι δάσκαλος.",
+      "exampleDe": "Mein Vater ist Lehrer."
+    },
+    {
+      "id": "voc_familie_004",
+      "el": "μητέρα",
+      "article": "η",
+      "de": "Mutter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της μητέρας · Pl.: οι μητέρες",
+      "exampleEl": "Η μητέρα μου μένει στην Αθήνα.",
+      "exampleDe": "Meine Mutter wohnt in Athen."
+    },
+    {
+      "id": "voc_familie_005",
+      "el": "αδελφός",
+      "article": "ο",
+      "de": "Bruder",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αδελφού · Pl.: οι αδελφοί",
+      "exampleEl": "Είναι ο αδελφός μου.",
+      "exampleDe": "Er ist mein Bruder."
+    },
+    {
+      "id": "voc_familie_006",
+      "el": "αδελφή",
+      "article": "η",
+      "de": "Schwester",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αδελφής · Pl.: οι αδελφές",
+      "exampleEl": "Είναι η αδελφή μου.",
+      "exampleDe": "Sie ist meine Schwester."
+    },
+    {
+      "id": "voc_familie_007",
+      "el": "παππούς",
+      "article": "ο",
+      "de": "Großvater",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του παππού · Pl.: οι παππούδες",
+      "exampleEl": "Ο παππούς μου μένει στο χωριό.",
+      "exampleDe": "Mein Großvater wohnt im Dorf."
+    },
+    {
+      "id": "voc_familie_008",
+      "el": "γιαγιά",
+      "article": "η",
+      "de": "Großmutter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της γιαγιάς · Pl.: οι γιαγιάδες",
+      "exampleEl": "Η γιαγιά μου φτιάχνει πίτα.",
+      "exampleDe": "Meine Großmutter macht eine Pita."
+    },
+    {
+      "id": "voc_familie_009",
+      "el": "θείος",
+      "article": "ο",
+      "de": "Onkel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του θείου · Pl.: οι θείοι",
+      "exampleEl": "Ο θείος μου έρχεται αύριο.",
+      "exampleDe": "Mein Onkel kommt morgen."
+    },
+    {
+      "id": "voc_familie_010",
+      "el": "θεία",
+      "article": "η",
+      "de": "Tante",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της θείας · Pl.: οι θείες",
+      "exampleEl": "Η θεία μου μένει κοντά.",
+      "exampleDe": "Meine Tante wohnt in der Nähe."
+    },
+    {
+      "id": "voc_familie_011",
+      "el": "ξάδελφος",
+      "article": "ο",
+      "de": "Cousin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ξάδελφου · Pl.: οι ξάδελφοι",
+      "exampleEl": "Ο ξάδελφός μου σπουδάζει στην Πάτρα.",
+      "exampleDe": "Mein Cousin studiert in Patras."
+    },
+    {
+      "id": "voc_familie_012",
+      "el": "ξαδέλφη",
+      "article": "η",
+      "de": "Cousine",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ξαδέλφης · Pl.: οι ξαδέλφες",
+      "exampleEl": "Η ξαδέλφη μου παίζει πιάνο.",
+      "exampleDe": "Meine Cousine spielt Klavier."
+    },
+    {
+      "id": "voc_familie_013",
+      "el": "γιος",
+      "article": "ο",
+      "de": "Sohn",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γιου · Pl.: οι γιοι",
+      "exampleEl": "Ο γιος μου πάει σχολείο.",
+      "exampleDe": "Mein Sohn geht zur Schule."
+    },
+    {
+      "id": "voc_familie_014",
+      "el": "κόρη",
+      "article": "η",
+      "de": "Tochter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της κόρης · Pl.: οι κόρες",
+      "exampleEl": "Η κόρη μου είναι έξι χρονών.",
+      "exampleDe": "Meine Tochter ist sechs Jahre alt."
+    },
+    {
+      "id": "voc_familie_015",
+      "el": "εγγονός",
+      "article": "ο",
+      "de": "Enkel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του εγγονού · Pl.: οι εγγονοί",
+      "exampleEl": "Ο εγγονός μου παίζει στον κήπο.",
+      "exampleDe": "Mein Enkel spielt im Garten."
+    },
+    {
+      "id": "voc_familie_016",
+      "el": "εγγονή",
+      "article": "η",
+      "de": "Enkelin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της εγγονής · Pl.: οι εγγονές",
+      "exampleEl": "Η εγγονή μου ζωγραφίζει κάθε μέρα.",
+      "exampleDe": "Meine Enkelin malt jeden Tag."
+    },
+    {
+      "id": "voc_familie_017",
+      "el": "ανιψιός",
+      "article": "ο",
+      "de": "Neffe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ανιψιού · Pl.: οι ανιψιοί",
+      "exampleEl": "Ο ανιψιός μου μαθαίνει κιθάρα.",
+      "exampleDe": "Mein Neffe lernt Gitarre spielen."
+    },
+    {
+      "id": "voc_familie_018",
+      "el": "ανιψιά",
+      "article": "η",
+      "de": "Nichte",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της ανιψιάς · Pl.: οι ανιψιές",
+      "exampleEl": "Η ανιψιά μου έρχεται αύριο.",
+      "exampleDe": "Meine Nichte kommt morgen."
+    },
+    {
+      "id": "voc_familie_019",
+      "el": "συγγενής",
+      "article": "ο",
+      "de": "Verwandter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συγγενή · Pl.: οι συγγενείς",
+      "exampleEl": "Ο Νίκος είναι συγγενής μου.",
+      "exampleDe": "Nikos ist ein Verwandter von mir."
+    },
+    {
+      "id": "voc_familie_020",
+      "el": "γάμος",
+      "article": "ο",
+      "de": "Hochzeit, Ehe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γάμου · Pl.: οι γάμοι",
+      "exampleEl": "Ο γάμος θα γίνει το Σάββατο.",
+      "exampleDe": "Die Hochzeit findet am Samstag statt."
+    },
+    {
+      "id": "voc_familie_021",
+      "el": "ζευγάρι",
+      "article": "το",
+      "de": "Paar",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του ζευγαριού · Pl.: τα ζευγάρια",
+      "exampleEl": "Το ζευγάρι μένει στη Θεσσαλονίκη.",
+      "exampleDe": "Das Paar wohnt in Thessaloniki."
+    },
+    {
+      "id": "voc_familie_022",
+      "el": "σχέση",
+      "article": "η",
+      "de": "Beziehung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της σχέσης · Pl.: οι σχέσεις",
+      "exampleEl": "Έχουν σχέση εδώ και δύο χρόνια.",
+      "exampleDe": "Sie sind seit zwei Jahren zusammen."
+    },
+    {
+      "id": "voc_familie_023",
+      "el": "σύζυγος",
+      "article": "ο",
+      "de": "Ehemann, Ehefrau",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συζύγου · Pl.: οι σύζυγοι",
+      "exampleEl": "Ο σύζυγός μου δουλεύει σήμερα.",
+      "exampleDe": "Mein Ehemann arbeitet heute."
+    },
+    {
+      "id": "voc_familie_024",
+      "el": "σύντροφος",
+      "article": "ο",
+      "de": "Partner, Partnerin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του συντρόφου · Pl.: οι σύντροφοι",
+      "exampleEl": "Ο σύντροφός μου μένει μαζί μου.",
+      "exampleDe": "Mein Partner wohnt bei mir."
+    },
+    {
+      "id": "voc_familie_025",
+      "el": "φιλία",
+      "article": "η",
+      "de": "Freundschaft",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φιλίας · Pl.: οι φιλίες",
+      "exampleEl": "Η φιλία μας κρατάει χρόνια.",
+      "exampleDe": "Unsere Freundschaft besteht seit Jahren."
+    },
+    {
+      "id": "voc_familie_026",
+      "el": "αγάπη",
+      "article": "η",
+      "de": "Liebe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της αγάπης · Pl.: οι αγάπες",
+      "exampleEl": "Η αγάπη τους φαίνεται στα μικρά πράγματα.",
+      "exampleDe": "Ihre Liebe zeigt sich in den kleinen Dingen."
+    },
+    {
+      "id": "voc_familie_027",
+      "el": "παντρεύομαι",
+      "article": null,
+      "de": "heiraten",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: παντρεύτηκα",
+      "exampleEl": "Παντρεύομαι τον επόμενο μήνα.",
+      "exampleDe": "Ich heirate nächsten Monat."
+    },
+    {
+      "id": "voc_familie_028",
+      "el": "χωρίζω",
+      "article": null,
+      "de": "sich trennen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: χώρισα · Konj.: να χωρίσω",
+      "exampleEl": "Δεν θέλω να χωρίσω.",
+      "exampleDe": "Ich möchte mich nicht trennen."
+    },
+    {
+      "id": "voc_familie_029",
+      "el": "διαζύγιο",
+      "article": "το",
+      "de": "Scheidung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διαζυγίου · Pl.: τα διαζύγια",
+      "exampleEl": "Το διαζύγιο δεν ήταν εύκολο.",
+      "exampleDe": "Die Scheidung war nicht einfach."
+    },
+    {
+      "id": "voc_familie_030",
+      "el": "αρραβώνας",
+      "article": "ο",
+      "de": "Verlobung",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του αρραβώνα · Pl.: οι αρραβώνες",
+      "exampleEl": "Ο αρραβώνας τους ήταν έκπληξη.",
+      "exampleDe": "Ihre Verlobung war eine Überraschung."
+    },
+    {
+      "id": "voc_familie_031",
+      "el": "πεθερός",
+      "article": "ο",
+      "de": "Schwiegervater",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του πεθερού · Pl.: οι πεθεροί",
+      "exampleEl": "Ο πεθερός μου μένει κοντά μας.",
+      "exampleDe": "Mein Schwiegervater wohnt in unserer Nähe."
+    },
+    {
+      "id": "voc_familie_032",
+      "el": "πεθερά",
+      "article": "η",
+      "de": "Schwiegermutter",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της πεθεράς · Pl.: οι πεθερές",
+      "exampleEl": "Η πεθερά μου έρχεται για φαγητό.",
+      "exampleDe": "Meine Schwiegermutter kommt zum Essen."
+    },
+    {
+      "id": "voc_familie_033",
+      "el": "γαμπρός",
+      "article": "ο",
+      "de": "Bräutigam, Schwiegersohn, Schwager",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του γαμπρού · Pl.: οι γαμπροί",
+      "exampleEl": "Ο γαμπρός περιμένει έξω από την εκκλησία.",
+      "exampleDe": "Der Bräutigam wartet vor der Kirche."
+    },
+    {
+      "id": "voc_familie_034",
+      "el": "νύφη",
+      "article": "η",
+      "de": "Braut, Schwiegertochter, Schwägerin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της νύφης · Pl.: οι νύφες",
+      "exampleEl": "Η νύφη φοράει λευκό φόρεμα.",
+      "exampleDe": "Die Braut trägt ein weißes Kleid."
+    },
+    {
+      "id": "voc_familie_035",
+      "el": "νονός",
+      "article": "ο",
+      "de": "Patenonkel",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του νονού · Pl.: οι νονοί",
+      "exampleEl": "Ο νονός μου μού έφερε ένα βιβλίο.",
+      "exampleDe": "Mein Patenonkel hat mir ein Buch mitgebracht."
+    },
+    {
+      "id": "voc_familie_036",
+      "el": "νονά",
+      "article": "η",
+      "de": "Patentante",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της νονάς · Pl.: οι νονές",
+      "exampleEl": "Η νονά μου θα έρθει το Πάσχα.",
+      "exampleDe": "Meine Patentante kommt zu Ostern."
+    },
+    {
+      "id": "voc_familie_037",
+      "el": "δίδυμος",
+      "article": "ο",
+      "de": "Zwilling",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: του διδύμου · Pl.: οι δίδυμοι",
+      "exampleEl": "Ο Νίκος είναι δίδυμος.",
+      "exampleDe": "Nikos ist ein Zwilling."
+    },
+    {
+      "id": "voc_familie_038",
+      "el": "ερωτεύομαι",
+      "article": null,
+      "de": "sich verlieben",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: ερωτεύτηκα",
+      "exampleEl": "Δεν ερωτεύομαι εύκολα.",
+      "exampleDe": "Ich verliebe mich nicht so leicht."
+    },
+    {
+      "id": "voc_familie_039",
+      "el": "φίλη",
+      "article": "η",
+      "de": "Freundin",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της φίλης · Pl.: οι φίλες",
+      "exampleEl": "Η φίλη μου μένει κοντά.",
+      "exampleDe": "Meine Freundin wohnt in der Nähe."
+    },
+    {
+      "id": "voc_familie_040",
+      "el": "γνωρίζω",
+      "article": null,
+      "de": "kennen, kennenlernen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: γνώρισα · Konj.: να γνωρίσω",
+      "exampleEl": "Θέλω να γνωρίσω την οικογένειά σου.",
+      "exampleDe": "Ich möchte deine Familie kennenlernen."
+    },
+    {
+      "id": "voc_familie_041",
+      "el": "αγαπώ",
+      "article": null,
+      "de": "lieben",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: αγάπησα · Konj.: να αγαπήσω",
+      "exampleEl": "Αγαπώ πολύ τα παιδιά μου.",
+      "exampleDe": "Ich liebe meine Kinder sehr."
+    },
+    {
+      "id": "voc_familie_042",
+      "el": "αρραβωνιάζομαι",
+      "article": null,
+      "de": "sich verloben",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: αρραβωνιάστηκα",
+      "exampleEl": "Αρραβωνιάστηκα πριν από έναν χρόνο.",
+      "exampleDe": "Ich habe mich vor einem Jahr verlobt."
+    },
+    {
+      "id": "voc_familie_043",
+      "el": "μεγαλώνω",
+      "article": null,
+      "de": "aufwachsen, großziehen",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: μεγάλωσα",
+      "exampleEl": "Μεγάλωσα με τους παππούδες μου.",
+      "exampleDe": "Ich bin bei meinen Großeltern aufgewachsen."
+    },
+    {
+      "id": "voc_familie_044",
+      "el": "υιοθετώ",
+      "article": null,
+      "de": "adoptieren",
+      "partOfSpeech": "Verb",
+      "extraForm": "Aorist: υιοθέτησα · Konj.: να υιοθετήσω",
+      "exampleEl": "Θέλουν να υιοθετήσουν ένα παιδί.",
+      "exampleDe": "Sie möchten ein Kind adoptieren."
+    },
+    {
+      "id": "voc_familie_045",
+      "el": "βάφτιση",
+      "article": "η",
+      "de": "Taufe",
+      "partOfSpeech": "Nomen",
+      "extraForm": "Gen.: της βάφτισης · Pl.: οι βαφτίσεις",
+      "exampleEl": "Η βάφτιση θα γίνει την Κυριακή.",
+      "exampleDe": "Die Taufe findet am Sonntag statt."
+    },
+    {
+      "id": "voc_familie_046",
+      "el": "ανύπαντρος",
+      "article": null,
+      "de": "unverheiratet, ledig",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "ανύπαντρος / ανύπαντρη / ανύπαντρο",
+      "exampleEl": "Ο αδελφός μου είναι ακόμα ανύπαντρος.",
+      "exampleDe": "Mein Bruder ist noch unverheiratet."
+    },
+    {
+      "id": "voc_familie_047",
+      "el": "οικογενειακός",
+      "article": null,
+      "de": "familiär, Familien-",
+      "partOfSpeech": "Adjektiv",
+      "extraForm": "οικογενειακός / οικογενειακή / οικογενειακό",
+      "exampleEl": "Έχουμε ένα οικογενειακό δείπνο την Κυριακή.",
+      "exampleDe": "Wir haben am Sonntag ein Familienessen."
+    }
+  ],
+  "sharedEntryIds": [
+    "voc_ev_034",
+    "voc_ev_035",
+    "voc_ev_003"
+  ]
+}

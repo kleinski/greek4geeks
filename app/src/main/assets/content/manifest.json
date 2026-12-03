@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "contentVersion": "0.1.32",
-  "updatedAt": "2026-12-03T18:19:46Z",
+  "contentVersion": "0.1.41",
+  "updatedAt": "2026-12-03T20:36:14Z",
   "language": "de",
   "targetLanguage": "el",
   "modules": [
@@ -286,6 +286,11 @@
       "id": "vocset_stadt_gesellschaft",
       "path": "vocab/vocset_stadt_gesellschaft.json",
       "title": "Stadt & Gesellschaft"
+    },
+    {
+      "id": "vocset_familie_beziehungen",
+      "path": "vocab/vocset_familie_beziehungen.json",
+      "title": "Familie & Beziehungen"
     }
   ]
 }
